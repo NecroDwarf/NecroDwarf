@@ -1,0 +1,34 @@
+{
+  "art": "Shared frontal laboratory wall: concrete panels, seams, fasteners, conduit and ceiling strip; blood and sculk are composited under the same CSS room lighting",
+  "renderer": "Three.js offline; no runtime WebGL",
+  "size": [
+    640,
+    1440
+  ],
+  "seed": 173,
+  "minecraftVersion": "1.20.1",
+  "textureSources": [
+    {
+      "path": "assets/minecraft/textures/block/sculk.png",
+      "sha256": "b1d2e21f1dc579333cdce6fb825f8c2dc18c8efdec4c06e1f82d97511209252c",
+      "use": "First 16×16 frame of the original 16×64 sheet, clipped by the SVG pattern"
+    },
+    {
+      "path": "assets/minecraft/textures/block/sculk_vein.png",
+      "sha256": "194e084854b2491c466a03100e3cdaf633747e7f6c50402b1149b937e6aec73d",
+      "use": "First 16×16 frame of the original 16×64 sheet, clipped by the SVG pattern"
+    }
+  ],
+  "renders": [
+    {
+      "file": "scp-lab.webp",
+      "bytes": 141394,
+      "sha256": "177f1686b5fc41fbe4a752c88a85d60f4bb1cd004a8f4f92880fd45c0f89037e"
+    },
+    {
+      "file": "blood-marks.webp",
+      "bytes": 22364,
+      "sha256": "f9b58cf48f60c5a6fd62696c955d6cbc9a7a745c22d231f29a28a9d15c16ec35"
+    }
+  ]
+}

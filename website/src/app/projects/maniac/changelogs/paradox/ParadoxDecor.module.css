@@ -1,0 +1,723 @@
+.scene {
+  --scene-cycle: 34s;
+  --power-cycle: 100s;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #090f12;
+  contain: layout paint;
+}
+.room {
+  --paradox-light: 1;
+  position: absolute;
+  inset: 0;
+  animation: containmentBlackout var(--power-cycle) steps(1, end) infinite;
+}
+.left,
+.right {
+  position: absolute;
+  inset-block: 0;
+  width: clamp(150px, 23vw, 520px);
+  max-width: 39%;
+}
+.left {
+  left: 0;
+  mask-image: linear-gradient(90deg, #000 45%, #000b 70%, transparent);
+}
+.right {
+  right: 0;
+  mask-image: linear-gradient(270deg, #000 50%, #000b 75%, transparent);
+}
+.wall {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(calc(0.64 * var(--paradox-light)));
+}
+.blood,
+.sculk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.blood {
+  filter: brightness(var(--paradox-light));
+}
+.pixelTexture {
+  image-rendering: pixelated;
+}
+.sculkMatter {
+  filter: brightness(var(--paradox-light));
+}
+.sculkEmission {
+  opacity: calc(0.32 + (1 - var(--paradox-light)) * 0.45);
+  filter: drop-shadow(0 0 2px #52bbaa30);
+}
+.sculkSpill {
+  opacity: calc((1 - var(--paradox-light)) * 0.65);
+}
+.sculkSpot {
+  opacity: 0.08;
+  animation: sculkLocalPulse var(--pulse-period) var(--pulse-delay) ease-in-out
+    infinite;
+}
+.sector {
+  position: absolute;
+  font: 10px var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: #b8c7c0;
+  opacity: 0.6;
+  writing-mode: vertical-rl;
+  left: 9%;
+  top: 24%;
+  filter: brightness(var(--paradox-light));
+}
+.echo {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  left: -65px;
+  top: 42%;
+  filter: brightness(var(--paradox-light));
+}
+.echo i,
+.decoyPulse i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #78e1dd;
+  border-radius: 50%;
+  opacity: 0;
+  animation: echoResponse var(--scene-cycle) linear infinite;
+}
+.echo i:nth-child(2) {
+  animation-name: echoResponseSecond;
+}
+.echo i:nth-child(3) {
+  animation-name: echoResponseThird;
+}
+.echoMesh {
+  position: absolute;
+  inset: 15% 0 18%;
+  background-image: radial-gradient(#8de6da 1px, transparent 1px);
+  background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse at 25% 60%, #000, transparent 65%);
+  opacity: 0;
+  animation: echoReveal var(--scene-cycle) linear infinite;
+  filter: brightness(var(--paradox-light));
+}
+.bolt {
+  --insertion-x: 90.91%;
+  --insertion-y: 70.95%;
+  position: absolute;
+  width: 92%;
+  left: -19.6372%;
+  top: 26.363%;
+  transform-origin: var(--insertion-x) var(--insertion-y);
+  transform: rotate(32deg) scaleX(-1);
+  filter: brightness(var(--paradox-light));
+}
+.bolt > img {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.85);
+}
+.impact {
+  position: absolute;
+  left: var(--insertion-x);
+  top: var(--insertion-y);
+  width: 13%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.boltShadow {
+  position: absolute;
+  width: 84%;
+  height: 12%;
+  left: 7%;
+  top: 63%;
+  background: linear-gradient(90deg, #0000, #0009);
+  border-radius: 50%;
+  transform: rotate(-13deg);
+  transform-origin: 100% 50%;
+  filter: blur(3px);
+}
+.insertionRim {
+  position: absolute;
+  left: var(--insertion-x);
+  top: var(--insertion-y);
+  width: 3%;
+  height: 12%;
+  transform: translate(-12%, -50%) rotate(16deg);
+  border-right: 2px solid #87917a99;
+  background: linear-gradient(90deg, transparent, #161d1b);
+}
+.hangingTrap {
+  position: absolute;
+  left: 47%;
+  top: 49%;
+  width: 64%;
+  padding-top: 18px;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) scaleX(-1) rotate(-32deg);
+}
+.hangingTrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -14px;
+  filter: brightness(0.8) drop-shadow(4px 7px 4px #0008);
+}
+.trapHanger {
+  position: absolute;
+  left: 36%;
+  top: -7px;
+  width: 28%;
+  height: 46px;
+  overflow: visible;
+}
+.computer {
+  position: absolute;
+  width: min(66%, 28vh);
+  right: 4%;
+  top: 42%;
+}
+.monitor {
+  position: relative;
+  padding: 24px 15px 22px;
+}
+.terminalRecess {
+  position: absolute;
+  inset: 0;
+  border: 6px solid #303a31;
+  outline: 1px solid #0a110e;
+  background: #172019;
+  box-shadow:
+    inset 9px 7px 12px #000d,
+    inset -2px -2px 2px #9ca68b55,
+    1px 2px 0 #5c675966;
+  filter: brightness(var(--paradox-light));
+}
+.monitorLabel,
+.terminalCaption {
+  position: absolute;
+  left: 17px;
+  font: 6px var(--font-body);
+  color: #aab39e;
+  letter-spacing: 0.12em;
+  filter: brightness(var(--paradox-light));
+}
+.monitorLabel {
+  top: 10px;
+}
+.terminalCaption {
+  bottom: 9px;
+  font-size: 5px;
+}
+.terminalFastener {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a3ad97, #29342a);
+  box-shadow: 0 1px 2px #000;
+  filter: brightness(var(--paradox-light));
+}
+.terminalFastener::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 1px;
+  background: #18211a;
+  left: 1px;
+  top: 2px;
+  transform: rotate(-35deg);
+}
+.terminalFastener[data-corner="0"] {
+  left: 8px;
+  top: 8px;
+}
+.terminalFastener[data-corner="1"] {
+  right: 8px;
+  top: 8px;
+}
+.terminalFastener[data-corner="2"] {
+  left: 8px;
+  bottom: 8px;
+}
+.terminalFastener[data-corner="3"] {
+  right: 8px;
+  bottom: 8px;
+}
+.screen {
+  position: relative;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  background: #07100b;
+  border: 3px solid #0b130e;
+  padding: 8px 7px;
+  box-shadow: inset 0 0 12px #000c;
+  filter: brightness(calc(0.58 + 0.42 * var(--paradox-light)));
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, #c1d8b604, transparent 50%);
+}
+.binary {
+  color: #91b58b;
+  font:
+    clamp(7px, 0.65vw, 11px) / 1.35 ui-monospace,
+    monospace;
+  white-space: pre;
+  text-shadow: 0 0 4px #84a87824;
+}
+.binary > span {
+  display: block;
+  min-height: 1.35em;
+}
+.cursor {
+  display: inline-block;
+  vertical-align: middle;
+  width: 0.5em;
+  height: 1em;
+  background: #b5cda9;
+}
+.monitorLed {
+  position: absolute;
+  right: 17px;
+  bottom: 10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #78966c;
+}
+.terminalWallGlow {
+  position: absolute;
+  inset: -14%;
+  background: radial-gradient(ellipse, #74926824, transparent 69%);
+  opacity: calc((1 - var(--paradox-light)) * 0.85);
+}
+.terminalKeypad {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  margin-top: 7px;
+  padding: 5px;
+  background: #1b251c;
+  border: 1px solid #0a110c;
+  box-shadow: inset 1px 2px 3px #000b;
+  filter: brightness(var(--paradox-light));
+}
+.terminalKeypad i {
+  height: 3px;
+  border-top: 1px solid #6b7761;
+  background: #374631;
+}
+.panelAssembly {
+  position: absolute;
+  width: min(54%, 22vh);
+  left: 12%;
+  top: 9%;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  filter: brightness(var(--paradox-light));
+}
+.panelImpact {
+  position: absolute;
+  left: 64%;
+  top: 59%;
+  width: 0;
+  height: 0;
+}
+.arrowTip {
+  position: absolute;
+  left: var(--insertion-x);
+  top: var(--insertion-y);
+  width: 0;
+  height: 0;
+}
+.panel img,
+.mine img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.8) drop-shadow(8px 14px 7px #0009);
+}
+.panelBracket {
+  position: absolute;
+  z-index: -1;
+  left: 39%;
+  top: 16%;
+  width: 24%;
+  height: 22%;
+  border: 1px solid #6f7a64;
+  background: linear-gradient(90deg, #34432f, #58644a, #2e3b2b);
+  box-shadow: 2px 3px 4px #0009;
+}
+.panelMountBolt {
+  position: absolute;
+  left: 51%;
+  top: 22%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(130deg, #a3aa96, #3c4834 60%);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  box-shadow: 1px 2px 3px #000;
+}
+.panelMountBolt::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: #283223;
+  border-radius: 50%;
+}
+.panelIndicator {
+  position: absolute;
+  left: 58%;
+  top: 39%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #99c9b0;
+  opacity: 0.3;
+  animation: decoyActive var(--scene-cycle) linear infinite;
+}
+.decoyPulse {
+  position: absolute;
+  inset: 26% 14% 12%;
+}
+.decoyPulse i {
+  border-color: #d3b57e;
+  animation-name: decoySignal;
+}
+.decoyPulse i:nth-child(2) {
+  inset: -10%;
+}
+.decoyPulse i:nth-child(3) {
+  inset: -22%;
+}
+.mine {
+  --mine-size: clamp(230px, 26vmin, 420px);
+  position: absolute;
+  z-index: 1;
+  width: var(--mine-size);
+  right: calc(var(--mine-size) * -0.58);
+  bottom: calc(var(--mine-size) * -0.58);
+  filter: brightness(var(--paradox-light));
+}
+.mine > img {
+  transform-origin: 50% 50%;
+  animation: mineFuse 12s ease-in-out infinite;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #090f1220,
+    transparent 20%,
+    transparent 85%,
+    #090f1220
+  );
+}
+.scene[data-paused="true"] *,
+.scene[data-paused="true"] *::before,
+.scene[data-paused="true"] *::after {
+  animation-play-state: paused !important;
+}
+@keyframes decoySignal {
+  0%,
+  15% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  16% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes decoyActive {
+  0%,
+  15%,
+  23%,
+  100% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+  16%,
+  20% {
+    opacity: 0.9;
+    box-shadow: 0 0 16px 3px #8cd8b969;
+  }
+}
+@keyframes echoResponse {
+  0%,
+  19% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  20% {
+    opacity: 0.32;
+  }
+  28%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes echoResponseSecond {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  21% {
+    opacity: 0.24;
+  }
+  29%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes echoResponseThird {
+  0%,
+  21% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  22% {
+    opacity: 0.16;
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes echoReveal {
+  0%,
+  20%,
+  34%,
+  100% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 0.22;
+  }
+}
+@keyframes containmentBlackout {
+  0%,
+  21%,
+  42.18%,
+  42.58%,
+  43.04%,
+  72.18%,
+  72.6%,
+  76%,
+  100% {
+    --paradox-light: 1;
+  }
+  18%,
+  42%,
+  42.4%,
+  42.8%,
+  72%,
+  72.42%,
+  72.84% {
+    --paradox-light: 0.14;
+  }
+}
+/* A single smooth activation swell and release; no bounce, translation or repeated pulses. */
+@keyframes mineFuse {
+  0%,
+  16%,
+  22%,
+  100% {
+    transform: scale(1);
+  }
+  19% {
+    transform: scale(1.22);
+  }
+}
+@keyframes sculkLocalPulse {
+  0%,
+  12%,
+  80%,
+  100% {
+    opacity: 0.04;
+  }
+  42% {
+    opacity: 0.65;
+  }
+}
+@media (min-width: 1900px) {
+  .left,
+  .right {
+    width: calc(50vw - 460px);
+  }
+}
+@media (max-width: 900px) {
+  .left,
+  .right {
+    width: 25%;
+  }
+  .sector {
+    display: none;
+  }
+  .echo {
+    width: 160px;
+    height: 160px;
+  }
+}
+@media (max-width: 600px) {
+  .left,
+  .right {
+    width: 42%;
+    max-width: 42%;
+    height: min(760px, 100svh);
+  }
+  .left {
+    opacity: 0.8;
+    mask-image:
+      linear-gradient(90deg, #000 20%, transparent),
+      linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .right {
+    opacity: 0.85;
+    mask-image:
+      linear-gradient(270deg, #000 10%, #0007 35%, transparent 75%),
+      linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .panelAssembly {
+    top: 8%;
+    left: 10%;
+    right: auto;
+    width: min(64%, 116px);
+  }
+  .panelMountBolt {
+    width: 7px;
+    height: 7px;
+  }
+  .hangingTrap {
+    width: 64%;
+    padding-top: 10px;
+  }
+  .hangingTrap img {
+    margin-top: -8px;
+  }
+  .trapHanger {
+    height: 20px;
+    top: -3px;
+  }
+  .computer {
+    top: 46%;
+    right: 0;
+    width: min(84%, 150px);
+  }
+  .monitor {
+    padding: 16px 9px 15px;
+  }
+  .terminalRecess {
+    border-width: 4px;
+  }
+  .monitorLabel {
+    top: 6px;
+    left: 11px;
+    font-size: 4px;
+  }
+  .terminalCaption {
+    bottom: 5px;
+    left: 11px;
+    font-size: 4px;
+  }
+  .terminalFastener {
+    width: 3px;
+    height: 3px;
+  }
+  .terminalFastener[data-corner="0"],
+  .terminalFastener[data-corner="2"] {
+    left: 5px;
+  }
+  .terminalFastener[data-corner="1"],
+  .terminalFastener[data-corner="3"] {
+    right: 5px;
+  }
+  .terminalFastener[data-corner="0"],
+  .terminalFastener[data-corner="1"] {
+    top: 5px;
+  }
+  .terminalFastener[data-corner="2"],
+  .terminalFastener[data-corner="3"] {
+    bottom: 5px;
+  }
+  .screen {
+    padding: 5px 3px;
+  }
+  .terminalKeypad {
+    padding: 3px;
+    gap: 2px;
+    margin-top: 4px;
+  }
+  .terminalKeypad i {
+    height: 2px;
+  }
+  .monitorLed {
+    right: 10px;
+    bottom: 6px;
+    width: 2px;
+    height: 2px;
+  }
+  .mine {
+    --mine-size: clamp(170px, 36vw, 230px);
+    opacity: 0.85;
+  }
+  .vignette {
+    background: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::before,
+  .scene *::after {
+    animation: none !important;
+  }
+  .room {
+    --paradox-light: 1;
+  }
+  .sculkSpot {
+    opacity: 0.2;
+  }
+  .echo,
+  .echoMesh,
+  .decoyPulse {
+    display: none;
+  }
+  .panelIndicator {
+    opacity: 0.4;
+  }
+}
