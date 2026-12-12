@@ -50,7 +50,13 @@ export function ChroniclePage({
           </nav>
           <p className={s.kicker}>MANIAC / ЗАПИСИ ЛЕТОПИСЦА</p>
           <div className={s.versionMark} aria-hidden="true">
-            {version === "1.0" ? "⚒" : version === "1.1" ? "☽" : "✿"}{" "}
+            {version === "1.0"
+              ? "⚒"
+              : version === "1.1"
+                ? "☽"
+                : version === "1.2"
+                  ? "✿"
+                  : ""}{" "}
             <span>{version}</span>
           </div>
           <h1>{release.title}</h1>
@@ -88,7 +94,7 @@ export function ChroniclePage({
               </ol>
             </nav>
             <ContentLink href={release.source}>
-              Оригинальная хроника ↗
+              {release.sourceLabel ?? "Оригинальная хроника ↗"}
             </ContentLink>
           </aside>
           <div className={s.article} id="release-content">

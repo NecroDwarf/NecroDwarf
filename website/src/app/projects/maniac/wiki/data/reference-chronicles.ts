@@ -1,4 +1,5 @@
 import { releases } from "../../changelogs/registry";
+import { paradoxChangedIds } from "./paradox/current";
 import type { Entity, EntityId } from "./types";
 
 // Curated Reforge mentions without numeric release snapshots.
@@ -36,6 +37,7 @@ export function referenceChronicles(entity: Entity<"perk" | "ability">) {
     .filter(
       (release) =>
         release.status === "published" &&
+        (release.version !== "1.3" || paradoxChangedIds.has(entity.id)) &&
         (entity.revisions[`release:${release.version}`] ||
           (entity.kind === "perk" &&
             reforgePerks.has(entity.id) &&

@@ -91,7 +91,7 @@ export const maniacWikiRoutes = [
   {
     path: wikiSectionPath("perks"),
     title: "Перки — Maniac Wiki · NecroDwarf",
-    description: `Каталог перков Maniac (${perkRouteMeta.length}): стороны, типы, фазы, игровые эффекты и условия.`,
+    description: `Каталог актуальных перков Maniac (${perkRouteMeta.filter((entry) => entry.id !== "perk:gto-medal").length}): стороны, типы, фазы, игровые эффекты и условия.`,
     page: routePage(() => import("./pages/PerksPage").then((m) => m.PerksPage)),
   },
   {

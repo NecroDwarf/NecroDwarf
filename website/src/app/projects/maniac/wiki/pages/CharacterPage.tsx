@@ -7,6 +7,8 @@ import {
   type IntegratedMechanic,
 } from "../ui/IntegratedMechanics";
 import { removedCatalogEntries } from "../mechanic-placement";
+import { characterArticles, systemArticles } from "../data/paradox/articles";
+import { currentFresco } from "../data/paradox/assets";
 import { Link } from "react-router";
 import { RelatedLinks } from "../ui/RelatedLinks";
 import { RelatedEffects } from "../ui/RelatedEffects";
@@ -29,10 +31,10 @@ interface Article {
 }
 export function CharacterPage({
   id,
-  article,
-  fresco,
+  article: previousArticle,
+  fresco: previousFresco,
   children,
-  systems = [],
+  systems: previousSystems = [],
 }: {
   id: EntityId<"character">;
   article: Article;
@@ -43,6 +45,19 @@ export function CharacterPage({
   const entity = getEntity(id)!;
   const revision = getRevision(id)!;
   const data = revision.data;
+  const article = characterArticles[id] ?? previousArticle;
+  const fresco = currentFresco(id) ?? previousFresco;
+  const systems = [
+    ...previousSystems,
+    ...(data.relatedIds ?? [])
+      .filter(
+        (key) =>
+          key.startsWith("mechanic:") &&
+          systemArticles[key] &&
+          !previousSystems.some((s) => s.article.id === key),
+      )
+      .map((key) => ({ article: systemArticles[key] })),
+  ];
   const history = characterChronicles[id] ?? [];
   const hasHistory = history.length > 0;
   const relatedExclude: EntityId[] = [

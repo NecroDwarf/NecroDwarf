@@ -1,0 +1,11 @@
+{
+  "file": "vellum-texture.png",
+  "optimizedFile": "vellum-texture.webp",
+  "optimization": "WebP quality 88, unchanged image dimensions",
+  "method": "Built-in image_gen; original generated background, not a copied manuscript photograph",
+  "references": [
+    "https://www.getty.edu/news/making-a-medieval-manuscript-from-raw-materials-to-illuminated-masterpiece/",
+    "https://sites.nd.edu/manuscript-studies/tag/parchment/"
+  ],
+  "prompt": "Generate a flat full-bleed scanned material texture for a website background, NOT a framed sheet or an illustration. Antique writing parchment/vellum, like a real medieval manuscript folio seen close-up without the writing. Entire image filled edge-to-edge with the SAME continuous material, absolutely NO blank border, NO inner rectangle, NO inset panel, NO vignette rectangle, NO paper edge, NO roll, NO scroll, NO book, NO letters, NO symbols. Muted pale warm oat/khaki base approximately #cfc19d; organic uneven animal-skin texture, extremely fine pores, scraped surface fibers, faint creases, irregular diffuse ochre discoloration, a few small natural brown aging speckles and scattered translucent tide marks. Looks genuinely old but remains light enough for dark text. No coffee mug rings, no huge opaque blobs, no camouflage, no strong dark spots. Detailed photoreal conservation photograph / high-resolution scan, neutral even flat light, no directional shadows. Seamlessly tileable vertically and horizontally, top and bottom must join and left/right must join; no identifiable repeated motif. Landscape 3:2 composition. The whole image is a texture, with natural subtle variation evenly distributed throughout every corner."
+}

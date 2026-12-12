@@ -90,6 +90,13 @@ try {
         checkStrings(JSON.parse(await readFile(dir + file, "utf8")));
     }
   }
+  for (const name of ["character", "reference", "system"]) {
+    checkStrings(
+      JSON.parse(
+        await readFile(`${dataRoot}paradox/${name}-articles.json`, "utf8"),
+      ),
+    );
+  }
   const markup = renderToStaticMarkup(
     createElement(StatText, { text: cases[0][0], interactive: false }),
   );
@@ -129,7 +136,7 @@ try {
   const { itemCatalog, listedItems } = await server.ssrLoadModule(
     base + "data/systems-catalog.ts",
   );
-  assert.equal(itemCatalog.filter((e) => e.category === "armor").length, 13);
+  assert.equal(itemCatalog.filter((e) => e.category === "armor").length, 15);
   const hiddenItemIds = new Set([
     "item:soul-essence",
     "item:slot-machine",
@@ -138,7 +145,7 @@ try {
     "item:computer",
     "item:recipe-book",
   ]);
-  assert.equal(listedItems.length, 50);
+  assert.equal(listedItems.length, 68);
   assert.deepEqual(
     listedItems.map((e) => e.id),
     itemCatalog
@@ -169,7 +176,7 @@ try {
   };
   assert.equal(
     listedItems.filter((e) => e.category === "weapon").length,
-    Object.keys(weaponFixtures).length,
+    Object.keys(weaponFixtures).length + 1, // Helsing's crossbow uses its loaded bolt's damage.
   );
   for (const [slug, value] of Object.entries(weaponFixtures)) {
     const item = listedItems.find((e) => e.slug === slug);

@@ -1,0 +1,149 @@
+[
+  {
+    "key": "paradox-techies-helmet",
+    "id": "item:techies-helmet",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-techies-remote",
+    "id": "item:techies-remote",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-techies-mine-red",
+    "id": "item:techies-mine-red",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-techies-mine-green",
+    "id": "item:techies-mine-green",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-techies-mine-blue",
+    "id": "item:techies-mine-blue",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-helsing-crossbow",
+    "id": "item:helsing-crossbow",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-helsing-hat",
+    "id": "item:helsing-hat",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-helsing-iron-bolt",
+    "id": "item:helsing-iron-bolt",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-helsing-rune-bolt",
+    "id": "item:helsing-rune-bolt",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-helsing-silver-bolt",
+    "id": "item:helsing-silver-bolt",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-helsing-enchanted-bolt",
+    "id": "item:helsing-enchanted-bolt",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-forester-trap",
+    "id": "item:forester-trap",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-pepper-canister",
+    "id": "item:pepper-canister",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-forester-flashlight",
+    "id": "item:forester-flashlight",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-engineer-tablet",
+    "id": "item:engineer-tablet",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-engineer-remote",
+    "id": "item:engineer-remote",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-engineer-barricade",
+    "id": "item:engineer-barricade",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-engineer-panel",
+    "id": "item:engineer-panel",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-engineer-scrap",
+    "id": "item:engineer-scrap",
+    "width": 640,
+    "height": 640,
+    "pixel": false
+  },
+  {
+    "key": "paradox-dash",
+    "id": "perk:dash",
+    "width": 32,
+    "height": 32,
+    "pixel": true
+  },
+  {
+    "key": "paradox-enchanted-blood",
+    "id": "ability:enchanted-blood",
+    "width": 32,
+    "height": 32,
+    "pixel": false
+  }
+]

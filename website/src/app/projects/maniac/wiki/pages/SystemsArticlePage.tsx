@@ -1,9 +1,8 @@
 import { RelatedEffects } from "../ui/RelatedEffects";
+import { systemArticles, wikiDescription } from "../data/paradox/articles";
+import { paradoxChangedIds } from "../data/paradox/current";
 import { WikiText } from "../ui/WikiText";
-import {
-  currentDescription,
-  formatGameText,
-} from "../data/current-descriptions";
+import { formatGameText } from "../data/current-descriptions";
 import { WikiBreadcrumb } from "../ui/WikiBreadcrumb";
 import { Link } from "react-router";
 import { getEntity, getRevision } from "../data/registry";
@@ -46,13 +45,14 @@ function imageAlt(caption: string) {
 }
 export function SystemsArticlePage({
   id,
-  article,
+  article: previousArticle,
   pictures = [],
 }: {
   id: EntityId<"item" | "mechanic">;
   article: Article;
   pictures?: readonly Picture[];
 }) {
+  const article = systemArticles[id] ?? previousArticle;
   const entity = getEntity(id)!,
     revision = getRevision(id)!,
     isItem = entity.kind === "item";
@@ -63,7 +63,11 @@ export function SystemsArticlePage({
     label = isItem ? "Предметы" : "Механики",
     labels = isItem ? itemCategoryLabels : mechanicCategoryLabels;
   const versions = Object.keys(entity.revisions)
-    .filter((key) => key.startsWith("release:"))
+    .filter(
+      (key) =>
+        key.startsWith("release:") &&
+        (key !== "release:1.3" || paradoxChangedIds.has(id)),
+    )
     .map((key) => key.slice(8));
   return (
     <WikiLayout>
@@ -111,7 +115,7 @@ export function SystemsArticlePage({
               </p>
               <h2>{isItem ? "Что это" : "Основное правило"}</h2>
               <p className={r.fullDescription}>
-                <WikiText text={currentDescription(id, article.description)} />
+                <WikiText text={wikiDescription(id, article.description)} />
               </p>
               {!!revision.data.stats?.length && (
                 <EntityStats stats={revision.data.stats} />

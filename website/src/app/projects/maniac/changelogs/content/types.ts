@@ -29,8 +29,18 @@ export type ChronicleNode =
       role?: string;
       href?: string;
       id?: string;
+      media?: readonly ChronicleMedia[];
       children: ChronicleNode[];
     };
+export interface ChronicleMedia {
+  id: string;
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  title: string;
+  description: string;
+}
 export interface ChronicleContent {
   version: string;
   intro: string;

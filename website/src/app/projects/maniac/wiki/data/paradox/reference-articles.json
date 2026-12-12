@@ -1,0 +1,288 @@
+{
+  "ability:warden-sniff": {
+    "id": "ability:warden-sniff",
+    "description": "Подготовка — 0,5 с, показ следов — 5 с, КД — 10 с. Следы живут 10 с; движение на Shift ослабляет их.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenSniffManager.java"
+      }
+    ]
+  },
+  "ability:warden-wave": {
+    "id": "ability:warden-wave",
+    "description": "Удерживайте ПКМ пустыми руками и отпустите для выстрела. Заряд — 0,2–1 с, урон — 3–12, дальность — 8–40 блоков, КД — 30 с. Останавливается о стены и создаёт импульсы в полёте.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  "ability:warden-melee": {
+    "id": "ability:warden-melee",
+    "description": "9 урона, дальность — 3 блока. КД при контакте с целью — 5 с, при чистом промахе — 1,5 с.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  "ability:scp173-tension": {
+    "id": "ability:scp173-tension",
+    "description": "10 с удержания заряжают способность. ПКМ на полном заряде вызывает моргание у всех выживших в радиусе 20 блоков: 0,5 с, а при двух и более наблюдателях — 0,8 с. Неиспользованный заряд сохраняется.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  "ability:scp173-blackout": {
+    "id": "ability:scp173-blackout",
+    "description": "V: темнота по всей карте на 3 с. Базовая стоимость — 10 маны, КД — 180 с. Наблюдатели ускоряют восстановление и снижают стоимость следующего применения.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  "ability:scp173-melee": {
+    "id": "ability:scp173-melee",
+    "description": "10 урона. КД при контакте с целью — 5 с, при чистом промахе — 1,5 с. Прицел показывает удержание и близкую цель; попадание подтверждается импактом.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  "ability:mine-placement": {
+    "id": "ability:mine-placement",
+    "description": "V: установка выбранного типа. Движение и урон прерывают её без возврата ресурсов. Каска сапёра не даёт брони.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  "ability:remote-detonation": {
+    "id": "ability:remote-detonation",
+    "description": "Подрывает одну собственную зелёную мину ближе к направлению взгляда. Работает через стены и в нокдауне.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  "ability:enchanted-blood": {
+    "id": "ability:enchanted-blood",
+    "description": "V: защита себя или союзника под прицелом до 5 блоков. Длительность — 15 с, мана — 30, КД — 45 с. Нужна шляпа Хельсинга. Первый прошедший урон от маньяка накладывает на него слабость на 6 с и останавливает отсчёт перезарядок на 4 с. Уже готовые способности остаются доступны.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java"
+      }
+    ]
+  },
+  "ability:prey-study": {
+    "id": "ability:prey-study",
+    "description": "3 с наблюдения рядом с прицелом раскрывают ресурс и готовность способностей и перков маньяка. Дальность — 24 блока, сохранение сведений после потери контакта — 2 с.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java"
+      }
+    ]
+  },
+  "ability:engineer-workshop": {
+    "id": "ability:engineer-workshop",
+    "description": "V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  "ability:engineer-protection": {
+    "id": "ability:engineer-protection",
+    "description": "25 скрапа и 2 с подготовки дают 3 защиты, до 20 суммарно. Защита расходуется на поглощение урона перед HP. Повторное поедание — без КД.",
+    "conditions": [
+      "Правила и базовые значения относятся к Maniac 1.3; изменённые серверные настройки могут отличаться."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  "ability:death-sense": {
+    "id": "ability:death-sense",
+    "description": "Смерть видит сквозь стены выживших со здоровьем строго ниже половины текущего максимума в радиусе 7 блоков. Подсветка персональная и снимается при выходе цели из условий.",
+    "conditions": [
+      "Активный матч, живые участники в Survival/Adventure одной размерности."
+    ],
+    "availability": {},
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/death/DeathSenseManager.java"
+      }
+    ]
+  },
+  "perk:dash": {
+    "id": "perk:dash",
+    "description": "Кувырок вперёд до 5 блоков за две ячейки стамины. Первые 0,2 с дают уворот от прямых атак и снарядов; после движения +5% скорости на 2 с.",
+    "conditions": [
+      "На земле, впереди есть место. Недоступен при оглушении, фиксации Хельсингом и в штрафном слоте."
+    ],
+    "availability": {
+      "cooldown": "90 с"
+    },
+    "notes": [
+      "Заменяет «Медаль ГТО»; старые наборы автоматически используют новый перк."
+    ],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/common/DashPerk.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/DashMovement.java"
+      }
+    ]
+  },
+  "perk:gto-medal": {
+    "id": "perk:gto-medal",
+    "description": "В версии 1.3 «Медаль ГТО» заменена «Кувырком». Текущие параметры и правила доступны в связанной статье нового перка.",
+    "conditions": [],
+    "availability": {},
+    "notes": ["Старые наборы перков переводятся автоматически."],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/PerkRegistry.java"
+      }
+    ]
+  },
+  "ability:hook-throw": {
+    "id": "ability:hook-throw",
+    "description": "Добавлено прицеливание перед броском: траектория, точка попадания и возможность отменить попытку. Теперь можно сначала оценить бросок, а уже потом тянуть кого попало. Новое управление: Удерживайте ПКМ для прицеливания, отпустите для броска. ЛКМ отменяет. Смена слота, прокрутка, выбрасывание и перекладывание крюка тоже отменяют подготовку. Подсказка траектории: Линия полёта, точка попадания и проекция на поверхность. Цвет учитывает КД, ману и наведение на цель. Во время полёта: Второй бросок, атаки и удары по блокам недоступны. Переработаны столкновения, возврат, цепь и плавность полёта. После попадания: Замедление цели на 20% на 1 с после подтягивания. КД в слоте и HUD синхронизирован. Внешний вид: Новые модели крюка в руке и в полёте, анимация броска от первого лица.",
+    "conditions": [],
+    "availability": {
+      "cooldown": "25 с"
+    },
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/HookItem.java"
+      }
+    ]
+  },
+  "ability:death-teleport": {
+    "id": "ability:death-teleport",
+    "description": "ПКМ: подготовка 5,65 с, затем телепортация к случайному выжившему. Цель видит предупреждение. Стоимость — 7 маны, КД — 70 с.",
+    "conditions": [],
+    "availability": {
+      "cooldown": "70 с"
+    },
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/DeathScytheItem.java"
+      }
+    ]
+  },
+  "ability:damage-transfer": {
+    "id": "ability:damage-transfer",
+    "description": "Во время действия медицинской маски 50% входящего урона делится с ближайшим союзником в радиусе 4 блоков. Без подходящего союзника разделение не происходит. Длительность — 20 с, стоимость — 20 маны, КД — 60 с.",
+    "conditions": [],
+    "availability": {
+      "mana": "20 маны",
+      "cooldown": "60 с"
+    },
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/armor/MedicalMaskItem.java"
+      }
+    ]
+  },
+  "perk:catch-mistakes": {
+    "id": "perk:catch-mistakes",
+    "description": "Промах выжившего в QTE подсвечивает его только владельцу перка на 5 с. Перезарядка — 40 с.",
+    "conditions": [],
+    "availability": {
+      "cooldown": "40 с"
+    },
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/maniac/CatchMistakesPerk.java"
+      }
+    ]
+  },
+  "perk:sber-sprout": {
+    "id": "perk:sber-sprout",
+    "description": "Личный прогресс непрерывного ремонта извлекается за 5 маны; сохраняется 85%. Посадка на другой компьютер стоит 3 маны. Минимум для извлечения — 0,5% личного прогресса. Округление до двух знаков; фазы 1–2.",
+    "conditions": ["Непрерывный личный вклад в ремонт; активные фазы 1–2."],
+    "availability": {
+      "mana": "5 маны на извлечение; 3 на посадку"
+    },
+    "notes": [],
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/survivor/SberSproutPerk.java"
+      }
+    ]
+  }
+}

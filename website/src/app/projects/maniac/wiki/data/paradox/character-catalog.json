@@ -1,0 +1,379 @@
+[
+  {
+    "id": "character:alchemist",
+    "slug": "alchemist",
+    "name": "Алхимик",
+    "data": {
+      "gameId": "alchemist",
+      "role": "survivor",
+      "style": "Поддержка · Отвлечение",
+      "description": "На карте появляются зельеварки, которые всю игру подсвечены Алхимику. После взлома компьютера получает случайный ингредиент.",
+      "sourceDescription": "Я соединю весь мир!",
+      "difficulty": 4,
+      "tags": ["Поддержка", "Отвлечение", "Побег", "Помеха", "Живучесть"],
+      "abilityIds": [],
+      "itemIds": ["item:alchemy-kit", "item:brewing-stand"]
+    }
+  },
+  {
+    "id": "character:shaman",
+    "slug": "shaman",
+    "name": "Шаман",
+    "data": {
+      "gameId": "shaman",
+      "role": "survivor",
+      "style": "Видение · Поддержка",
+      "description": "Видит маленьких духов, летающих вокруг маньяков. После взлома компьютера получает тотем.",
+      "sourceDescription": "Абуталабашунеба",
+      "difficulty": 3,
+      "tags": ["Видение", "Поддержка", "Живучесть"],
+      "abilityIds": [],
+      "itemIds": ["item:ancestral-totem", "item:ancestor-soul"]
+    }
+  },
+  {
+    "id": "character:helsing",
+    "slug": "helsing",
+    "name": "Хельсинг",
+    "data": {
+      "gameId": "helsing",
+      "role": "survivor",
+      "style": "Ослабление · Разведка",
+      "sourceDescription": "Ни одна блядина не уйдет от меня!",
+      "difficulty": 4,
+      "tags": ["Ослабление", "Разведка", "Поддержка"],
+      "description": "Охотник на чудовищ с арбалетом и заговорённой кровью. Изучайте маньяка, ослабляйте его болтами и защищайте союзников. У добычи тоже появились зубы.",
+      "abilityIds": ["ability:enchanted-blood", "ability:prey-study"],
+      "itemIds": [
+        "item:helsing-crossbow",
+        "item:helsing-hat",
+        "item:helsing-iron-bolt",
+        "item:helsing-rune-bolt",
+        "item:helsing-silver-bolt",
+        "item:helsing-enchanted-bolt"
+      ],
+      "relatedIds": ["mechanic:helsing-hunt"]
+    }
+  },
+  {
+    "id": "character:techies",
+    "slug": "techies",
+    "name": "Течис",
+    "data": {
+      "gameId": "techies",
+      "role": "survivor",
+      "style": "Ловушки · Поддержка",
+      "sourceDescription": "Не волнуйтесь, мы всё уберём. Ну, то, что осталось",
+      "difficulty": 0,
+      "tags": ["Ловушки", "Поддержка"],
+      "description": "Класс с тремя типами мин и ручным подрывом. Перекройте проход, выбейте ману или дождитесь, пока маньяк подойдёт к зелёной мине. Только предупредите своих.",
+      "abilityIds": ["ability:mine-placement", "ability:remote-detonation"],
+      "itemIds": [
+        "item:techies-helmet",
+        "item:techies-remote",
+        "item:techies-mine-red",
+        "item:techies-mine-green",
+        "item:techies-mine-blue"
+      ],
+      "relatedIds": ["mechanic:mines"]
+    }
+  },
+  {
+    "id": "character:engineer",
+    "slug": "engineer",
+    "name": "Инженер",
+    "data": {
+      "gameId": "engineer",
+      "role": "survivor",
+      "style": "Поддержка · Контроль",
+      "sourceDescription": "Этот проход пока закрыт. А шум — вообще не отсюда.",
+      "difficulty": 4,
+      "tags": ["Поддержка", "Контроль", "Отвлечение"],
+      "description": "Получает скрап за взлом компьютеров и тратит его на баррикады, акустические панели и защиту. Закройте проход, а шум отправьте в соседнюю комнату.",
+      "abilityIds": [
+        "ability:engineer-workshop",
+        "ability:engineer-protection"
+      ],
+      "itemIds": [
+        "item:engineer-tablet",
+        "item:engineer-remote",
+        "item:engineer-barricade",
+        "item:engineer-panel",
+        "item:engineer-scrap"
+      ],
+      "relatedIds": ["mechanic:engineering"]
+    }
+  },
+  {
+    "id": "character:forester",
+    "slug": "forester",
+    "name": "Лесничий",
+    "data": {
+      "gameId": "forester",
+      "role": "survivor",
+      "style": "Ловушки · Разведка",
+      "sourceDescription": "Знает каждую тропу и встречает незваных гостей во всеоружии.",
+      "difficulty": 3,
+      "tags": ["Ловушки", "Разведка", "Контроль"],
+      "description": "Класс с капканом, перцовой шашкой и фонариком. Задержите преследователя, выдайте его чиханием или ослепите, чтобы выиграть время для команды.",
+      "abilityIds": [],
+      "itemIds": [
+        "item:forester-trap",
+        "item:pepper-canister",
+        "item:forester-flashlight"
+      ],
+      "relatedIds": ["mechanic:forester-equipment"]
+    }
+  },
+  {
+    "id": "character:mefedronshchik",
+    "slug": "mefedronshchik",
+    "name": "Мефедронщик",
+    "data": {
+      "gameId": "mefedronshchik",
+      "role": "survivor",
+      "style": "Отвлечение · Мобильность",
+      "description": "После взлома компьютера получает ещё один шприц адреналина. Каждый шприц ускоряет рост зависимости, но сразу снижает текущую шкалу. Точные значения указаны на шприце.",
+      "sourceDescription": "Если двойная доза не поможет, то я даже не знаю!",
+      "difficulty": 3,
+      "tags": ["Отвлечение", "Мобильность", "Побег"],
+      "abilityIds": ["ability:smoke-cloud"],
+      "itemIds": ["item:adrenaline-syringe", "item:bong"]
+    }
+  },
+  {
+    "id": "character:scientist",
+    "slug": "scientist",
+    "name": "Учёный",
+    "data": {
+      "gameId": "scientist",
+      "role": "survivor",
+      "style": "Хаккер · Побег",
+      "description": "Вносит вклад во взлом компьютера быстрее других выживших. После взлома добавляет прогресс каждому незавершённому компьютеру.",
+      "sourceDescription": "I am perfectly suited for this environment",
+      "difficulty": 4,
+      "tags": ["Хаккер", "Побег"],
+      "abilityIds": ["ability:quantum-swap"],
+      "itemIds": ["item:quantum-teleport"]
+    }
+  },
+  {
+    "id": "character:dodepovich",
+    "slug": "dodepovich",
+    "name": "Никита Додепович",
+    "data": {
+      "role": "survivor",
+      "style": "Риск · Поддержка",
+      "description": "Использует особые монетки и казино-автомат. Удачный розыгрыш помогает пережить опасный момент, неудачный оборачивается новой проблемой.",
+      "abilityIds": [],
+      "itemIds": ["item:dodepovich-coins", "item:slot-machine"],
+      "gameId": "dodepovich",
+      "sourceDescription": "Азартный выживший, который решает проблемы монеткой и автоматом. Удача может спасти его, но долг казино всегда найдёт способ вернуться.",
+      "difficulty": 4,
+      "tags": ["Риск", "Поддержка", "Мобильность", "Помеха", "Живучесть"]
+    }
+  },
+  {
+    "id": "character:agent",
+    "slug": "agent",
+    "name": "Агент 47",
+    "data": {
+      "gameId": "agent",
+      "role": "maniac",
+      "style": "Дальний бой · Прогресс",
+      "description": "Всегда имеет отмеченную цель, за устранение которой получает деньги. Тратит заработанные деньги на особое снаряжение.",
+      "sourceDescription": "Пять врагов - пять наград",
+      "difficulty": 4,
+      "tags": ["Дальний бой", "Прогресс"],
+      "abilityIds": [],
+      "itemIds": ["item:agent-pistol", "item:agent-knife", "item:agent-armor"]
+    }
+  },
+  {
+    "id": "character:pudge",
+    "slug": "pudge",
+    "name": "Мясник",
+    "data": {
+      "gameId": "pudge",
+      "role": "maniac",
+      "style": "Ближний бой · Контроль",
+      "description": "Бросает хук и притягивает задетое существо. Устранения навсегда увеличивают максимальное здоровье.",
+      "sourceDescription": "Свежее мясо!",
+      "difficulty": 2,
+      "tags": ["Ближний бой", "Контроль"],
+      "abilityIds": ["ability:hook-throw"],
+      "itemIds": ["item:hook", "item:pudge-armor"]
+    }
+  },
+  {
+    "id": "character:death",
+    "slug": "death",
+    "name": "Смерть",
+    "data": {
+      "gameId": "death",
+      "role": "maniac",
+      "style": "Прогресс · Мобильность",
+      "description": "Обнаруживает тяжело раненых выживших поблизости. При активации телепортируется к случайному выжившему.",
+      "sourceDescription": "Memento mori",
+      "difficulty": 5,
+      "tags": ["Прогресс", "Мобильность", "Неожиданность", "Ближний бой"],
+      "abilityIds": ["ability:death-teleport", "ability:death-sense"],
+      "itemIds": ["item:death-scythe", "item:death-armor"]
+    }
+  },
+  {
+    "id": "character:ursa",
+    "slug": "ursa",
+    "name": "Урса",
+    "data": {
+      "gameId": "ursa",
+      "role": "maniac",
+      "style": "Мобильность · Преследователь",
+      "description": "Повторные удары накапливают заряды, увеличивающие урон по этой цели. Прыгает вперёд и наносит урон при приземлении.",
+      "sourceDescription": "Не буди во мне зверя. Первобытная ярость медведя не знает пределов - каждый удар делает Урсу сильнее, а её мощные лапы способны настигнуть жертву молниеносным прыжком.",
+      "difficulty": 2,
+      "tags": ["Мобильность", "Преследователь", "Ближний бой"],
+      "abilityIds": ["ability:beast-leap"],
+      "itemIds": ["item:ursa-armor", "item:beast-claw"]
+    }
+  },
+  {
+    "id": "character:plague-doctor",
+    "slug": "plague-doctor",
+    "name": "Чумной доктор",
+    "data": {
+      "gameId": "plague_doctor",
+      "role": "maniac",
+      "style": "Периодический урон · AoE",
+      "description": "Заражает ближайших врагов чумой. После взлома компьютера появляется Чумной зомби.",
+      "sourceDescription": "Мои снадобья дарят либо жизнь, либо вечный сон",
+      "difficulty": 1,
+      "tags": ["Периодический урон", "AoE", "Призыватель", "Ближний бой"],
+      "abilityIds": ["ability:plague-orb"],
+      "itemIds": ["item:plague-lantern", "item:plague-armor"]
+    }
+  },
+  {
+    "id": "character:ghost",
+    "slug": "ghost",
+    "name": "Призрак",
+    "data": {
+      "role": "maniac",
+      "style": "Контроль · Скрытность",
+      "description": "Исчезает из виду и вселяется в выживших. Играет на неожиданности: не каждая встреча с союзником оказывается безопасной.",
+      "abilityIds": ["ability:ghost-possession", "ability:phantom-veil"],
+      "itemIds": ["item:toy-knife", "item:ghost-hand", "item:ghost-armor"],
+      "gameId": "ghost",
+      "sourceDescription": "Люди пешки - мир орешки",
+      "difficulty": 5,
+      "tags": ["Контроль", "Скрытность", "Неожиданность", "Мобильность"]
+    }
+  },
+  {
+    "id": "character:necromancer",
+    "slug": "necromancer",
+    "name": "Некромант",
+    "data": {
+      "gameId": "necromancer",
+      "role": "survivor",
+      "style": "Поддержка · Прогресс",
+      "description": "Может пережить один смертельный удар.",
+      "sourceDescription": "Душа ушла к богам, так что тело им не нужно",
+      "difficulty": 2,
+      "tags": ["Поддержка", "Прогресс", "Отвлечение", "Живучесть"],
+      "abilityIds": [],
+      "itemIds": ["item:salt", "item:dead-staff"]
+    }
+  },
+  {
+    "id": "character:doctor",
+    "slug": "doctor",
+    "name": "Доктор",
+    "data": {
+      "gameId": "doctor",
+      "role": "survivor",
+      "style": "Поддержка · Живучесть",
+      "description": "Может следить за оставшимся здоровьем других выживших. Может перенаправить следующую входящую атаку на ближайшего союзника во время действия способности.",
+      "sourceDescription": "Врача вызывали?",
+      "difficulty": 3,
+      "tags": ["Поддержка", "Живучесть"],
+      "abilityIds": ["ability:damage-transfer"],
+      "itemIds": ["item:bandages", "item:medical-tablet"]
+    }
+  },
+  {
+    "id": "character:freddy-bear",
+    "slug": "freddy-bear",
+    "name": "Мишка Фредди",
+    "data": {
+      "gameId": "freddy_bear",
+      "role": "maniac",
+      "style": "Неожиданность · Контроль",
+      "description": "При активации оглушает ближайших выживших. Поддерживает особый генератор; если его заряд иссякнет, выжившие погрузятся во тьму.",
+      "sourceDescription": "Оу оу оу оу оу оу оу",
+      "difficulty": 5,
+      "tags": ["Неожиданность", "Контроль", "Ближний бой"],
+      "abilityIds": ["ability:musical-wave"],
+      "itemIds": ["item:microphone", "item:freddy-armor"]
+    }
+  },
+  {
+    "id": "character:keeper-of-nightmares",
+    "slug": "keeper-of-nightmares",
+    "name": "Хранитель кошмаров",
+    "data": {
+      "role": "maniac",
+      "style": "Контроль · Испытания",
+      "description": "Воздействует на рассудок выживших и отправляет их в кошмарные испытания. Заставляет следить не только за маршрутом, но и за самим охотником.",
+      "abilityIds": ["ability:abyss-gaze", "ability:concentrated-nightmare"],
+      "itemIds": ["item:nightmare-lighter", "item:awakening-needle"],
+      "model": "keeper-nightmares",
+      "gameId": "keeper_of_nightmares",
+      "sourceDescription": "Бабадзаки научился уворачиваться от ремня с задержкой, поэтому батя начал давить психологически",
+      "difficulty": 5,
+      "tags": ["Контроль", "Испытания", "Психологическое давление"]
+    }
+  },
+  {
+    "id": "character:warden",
+    "slug": "warden",
+    "name": "Варден",
+    "data": {
+      "gameId": "warden",
+      "role": "maniac",
+      "style": "Эхолокация",
+      "sourceDescription": "Сердце стучит? Сейчас исправим",
+      "difficulty": 5,
+      "tags": ["Эхолокация"],
+      "description": "Маньяк со звуковым зрением. Окружение проявляется затухающими точками в ответ на шум. Тихое движение помогает спрятаться, но чужой шум тоже может вас выдать.",
+      "abilityIds": [
+        "ability:warden-sniff",
+        "ability:warden-wave",
+        "ability:warden-melee"
+      ],
+      "itemIds": [],
+      "relatedIds": ["mechanic:warden-senses"]
+    }
+  },
+  {
+    "id": "character:scp-173",
+    "slug": "scp-173",
+    "name": "SCP-173",
+    "data": {
+      "gameId": "scp_173",
+      "role": "maniac",
+      "style": "Контроль",
+      "sourceDescription": "Моргни, если нужна помощь",
+      "difficulty": 5,
+      "tags": ["Контроль"],
+      "description": "Статуя не может самостоятельно двигаться и атаковать, пока на неё смотрят. Выжившие моргают, долгое наблюдение усиливает давление, а сама статуя может погасить свет. Не отводите взгляд.",
+      "abilityIds": [
+        "ability:scp173-tension",
+        "ability:scp173-blackout",
+        "ability:scp173-melee"
+      ],
+      "itemIds": [],
+      "relatedIds": ["mechanic:scp173-gaze"]
+    }
+  }
+]

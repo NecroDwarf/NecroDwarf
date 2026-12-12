@@ -266,6 +266,21 @@
 .rich p {
   margin: 14px 0;
 }
+.page[data-chronicle="1.3"] .rich [data-role="table-wrap"] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.page[data-chronicle="1.3"] .rich table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.page[data-chronicle="1.3"] .rich th,
+.page[data-chronicle="1.3"] .rich td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid #5c7b704f;
+  font-size: 14px;
+}
 .rich h3 {
   font-size: 21px;
   line-height: 1.4;

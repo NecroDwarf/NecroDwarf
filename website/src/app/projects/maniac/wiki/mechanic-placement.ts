@@ -4,6 +4,12 @@ import type { EntityId } from "./data/types";
 export const mechanicOwners: Readonly<
   Record<string, EntityId<"character" | "perk">>
 > = {
+  "mechanic:warden-senses": "character:warden",
+  "mechanic:scp173-gaze": "character:scp-173",
+  "mechanic:mines": "character:techies",
+  "mechanic:helsing-hunt": "character:helsing",
+  "mechanic:forester-equipment": "character:forester",
+  "mechanic:engineering": "character:engineer",
   "mechanic:sanity": "character:keeper-of-nightmares",
   "mechanic:nightmare-trials": "character:keeper-of-nightmares",
   "mechanic:addiction": "character:mefedronshchik",
@@ -23,6 +29,7 @@ export const mechanicOwners: Readonly<
   "mechanic:color-roulette": "perk:color-roulette",
 };
 export const removedCatalogEntries = new Set<string>([
+  "perk:gto-medal",
   "item:recipe-book",
   "mechanic:traps",
 ]);

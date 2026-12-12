@@ -1,4 +1,6 @@
+import { paradoxPerkMeta } from "./paradox-perk-metadata";
 export const perkRouteMeta = [
+  ...paradoxPerkMeta,
   {
     id: "perk:bigmoney",
     slug: "bigmoney",

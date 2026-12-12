@@ -1,0 +1,750 @@
+{
+  "commit": "73c914e0bfeb8eb3ec111d20baea11fe25403216",
+  "branch": "union-version-1.3",
+  "reviewedOn": "2026-12-10",
+  "baseline": "8692f66dc76582144be85d553d43a41f189b64e7",
+  "note": "Local read-only source import. Base server configuration values; unchanged entities retain the audited baseline data. Historical releases are preserved.",
+  "codeFiles": [
+    {
+      "path": "docs/engineer.md",
+      "bytes": 11068,
+      "sha256": "41249d828296a079816be731530c09ee538378c4e9788468a728440068b243fc"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/ModItems.java",
+      "bytes": 20063,
+      "sha256": "944ab3efab9eab6692002215379a66cb9c4fe61b562b247dca476baf7e79e5f2"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java",
+      "bytes": 3330,
+      "sha256": "aad16b90b8accf5d5aca227e8fe8c3d6b6aad13026c431497cf09c9dac652884"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/AgentClass.java",
+      "bytes": 1091,
+      "sha256": "91a4410ba789188d00bc586a2ad417df35af4913d8d6c98c62eddb92b47a48ee"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/DeathClass.java",
+      "bytes": 1445,
+      "sha256": "93b37b297a0be9ce6c06ca7e3c3f38cdc76cef284c6928aa255a7e812e6ec838"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/FreddyBearClass.java",
+      "bytes": 1236,
+      "sha256": "ba42bdcaa4947d92da5f179f612e05f259f5e47ec044d10293e2b8d6d41fb1ee"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/GhostClass.java",
+      "bytes": 1735,
+      "sha256": "fd39b1ca33b7dd2c7a2c4d8c6dfe31e1d81669591dae0309251fae184307fd8a"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/KeeperOfNightmaresClass.java",
+      "bytes": 1812,
+      "sha256": "dad63a294beb0951255f20c65cd6deda17dc7fd5bc37006c3d92e3ec7f060a85"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/PlagueDoctorClass.java",
+      "bytes": 1402,
+      "sha256": "afbc750638a664c403ba904548a06a0d30fa1116739a70b0b3c922abb6a74807"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/PudgeClass.java",
+      "bytes": 1121,
+      "sha256": "633287646aa0d41859ee3cb5fdece9d82b97663d7901944612872016287ed950"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java",
+      "bytes": 3815,
+      "sha256": "443e26f42477e75f276d7e09c749dd9b8f2c45c627a109818daaeca21ebacaf9"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/UrsaClass.java",
+      "bytes": 1623,
+      "sha256": "ed8677a6e4ccc2c83450ecdffd8afcbb039821aeefd3327847560255226001fc"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java",
+      "bytes": 2973,
+      "sha256": "26758acb56e2804ea6b7ae50e7156a58c4e19a11f2c08a60064e59519679324b"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/AlchemistClass.java",
+      "bytes": 1542,
+      "sha256": "6121f17bbb94107bbc17328b3f6e9c2dcf0a10870b549b4ed448fd1f0628648a"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/DoctorClass.java",
+      "bytes": 1260,
+      "sha256": "e1b67ec51f0fdb99779c04b8f3dbb5c7cc023bc49468291b4c8ea67e7048e879"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/DodepovichClass.java",
+      "bytes": 1745,
+      "sha256": "920c00409cd9d298a23dc2a82e948ffb2ec84de04926457540dc2a82ed1bb277"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java",
+      "bytes": 3550,
+      "sha256": "442ab31fb8a912f07123b6be58e41317213c961e9540673bea47e62d0a3573b0"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java",
+      "bytes": 2399,
+      "sha256": "1fc7db7dba5da11b4c98e66cb00626dc1039d16e9385019c93928fda963fb6f1"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java",
+      "bytes": 2124,
+      "sha256": "652a25f593d7c5ae15e382e807a25f6501bf6c06a612996580596f7b09cc3378"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/MefedronshchikClass.java",
+      "bytes": 2827,
+      "sha256": "fe1d2d62a0ba42084f663e1f6cbeb146ebc1eab9bd67e7bbba490d8151b6647d"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/NecromancerClass.java",
+      "bytes": 1269,
+      "sha256": "178114b17e0409dd10f217dae083c34d0c7cad8838f658508c14fab67200e531"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/ScientistClass.java",
+      "bytes": 1251,
+      "sha256": "93f99e7dd80913125214eeda9c79fb73173b9a2aba8c9b34f0c190d111dae041"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/ShamanClass.java",
+      "bytes": 1069,
+      "sha256": "1b3985b829b272ace7f6e11383d17ff4fd4744f683e96d9cdb14d7f96cdfecfa"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java",
+      "bytes": 2453,
+      "sha256": "b2a9956b9dc2b9e2c853e8e7f016ae910a2adb92067c5f647b27f2eb1155ea02"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/death/DeathSenseManager.java",
+      "bytes": 4126,
+      "sha256": "ca87581abe05b6b0cc1cbf6988da52873b16741d0f7178427cba3c4aa6b1ccd8"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java",
+      "bytes": 2127,
+      "sha256": "18f96c88d137c3c879783cebade97bdfbf4314727c3b3f5c0cdee6b24eff4535"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/forester/ForesterRules.java",
+      "bytes": 1848,
+      "sha256": "e21fcb330b3e4c29d18ab1396c5e3632d7eab42cdbe681ca91c6a8417bb023ee"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java",
+      "bytes": 2755,
+      "sha256": "2293174f320a4ff71b08d6d7dbf05c264fd9433a015ac3c8e12319c71bd765c6"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingManager.java",
+      "bytes": 15491,
+      "sha256": "a8dd556d80a65a42a31890331ded3e47905a71f9d6e302ac69d0de60b981efd4"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/item/DeathScytheItem.java",
+      "bytes": 18574,
+      "sha256": "00752b029703ee24da726ee1093a158fd14479ff277591435be86117a5d24e30"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/item/HookItem.java",
+      "bytes": 7600,
+      "sha256": "8faab487a1f0c34803bc8688c1bd51f10d539bd1e0661860f06660f4e5efe799"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/item/armor/MedicalMaskItem.java",
+      "bytes": 10861,
+      "sha256": "0a33c011a484274fa7d29f4d8deca4b55c376ca786da9f9db389600ec23874cb"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/perk/PerkRegistry.java",
+      "bytes": 4321,
+      "sha256": "1ea8142f3dbb389ac3b54f6f4feafa778fbb435febfb78b1ac434f2577379eca"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/perk/perks/common/DashPerk.java",
+      "bytes": 1139,
+      "sha256": "75ca9a8165a8cb950fc94e7dc0e70d9d45285d20a8b3617dabbd3e298328b4b2"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/perk/perks/maniac/CatchMistakesPerk.java",
+      "bytes": 5163,
+      "sha256": "6c0d1719200aca75eb7c3ffeef5fcda1604223e5709a5d4f549cae78ecc60c46"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/perk/perks/survivor/SberSproutPerk.java",
+      "bytes": 2839,
+      "sha256": "14612d0cf005b8ef9a27282f0e802ba9362ac18fa57f1b3f633afd5513c77b31"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/settings/GraphicsMode.java",
+      "bytes": 2400,
+      "sha256": "689919bd640c5ad1d76ef8ce75ef5a30dc5643de0a87c60e3a442249a6812b59"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/stamina/DashMovement.java",
+      "bytes": 8986,
+      "sha256": "eefb0e8a53f72fc05038d18d9a5386b8c1733548f49b14329e3968d05a03e9c3"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/stamina/Stamina.java",
+      "bytes": 1346,
+      "sha256": "91bd60f20d4c8a1bc3388762be2f4170d0653bc1cafa5917b888ede821d40348"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/stamina/StaminaManager.java",
+      "bytes": 7273,
+      "sha256": "832c04e0a987ff344515e620d89805ecf865bab84f5df79b1418f45830fd0176"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/stamina/StaminaMovement.java",
+      "bytes": 650,
+      "sha256": "d6c8160a118cdf81e1ef2e5c40113bc0e4da95fa005800b10565c9be8b55080c"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/techies/MineType.java",
+      "bytes": 1266,
+      "sha256": "3a64a958ca70fcd4de85536c8aa504dcc2fbe469e2c2d796a5889f38dcac9a7e"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java",
+      "bytes": 32937,
+      "sha256": "974e3cdd071894e09d79c70549611e5c250ce19a93583498c2a0e131f2ed5264"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/warden/WardenShriekerManager.java",
+      "bytes": 6100,
+      "sha256": "9c5bba489de2c4daa07ecee408ee7ba442b6e12d3921be6fce34bc44de49a1c7"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/warden/WardenShriekerRules.java",
+      "bytes": 820,
+      "sha256": "d728c708644e973f77b4428db2b1b697bd0943118c47dc1244319c11fd945da1"
+    },
+    {
+      "path": "src/main/java/org/example/maniacrevolution/warden/WardenSniffManager.java",
+      "bytes": 6811,
+      "sha256": "be77a5f126839a5bd73d0950de7d97bfa36a226094770c2a4e2889f166cc6d89"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/alchemist_portrait_refresh.png",
+      "sourceSha256": "c1a39512b1ccde8cb0b75bc0d56a24d279ab569ac9931947d3713c5e3d63bda5",
+      "target": "characters/alchemist-large.webp",
+      "sha256": "d86b6f7ff2fa6e6bad3a662306949f48a1c89fbef93c00bbbc4fe58a0220eb79"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/alchemist_selection_refresh.png",
+      "sourceSha256": "1b23d480dda3870961dde9229e80344b41f66dcfed0b54a7a73f50c898552860",
+      "target": "characters/alchemist-card.webp",
+      "sha256": "2b3b2a1dc410e70bfc213659fdaa4d1a5cfbb6f9f0933df669d488a4bf234826"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/shaman_portrait_refresh.png",
+      "sourceSha256": "fbb29ac92f40111b25ee0d2b1db8e25fbf3929b1849524f1db4909e6ee69fc58",
+      "target": "characters/shaman-large.webp",
+      "sha256": "09b1a82aedb14b3619db3048ef7e4d60846949233333eb1002af881e2dffbc7f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/shaman_selection_refresh.png",
+      "sourceSha256": "3f9ac4b731fc0478790e45936c89ab98585e8f5058a173ef49c96d7296730d32",
+      "target": "characters/shaman-card.webp",
+      "sha256": "cf02c78bc34bf24165ad0f9aa6272382bda5ace045c7846d547fb23b62fcfcf8"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/helsing.png",
+      "sourceSha256": "9f9512882e7b7931ef398e56f3930a79fd4d417c2b8685e763b1ac91a6762fe8",
+      "target": "characters/helsing-large.webp",
+      "sha256": "9cac1817a471b36fe277f5d0d258ef8b31f87e0a4d96485cc6f9ba0c8d204fc3"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/helsing_selection.png",
+      "sourceSha256": "3580f0167851035fe60e31ef3f37976291f4ad9dac2b70bacef5fdadd1fb38ce",
+      "target": "characters/helsing-card.webp",
+      "sha256": "5938da70b62d30a8da0e9f59e47b220896fff179b1988ca40e87edece6279c2d"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/techies.png",
+      "sourceSha256": "4ff07390121f37ef7c460a901e8ab4f0faa4cbfc11c0f3d2fa94db67451a80f3",
+      "target": "characters/techies-large.webp",
+      "sha256": "5040ec09d495ad85dff980fc4ab1182657a444052e4bf0fed26931f2b59eb7cb"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/techies_selection.png",
+      "sourceSha256": "003d7830264f91422d9d37561a0156b157ba0ce57847cca6a4cf8cc0f0fc0755",
+      "target": "characters/techies-card.webp",
+      "sha256": "63c0d33385d9a569b7404dd1232804973be2ff106d07824dbb6da0eb46cc5a71"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/engineer.png",
+      "sourceSha256": "2b3bb52914ce1bb4ed9c11555f511bda0a6a17e82894ff0d3f81e21da17a0ac8",
+      "target": "characters/engineer-large.webp",
+      "sha256": "dd43e255a17ca088de3546127d07cd1ea4f0be91f0bc1be9b8403f8ea3e6badc"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/engineer_selection.png",
+      "sourceSha256": "895a34aa5dcb044b2987a4fa69409fe7632d5fd3d61a57503591d84b54a6e3af",
+      "target": "characters/engineer-card.webp",
+      "sha256": "593a33e3c797fe6809ed9f46bc01677ec9e216fca0e3970751caaf0a408e1a43"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/forester.png",
+      "sourceSha256": "1355aeb07bba51e1ae68acc99ccd8adbe4777168f7d568800e065b49b4cd6208",
+      "target": "characters/forester-large.webp",
+      "sha256": "56d9ac9bea2639931dd234cd0fc15cafe18a0f793743a82b90fd26b140e4846f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/forester_selection.png",
+      "sourceSha256": "d9590785d87b9d92ad450f8ee9ce0cc95aa3d5aac1292a8541783e1db8bcaa9d",
+      "target": "characters/forester-card.webp",
+      "sha256": "a03052311a5925880e1c73c6740bddf6d4cd153c7fa0c52d2162d4c0776029f4"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/mefedronshchik_portrait_refresh.png",
+      "sourceSha256": "f8e096e04ff21babd992b1c8120e355fa1c11481a9c35d6f0d00630a26b70309",
+      "target": "characters/mefedronshchik-large.webp",
+      "sha256": "5e81a86d83b329c249f917c15f47a114e105d2897fe5d0d6c0ecefec19c8e8ee"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/mefedronshchik_selection_refresh.png",
+      "sourceSha256": "7cf03824132a4214c2dd33ecb772b19e3c58393af676dfc5f5bfd2ae7d462aec",
+      "target": "characters/mefedronshchik-card.webp",
+      "sha256": "06c3dbf0049c3974dd4f5632288993510beb65f0714f29fa9108d7644ecf8bfc"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/scientist_portrait_refresh.png",
+      "sourceSha256": "e4188100f29b63814d8b19d337e1b492b41048e6fa85593d53f606b9b703dc05",
+      "target": "characters/scientist-large.webp",
+      "sha256": "2963a8cf715d46f56e70039566a2aec45d6193235574189a33b9c68559d495be"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/scientist_selection_refresh.png",
+      "sourceSha256": "fc67cdc062c60880d323228b6c78d810b39053d9febe2e1bb24f31fdc0530977",
+      "target": "characters/scientist-card.webp",
+      "sha256": "1b0acb6002275a6cd8ba65bc73c3e490fc0520a0767e9327d3755b7c964eef0b"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/dodepovich_portrait_refresh.png",
+      "sourceSha256": "db74a654276953575213a3e1d5f3de492de01bb56e9dc568f7c1a595a80ae8e8",
+      "target": "characters/dodepovich-large.webp",
+      "sha256": "2cce21f0f531f3323a36e25042d860da30b84c1c156ce7fa6038c1de07828c57"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/dodepovich_selection_refresh.png",
+      "sourceSha256": "c076be2d4d3b3bf5ad727bd3dd37d984ab49ec3d55eaf6cbbc5f21c055bb367d",
+      "target": "characters/dodepovich-card.webp",
+      "sha256": "2f2ff5a8dc3118895442655015d142b840fdde42864d811582bd7c6a9c388985"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/agent_portrait_refresh.png",
+      "sourceSha256": "4964673105587bcbc3443c9ce540f57b1f8504e4f54b419a14ae83e7e43ff2d4",
+      "target": "characters/agent-large.webp",
+      "sha256": "102a06fbc3eeab01343f25d9cabb07a48c4283e47ee815330214799408d4f5b3"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/agent_selection_refresh.png",
+      "sourceSha256": "67bcb2d290778f205f2fb70c16de58bfcfb527f498c2a2430557d189a2f130a7",
+      "target": "characters/agent-card.webp",
+      "sha256": "02fb9935e19757a437e864f2cfa0ed04b58da421410680b000bfe7dd24c217cd"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/pudge_portrait_refresh.png",
+      "sourceSha256": "13b5f67f5b1f945c2c136fc06ba6cb57740ad1774cc4c3481b75ff4ba7688a51",
+      "target": "characters/pudge-large.webp",
+      "sha256": "9311d6a22991bffdd6227a8d1a9c88a6b38d865a7ce546a0e9610c45f3ab7352"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/pudge_selection_refresh.png",
+      "sourceSha256": "5478f33579917621d7b1f06cdaa2ed232d22f992fcf835286ec30b13b24c6ecf",
+      "target": "characters/pudge-card.webp",
+      "sha256": "22b303fcf91c86ae629bd0a0dd1a764b0658afbad0d7b99b38c5ead4404bc1b8"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/death_portrait_refresh.png",
+      "sourceSha256": "81a1c85b7e1bcc754cb7c68fc281fe1086144897b6885da136dd09a1d71fe9c9",
+      "target": "characters/death-large.webp",
+      "sha256": "fef885121c3eea39898a4fd6696d861c5152e467c4de86a2221d7bbb8cbae98c"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/death_selection_refresh.png",
+      "sourceSha256": "4cc0c2f73f7ed4ca186b081398e605c95151f7ab7113c96a3d7d948bf3ba4811",
+      "target": "characters/death-card.webp",
+      "sha256": "8a9b1c184805727b9687f73e2b5c79da40b7aba1797f8d7123982d9bc74ba795"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/ursa_portrait_refresh.png",
+      "sourceSha256": "bcb6db895644e5a03ec0ff2c35a1534ef5dbb1927dd64adea527e1f4e9d8f2f7",
+      "target": "characters/ursa-large.webp",
+      "sha256": "e594be690ccaeb943b5dc0df51a9a240aa3b6c1525113765d6c2c107cca98c21"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/ursa_selection_refresh.png",
+      "sourceSha256": "d5707d3fd6e129a3a84a66b6142fe2deb3ca70682f4847d089bcf16b15576891",
+      "target": "characters/ursa-card.webp",
+      "sha256": "fcbdc7e915cbf1d18e2e530bdf2ffb052d33bc6848839d5051e29375e8934af2"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/plague_doctor_portrait_refresh.png",
+      "sourceSha256": "09f97f67be137c9063c3b537cd1c25dd4fc8b445325aa579776af8e5463019e3",
+      "target": "characters/plague_doctor-large.webp",
+      "sha256": "a5d9f24f0fbff05f07631f63408f24cea8fe619a7234dd3831521e46209da775"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/plague_doctor_selection_refresh.png",
+      "sourceSha256": "84a75fc5c3ea44672e521fb5b6356532e29bde6e96dd453caf42c90b38b60f9f",
+      "target": "characters/plague_doctor-card.webp",
+      "sha256": "a62b6498b3354b8cfdc0a7c67a61985a7d0feb029f7a1f999fe28b1efca23f48"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/ghost_portrait_refresh.png",
+      "sourceSha256": "561ec3b263772477839e84a04dde5fc906c991939bf418ac5c85a521b8b80d43",
+      "target": "characters/ghost-large.webp",
+      "sha256": "0af8c78d4f02b45114c3095195dbf3546dfd189a5b661596f86fe0aab239affd"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/ghost_selection_refresh.png",
+      "sourceSha256": "4438c8e6a041812a5612a3c97634edf3789bc62912febe4155917dc803a6a493",
+      "target": "characters/ghost-card.webp",
+      "sha256": "116273ab0333acf862796c474d6319a5e4147d3ee17b02eb3258927666bf2b3b"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/necromancer_portrait_refresh.png",
+      "sourceSha256": "df089cf9afd8739f513e8579e4400afd8fcc30f1bc2e10251eae13ec2ee5e2ca",
+      "target": "characters/necromancer-large.webp",
+      "sha256": "ecd131d3671ef9ff7153c8c0a32f74d1cc91edee1d0cfc74672d27755b5c8d74"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/necromancer_selection_refresh.png",
+      "sourceSha256": "e2b7a6b5125f9e7f37cc89339741cad8e0935aa73ba0b9b2e206160ef2cbfa12",
+      "target": "characters/necromancer-card.webp",
+      "sha256": "fefe68e0d0b077f827cea5567d8ef09203f49dce20a63f12be2bac1664498e00"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/doctor_portrait_refresh.png",
+      "sourceSha256": "55d78ccb9c62e49c305326fcb86752f68a0192467574f5f87ef7811eb736f95b",
+      "target": "characters/doctor-large.webp",
+      "sha256": "ee373a9314466b65b37af0265e53af1731d7be11ed903ec2fd490305f44132fa"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/doctor_selection_refresh.png",
+      "sourceSha256": "afa02162fda4bdd2fc70278315e143320f04bd0e0299826f68b2ff7a4c79a634",
+      "target": "characters/doctor-card.webp",
+      "sha256": "e8f55a84bb0d1665d37a3dc0b686af029b51fbb5a61f854dcba730e384567563"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/freddy_bear_portrait_refresh.png",
+      "sourceSha256": "fffb65a382fa557cf959520b5ace56b12d13b726004cedf01bb8adc08e31a439",
+      "target": "characters/freddy_bear-large.webp",
+      "sha256": "dd95cbb7f95419b606b232fcec47dab6d88ff6a8b9a41bfce3f6d3433fe0d84c"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/freddy_bear_selection_refresh.png",
+      "sourceSha256": "d2b4ff742737e5f3ce6f4704fb670b44323b162355cd09f041cd1e6662052490",
+      "target": "characters/freddy_bear-card.webp",
+      "sha256": "04e0f60779cd296ad165b2adbf7fab3609f0017a21814d42af5a0bc794c16aed"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/keeper_of_nightmares_portrait_refresh.png",
+      "sourceSha256": "db0cb176179d9d1e6510a6d1e569985efc9f747d4ce94a3efcb8ebb4189fdbf5",
+      "target": "characters/keeper_of_nightmares-large.webp",
+      "sha256": "e9efd688d1c97a5dff1d1614148552e4fd836024c3c9d6780459c0ceacaaae30"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/keeper_of_nightmares_selection_refresh.png",
+      "sourceSha256": "0984eddfa17f6b8bf4bbdc92a31c8124b0ea29d06efcdb690ca4cdf969b900af",
+      "target": "characters/keeper_of_nightmares-card.webp",
+      "sha256": "cb7a7fd73741548a6cc8282916736926ce31b23779684218dbb9fc8e8f82cd0b"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/warden_portrait.png",
+      "sourceSha256": "82bc296c28a8ca80803b5cef8eb9d76a9e4086cfe2a08f464111b2e2ba6fd52e",
+      "target": "characters/warden-large.webp",
+      "sha256": "be010c7289e9e29f7653d70e872fabc43c34f2d8d3b3cc3d651f94a3a3661c03"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/warden_card.png",
+      "sourceSha256": "714d29d8bfa503943ae14a738d39aadfa01cd06664e3992a138dfb4241a6a4fb",
+      "target": "characters/warden-card.webp",
+      "sha256": "c7916d3b2dc68fc117180b96b3d5ebbc5caf48c838677a54a434522073d3e8d5"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/scp_173_portrait_lore.png",
+      "sourceSha256": "d0d953f936950c463711a5a2b014fff8c6d47079027459ed76468f94c9055ab4",
+      "target": "characters/scp_173-large.webp",
+      "sha256": "27e2d3eef7d8db7d182751f4c930588a075b75f8a4e5844bbed9678179da82cb"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/frescos/scp_173_card_lore.png",
+      "sourceSha256": "cd426d7f16cfd4ce99b80ca1aa8974f17ede25748f922bd1dbf26fcba72b2dfe",
+      "target": "characters/scp_173-card.webp",
+      "sha256": "9f421ef042403db776e5ee0c03dc54db8e99df4a2acbc01dec5a889fd097b13a"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_helmet.geo.json",
+      "sourceSha256": "990ac263c19c69ddc9a4fe1cfde870a1a1937172a72460ed95a76671acb234c9",
+      "target": "paradox-techies-helmet.webp",
+      "sha256": "d104736fe976ea2dba2b01ff2939dea15204d9f89a1846019e46bcab3eb3e624"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_remote.geo.json",
+      "sourceSha256": "53fd59a755c2ee0d735effa237879ea3f8e41f0cf70d418cd55e2df72531fb43",
+      "target": "paradox-techies-remote.webp",
+      "sha256": "7b7cf0b6057d47bf874937d91338a456b6bf192c2678b3f62872e87f85d93845"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_mine_green.geo.json",
+      "sourceSha256": "529238327d9fc6af18f1cb093ae042eb01080609f549fbe5f34e4d633e57af94",
+      "target": "paradox-techies-mine-green.webp",
+      "sha256": "2e74f1af0a9b124b3266d0e350dd6d49c54794ddd6a57cb3b936cc70a0be473d"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_mine_blue.geo.json",
+      "sourceSha256": "5e45a4039f6dddc740869ef15265a67561d360bae24296432c9088bcae9e834a",
+      "target": "paradox-techies-mine-blue.webp",
+      "sha256": "503beb2ef42bc04b3578b5ad87e28a103aad143e4b6bb8b673838e51ba6c9207"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/helsing_crossbow.geo.json",
+      "sourceSha256": "b4393d3391312a9a7c69230b8ae4a24fce4c33a57aeeaf74ec276434db794e88",
+      "target": "paradox-helsing-crossbow.webp",
+      "sha256": "a8e691e23ba9ddc24df8cfca39858526991b168b69c54fcc0a6ff8fed02127b3"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/helsing_hat.geo.json",
+      "sourceSha256": "3b55af078739c6fb2f516a574a3a3c1654e075e1d16d4dd676c9688366901901",
+      "target": "paradox-helsing-hat.webp",
+      "sha256": "7e61dff7aac69f554191a8344fcfd155b19fe5757b1181b3d05554a5cb755d92"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_iron_bolt.json",
+      "sourceSha256": "97bd5386d2648e7bfc3f2524ad4ecdded72097cbc686b5184e7df389343cf280",
+      "target": "paradox-helsing-iron-bolt.webp",
+      "sha256": "e32dd1751104973c82cd01a5e8cb85044b9df3aeed302f85734808a61160e421"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_rune_bolt.json",
+      "sourceSha256": "9e612be9a3fd531dcddc99ce159df31e7d1367c92744e06b21f8d894c50b06b2",
+      "target": "paradox-helsing-rune-bolt.webp",
+      "sha256": "92ec958177fad1d3027c5d2d97fcb147f631993db176b433314215c850326af9"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_silver_bolt.json",
+      "sourceSha256": "cabd9a5df9bfb53bb951a8a66fa971a37d1228787128ebec01b2806ed64ae2e0",
+      "target": "paradox-helsing-silver-bolt.webp",
+      "sha256": "77605a79bd566334a007d9b3ff428831c78e9e7e7063a364a04f2c05195083ad"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_enchanted_bolt.json",
+      "sourceSha256": "c0e2fb71c03ef61cf581169ce6ec9f6c56ac81931b8e6558a9c4741bf79a4c65",
+      "target": "paradox-helsing-enchanted-bolt.webp",
+      "sha256": "2bff7d91c0e6f3b5688760e2ba7e064d2c0e90aa6d04365f76b84a21822abcc3"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/pepper_canister.json",
+      "sourceSha256": "87fc6756ccfeadfaa264b0f882c7f82944e2eab7135bb816214cae53c87ce92a",
+      "target": "paradox-pepper-canister.webp",
+      "sha256": "be6d01b484e3353e80daabdca0a636720492160ac1adf479745fbdf446c1bd78"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/forester_flashlight.json",
+      "sourceSha256": "dfcee0dd2c80d4692a41b08ef51435e4a3e6248a3a49b03f123923029f716b83",
+      "target": "paradox-forester-flashlight.webp",
+      "sha256": "c7102baed602bbbcafbcc4a14e4f1b767b1275c0567e8d742c1b6bfc642e9243"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_tablet.geo.json",
+      "sourceSha256": "55680c97efe6f5d6a391457b70d03d4166ffa0c7e1f5f22e005f22d45cf230df",
+      "target": "paradox-engineer-tablet.webp",
+      "sha256": "a6ecfd4e633b5d3a523d7655c95b81da198059c4b560943f311ec9c2486320f0"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_remote.geo.json",
+      "sourceSha256": "975d240a6ff41522f23b445890dec0aff970a0d54f89d5acc58e690852db48f7",
+      "target": "paradox-engineer-remote.webp",
+      "sha256": "31e0f0b9faac2d16546b53a08e9a4ac6217a5bab8681ad1dc951e92ce5a36760"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_barricade.geo.json",
+      "sourceSha256": "b6ea01f970438e00a9c90af6339c9727a6113532e877282b741efdafcfc685a8",
+      "target": "paradox-engineer-barricade.webp",
+      "sha256": "a8cd01d4b65cd3f6aa853335c1cf7193420049b5f62ee5f1e9be8c1afe755c14"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_scrap.geo.json",
+      "sourceSha256": "57385d41ae345085fa98e38ba92d356277dd4c1b181d3ea9bec626983375efcf",
+      "target": "paradox-engineer-scrap.webp",
+      "sha256": "cca4cef325c35cd9d046e7282bd7bdc8dd2a91b5b009dc51dcf9b1f15e2f1e69"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/perks/dash.png",
+      "sourceSha256": "3a4aeef6132c5f9c3aac2d734f42207771366d20ea017d7dd7d043b52a18dc2a",
+      "target": "paradox-dash.webp",
+      "sha256": "3e622f63de1e901bd2b16d34a4e0136b040de5e1e0f2bf1cfc72b481d594925d"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/gui/abilities/helsing_blood.png",
+      "sourceSha256": "7d2406ef33104229f33f92269fdfbf5b2a5af836e540bb36725f59160ae8b428",
+      "target": "paradox-enchanted-blood.webp",
+      "sha256": "194a41b9b6a4bd77d6ec3f50ceac6dcc72dc0d8b7ae40da8662ce606989cd95e"
+    }
+  ],
+  "assetFiles": [
+    {
+      "local": "releases/paradox/wiki/paradox-techies-helmet.webp",
+      "entityId": "item:techies-helmet",
+      "size": [640, 640],
+      "sha256": "d104736fe976ea2dba2b01ff2939dea15204d9f89a1846019e46bcab3eb3e624",
+      "source": "src/main/resources/assets/maniacrev/geo/techies_helmet.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-techies-remote.webp",
+      "entityId": "item:techies-remote",
+      "size": [640, 640],
+      "sha256": "7b7cf0b6057d47bf874937d91338a456b6bf192c2678b3f62872e87f85d93845",
+      "source": "src/main/resources/assets/maniacrev/geo/techies_remote.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-techies-mine-red.webp",
+      "entityId": "item:techies-mine-red",
+      "size": [640, 640],
+      "sha256": "6dab798da642786074db0903f61453382c9a4444cdb9e3bb6d943c9711e79ae7",
+      "source": "releases/paradox/techies_mine_red.webp"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-techies-mine-green.webp",
+      "entityId": "item:techies-mine-green",
+      "size": [640, 640],
+      "sha256": "2e74f1af0a9b124b3266d0e350dd6d49c54794ddd6a57cb3b936cc70a0be473d",
+      "source": "src/main/resources/assets/maniacrev/geo/techies_mine_green.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-techies-mine-blue.webp",
+      "entityId": "item:techies-mine-blue",
+      "size": [640, 640],
+      "sha256": "503beb2ef42bc04b3578b5ad87e28a103aad143e4b6bb8b673838e51ba6c9207",
+      "source": "src/main/resources/assets/maniacrev/geo/techies_mine_blue.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-helsing-crossbow.webp",
+      "entityId": "item:helsing-crossbow",
+      "size": [640, 640],
+      "sha256": "a8e691e23ba9ddc24df8cfca39858526991b168b69c54fcc0a6ff8fed02127b3",
+      "source": "src/main/resources/assets/maniacrev/geo/helsing_crossbow.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-helsing-hat.webp",
+      "entityId": "item:helsing-hat",
+      "size": [640, 640],
+      "sha256": "7e61dff7aac69f554191a8344fcfd155b19fe5757b1181b3d05554a5cb755d92",
+      "source": "src/main/resources/assets/maniacrev/geo/helsing_hat.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-helsing-iron-bolt.webp",
+      "entityId": "item:helsing-iron-bolt",
+      "size": [640, 640],
+      "sha256": "e32dd1751104973c82cd01a5e8cb85044b9df3aeed302f85734808a61160e421",
+      "source": "src/main/resources/assets/maniacrev/models/item/helsing_iron_bolt.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-helsing-rune-bolt.webp",
+      "entityId": "item:helsing-rune-bolt",
+      "size": [640, 640],
+      "sha256": "92ec958177fad1d3027c5d2d97fcb147f631993db176b433314215c850326af9",
+      "source": "src/main/resources/assets/maniacrev/models/item/helsing_rune_bolt.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-helsing-silver-bolt.webp",
+      "entityId": "item:helsing-silver-bolt",
+      "size": [640, 640],
+      "sha256": "77605a79bd566334a007d9b3ff428831c78e9e7e7063a364a04f2c05195083ad",
+      "source": "src/main/resources/assets/maniacrev/models/item/helsing_silver_bolt.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-helsing-enchanted-bolt.webp",
+      "entityId": "item:helsing-enchanted-bolt",
+      "size": [640, 640],
+      "sha256": "2bff7d91c0e6f3b5688760e2ba7e064d2c0e90aa6d04365f76b84a21822abcc3",
+      "source": "src/main/resources/assets/maniacrev/models/item/helsing_enchanted_bolt.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-forester-trap.webp",
+      "entityId": "item:forester-trap",
+      "size": [640, 640],
+      "sha256": "b01da7eca9b5769ef5e73bc07b41c6b89c7daf93c132a455beea6a399c22f8db",
+      "source": "releases/paradox/forester_trap.webp"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-pepper-canister.webp",
+      "entityId": "item:pepper-canister",
+      "size": [640, 640],
+      "sha256": "be6d01b484e3353e80daabdca0a636720492160ac1adf479745fbdf446c1bd78",
+      "source": "src/main/resources/assets/maniacrev/models/item/pepper_canister.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-forester-flashlight.webp",
+      "entityId": "item:forester-flashlight",
+      "size": [640, 640],
+      "sha256": "c7102baed602bbbcafbcc4a14e4f1b767b1275c0567e8d742c1b6bfc642e9243",
+      "source": "src/main/resources/assets/maniacrev/models/item/forester_flashlight.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-engineer-tablet.webp",
+      "entityId": "item:engineer-tablet",
+      "size": [640, 640],
+      "sha256": "a6ecfd4e633b5d3a523d7655c95b81da198059c4b560943f311ec9c2486320f0",
+      "source": "src/main/resources/assets/maniacrev/geo/engineer_tablet.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-engineer-remote.webp",
+      "entityId": "item:engineer-remote",
+      "size": [640, 640],
+      "sha256": "31e0f0b9faac2d16546b53a08e9a4ac6217a5bab8681ad1dc951e92ce5a36760",
+      "source": "src/main/resources/assets/maniacrev/geo/engineer_remote.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-engineer-barricade.webp",
+      "entityId": "item:engineer-barricade",
+      "size": [640, 640],
+      "sha256": "a8cd01d4b65cd3f6aa853335c1cf7193420049b5f62ee5f1e9be8c1afe755c14",
+      "source": "src/main/resources/assets/maniacrev/geo/engineer_barricade.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-engineer-panel.webp",
+      "entityId": "item:engineer-panel",
+      "size": [640, 640],
+      "sha256": "93b73fc9ca197895d2a2a34535f95f9c6749963cda49e6e4eabc8840738d018d",
+      "source": "releases/paradox/engineer_panel.webp"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-engineer-scrap.webp",
+      "entityId": "item:engineer-scrap",
+      "size": [640, 640],
+      "sha256": "cca4cef325c35cd9d046e7282bd7bdc8dd2a91b5b009dc51dcf9b1f15e2f1e69",
+      "source": "src/main/resources/assets/maniacrev/geo/engineer_scrap.geo.json"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-dash.webp",
+      "entityId": "perk:dash",
+      "size": [32, 32],
+      "sha256": "3e622f63de1e901bd2b16d34a4e0136b040de5e1e0f2bf1cfc72b481d594925d",
+      "source": "src/main/resources/assets/maniacrev/textures/perks/dash.png"
+    },
+    {
+      "local": "releases/paradox/wiki/paradox-enchanted-blood.webp",
+      "entityId": "ability:enchanted-blood",
+      "size": [32, 32],
+      "sha256": "194a41b9b6a4bd77d6ec3f50ceac6dcc72dc0d8b7ae40da8662ce606989cd95e",
+      "source": "src/main/resources/assets/maniacrev/textures/gui/abilities/helsing_blood.png"
+    }
+  ]
+}

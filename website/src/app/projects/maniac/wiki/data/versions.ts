@@ -1,4 +1,7 @@
 import type { GameVersion } from "./types";
+import type { EntityChange, EntityId } from "./types";
+import { legacySource } from "./snapshots";
+import { paradoxChanges } from "./paradox/current";
 import { flowerPerks } from "./flower-perks";
 // Partial curated change index, never a replacement for original release prose.
 export const gameVersions: readonly GameVersion[] = [
@@ -42,5 +45,28 @@ export const gameVersions: readonly GameVersion[] = [
         ],
       })),
     ],
+  },
+  {
+    id: "1.3",
+    releaseId: "maniac:1.3",
+    snapshot: "release:1.3",
+    coverage: "partial",
+    changes: paradoxChanges.map((change) => ({
+      id: change.id as EntityId,
+      operation: change.operation as EntityChange["operation"],
+      editorial: change.editorial,
+      evidence: change.evidence,
+      ...(change.operation !== "added"
+        ? { before: { id: change.id as EntityId, snapshot: legacySource } }
+        : {}),
+      ...(change.operation !== "removed"
+        ? {
+            after: {
+              id: change.id as EntityId,
+              snapshot: "release:1.3" as const,
+            },
+          }
+        : {}),
+    })),
   },
 ];

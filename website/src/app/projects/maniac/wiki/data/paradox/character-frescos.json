@@ -1,0 +1,128 @@
+[
+  {
+    "id": "character:alchemist",
+    "gameId": "alchemist",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:shaman",
+    "gameId": "shaman",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:helsing",
+    "gameId": "helsing",
+    "width": 733,
+    "height": 1100
+  },
+  {
+    "id": "character:techies",
+    "gameId": "techies",
+    "width": 733,
+    "height": 1100
+  },
+  {
+    "id": "character:engineer",
+    "gameId": "engineer",
+    "width": 733,
+    "height": 1100
+  },
+  {
+    "id": "character:forester",
+    "gameId": "forester",
+    "width": 733,
+    "height": 1100
+  },
+  {
+    "id": "character:mefedronshchik",
+    "gameId": "mefedronshchik",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:scientist",
+    "gameId": "scientist",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:dodepovich",
+    "gameId": "dodepovich",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:agent",
+    "gameId": "agent",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:pudge",
+    "gameId": "pudge",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:death",
+    "gameId": "death",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:ursa",
+    "gameId": "ursa",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:plague-doctor",
+    "gameId": "plague_doctor",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:ghost",
+    "gameId": "ghost",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:necromancer",
+    "gameId": "necromancer",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:doctor",
+    "gameId": "doctor",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:freddy-bear",
+    "gameId": "freddy_bear",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:keeper-of-nightmares",
+    "gameId": "keeper_of_nightmares",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:warden",
+    "gameId": "warden",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "character:scp-173",
+    "gameId": "scp_173",
+    "width": 640,
+    "height": 960
+  }
+]

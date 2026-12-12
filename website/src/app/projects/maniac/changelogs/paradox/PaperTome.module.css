@@ -1,0 +1,181 @@
+.paper.paper {
+  --tome-engraving-filter: invert(1) sepia(0.45) saturate(0.65);
+  --tome-engraving-blend: multiply;
+  --tome-scene-blend: normal;
+  --tome-sheet-fill: #cfc19d;
+  /* Four tiled torn edges plus a solid interior: tears keep their pixel size
+     even when the central chronicle grows to many screens in height. */
+  --tome-sheet-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 240'%3E%3Cpath fill='white' d='M8 0Q4 9 7 17L6 21Q11 31 7 40Q3 48 5 61L4 65Q8 76 6 86L16 92 7 95Q3 104 5 117Q9 129 6 140L8 144Q12 153 8 167Q4 178 6 186Q8 197 5 204L18 211 7 215Q3 227 8 240H24V0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 240'%3E%3Cpath fill='white' d='M0 0H17Q21 12 18 22L16 26Q13 36 17 48Q20 59 18 72L16 77Q18 84 7 90L17 94Q21 106 17 119Q13 130 16 139L15 144Q12 155 17 167Q21 179 18 190Q14 198 17 209L6 216 16 220Q20 229 17 240H0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18'%3E%3Cpath fill='white' d='M0 6Q10 9 22 6L26 7Q37 3 49 5Q60 8 74 5L81 6Q90 4 97 7L101 13 106 6Q116 9 132 6Q147 3 161 6L168 4Q181 7 194 5Q204 4 210 8L214 14 219 7Q230 10 240 6V18H0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18'%3E%3Cpath fill='white' d='M0 0H240V12Q228 9 217 12L212 11Q199 15 186 12Q174 9 161 13L154 11Q147 14 141 11L137 5 132 12Q120 9 107 12Q94 15 80 11L73 13Q59 10 47 13Q37 14 30 10L27 4 22 11Q10 8 0 12Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  --tome-sheet-mask-size:
+    24px 240px, 24px 240px, 240px 18px, 240px 18px,
+    calc(100% - 48px) calc(100% - 36px);
+  --tome-sheet-mask-position:
+    left top, right top, left top, left bottom, center;
+  --tome-sheet-mask-repeat: repeat-y, repeat-y, repeat-x, repeat-x, no-repeat;
+  /* Clip the overlapping edge tiles together; border-radius alone only rounds
+     their background and leaves rectangular mask tabs at the corners. */
+  --tome-sheet-corners: inset(7px 4px 6px round 24px 22px 26px 23px);
+  --tome-sheet-texture:
+    linear-gradient(#cfc19d66, #cfc19d66),
+    url("../../assets/releases/paradox/vellum-texture.webp");
+  --tome-sheet-shadow: inset 0 0 16px 6px #70421e77, inset 0 0 72px #6f4b2455;
+  --surface: #d6c59f;
+  --ash: #413d30;
+  --chalk: #29291f;
+  --accent: #62452c;
+  --iron: #78623c66;
+  --tome-wolf-ink: #854d48;
+  --tome-sheep-ink: #435f5c;
+  --tome-label-paper: #d1c29eea;
+  --tome-label-ink: #312e24;
+  --tome-caption-ink: #60523c;
+  --tome-label-shadow: none;
+  color: #e7e2d4;
+  background: #0d0e0c;
+}
+.paper::before,
+.paper::after {
+  content: none;
+}
+.paper.paper [data-anatomy-decor] {
+  --tome-engraving-filter: none;
+  --tome-engraving-blend: screen;
+  --tome-sheet-fill: transparent;
+  --tome-sheet-texture: none;
+  --tome-sheet-shadow: none;
+  --tome-sheet-mask: none;
+  --tome-sheet-corners: none;
+  --tome-wolf-ink: #ad6c7d;
+  --tome-sheep-ink: #93b8bc;
+  --tome-label-paper: #0d0e0ce6;
+  --tome-label-ink: #c5bba8;
+  --tome-caption-ink: #b6aa90;
+  --tome-label-shadow: 0 1px 3px #000;
+}
+.paper.paper [data-anatomy-decor] > div {
+  opacity: 0.8;
+}
+.paper.paper [data-tome-sheet] {
+  color: #302d23;
+  width: var(--tome-content-width);
+  margin: 18px auto 0;
+  background-color: var(--tome-sheet-fill);
+  background-image: var(--tome-sheet-texture);
+  /* Raster material fills the entire sheet width, with no SVG viewBox letterboxing. */
+  background-size:
+    100% 100%,
+    100% auto;
+  background-repeat: no-repeat, repeat-y;
+  box-shadow: var(--tome-sheet-shadow);
+  border: 0;
+  border-radius: 12px 9px 13px 8px;
+  clip-path: var(--tome-sheet-corners);
+  --tome-sheet-mask-position:
+    left 42px, right 118px, 73px top, 121px bottom, center;
+  mask-image: var(--tome-sheet-mask);
+  mask-size: var(--tome-sheet-mask-size);
+  mask-position: var(--tome-sheet-mask-position);
+  mask-repeat: var(--tome-sheet-mask-repeat);
+}
+.paper.paper [data-tome-sheet] > :is(section, div) {
+  width: 100%;
+  max-width: none;
+}
+.paper.paper [data-tome-sheet] > div {
+  padding-inline: clamp(18px, 2vw, 36px);
+}
+.paper.paper
+  [data-tome-sheet]
+  :is(p, div, li, dt, dd, caption, th, td, span, strong) {
+  color: #413d30;
+}
+.paper.paper [data-tome-sheet] :is(h1, h2, h3, h1 em) {
+  color: #29291f;
+}
+.paper.paper [data-tome-sheet] :is(h2, h3) {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.paper.paper [data-tome-sheet] h1 em {
+  color: #6d5336;
+}
+.paper.paper [data-tome-sheet] :is(a, a span) {
+  color: #62452c;
+}
+.paper.paper [data-tome-sheet] a:hover {
+  color: #352d20;
+}
+.paper.paper [data-tome-sheet] :is(article, nav) {
+  border-color: #6f5a3547;
+}
+.paper.paper [data-tome-sheet] article {
+  background: #ddcfa85c;
+  box-shadow: inset 0 0 30px #7c592711;
+}
+.paper.paper [data-major-summary] {
+  border-color: #6f5a3547;
+  background: linear-gradient(135deg, #e6d9b466, #c0ad7c26);
+  box-shadow: inset 0 0 28px #7752210e;
+}
+.paper.paper [data-major-summary]:hover {
+  border-color: #70522e;
+}
+.paper.paper [data-entity-card] {
+  margin-block: 28px;
+}
+.paper.paper [data-tome-sheet] thead {
+  background: #8263341a;
+}
+.paper.paper [data-release-media] {
+  border-color: #78623c66;
+}
+.paper.paper figcaption {
+  background: #d6c59f;
+}
+.paper.paper figcaption button {
+  color: #62452c;
+  border-color: #78623c66;
+}
+.paper.paper [data-tome-sheet] :is(td, th, [data-role="rb-row"]) {
+  border-color: #75613d45;
+}
+.paper.paper [data-tome-sheet] [data-role="rb-old"] {
+  color: #6f6652;
+}
+.paper.paper [data-tome-sheet] [data-role="rb-new-buff"] {
+  color: #345d3c;
+}
+.paper.paper [data-tome-sheet] [data-role="rb-new-nerf"] {
+  color: #843f32;
+}
+.paper.paper [data-tome-sheet] [data-role="rb-new-neutral"] {
+  color: #685030;
+}
+.paper.paper [data-tome-sheet] li::marker {
+  color: #736445;
+}
+.paper.paper header {
+  border-color: #7f796347;
+}
+.paper.paper header :is(a, span) {
+  color: #d5ccba;
+}
+.paper.paper header :is(a, button)[class] {
+  background-color: transparent;
+  border-color: #7f796366;
+}
+.paper.paper [data-tome-sheet] > div {
+  background: transparent;
+}
+.paper.paper [data-tome-sheet] footer {
+  color: #60523c;
+  border-color: #78623c47;
+}
+.paper.paper :focus-visible {
+  outline: 2px solid #694a28;
+  outline-offset: 4px;
+}

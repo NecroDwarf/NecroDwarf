@@ -4,13 +4,14 @@ const releasePages = {
   "1.0": routePage(() => import("./content/1.0.page").then((m) => m.default)),
   "1.1": routePage(() => import("./content/1.1.page").then((m) => m.default)),
   "1.2": routePage(() => import("./content/1.2.page").then((m) => m.default)),
+  "1.3": routePage(() => import("./content/1.3.page").then((m) => m.default)),
 };
 export const maniacChangelogRoutes = [
   {
     path: "/projects/maniac/changelog",
     title: "Хроники Maniac — NecroDwarf",
     description:
-      "Полная история Maniac: Reforge 1.0, Кошмарный додеп 1.1 и Flower Cleaning 1.2.",
+      "Полная история Maniac: Reforge, Кошмарный додеп, Flower Cleaning и Парадокс хищника 1.3.",
     page: routePage(() =>
       import("./ManiacChangelogPage").then((m) => m.ManiacChangelogPage),
     ),

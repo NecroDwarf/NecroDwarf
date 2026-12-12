@@ -1,0 +1,623 @@
+{
+  "character:alchemist": {
+    "data": {
+      "gameId": "alchemist",
+      "role": "survivor",
+      "style": "Поддержка · Отвлечение",
+      "sourceDescription": "Я соединю весь мир!",
+      "difficulty": 4,
+      "tags": ["Поддержка", "Отвлечение", "Побег", "Помеха", "Живучесть"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/AlchemistClass.java"
+      }
+    ]
+  },
+  "character:shaman": {
+    "data": {
+      "gameId": "shaman",
+      "role": "survivor",
+      "style": "Видение · Поддержка",
+      "sourceDescription": "Абуталабашунеба",
+      "difficulty": 3,
+      "tags": ["Видение", "Поддержка", "Живучесть"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ShamanClass.java"
+      }
+    ]
+  },
+  "character:mefedronshchik": {
+    "data": {
+      "gameId": "mefedronshchik",
+      "role": "survivor",
+      "style": "Отвлечение · Мобильность",
+      "sourceDescription": "Если двойная доза не поможет, то я даже не знаю!",
+      "difficulty": 3,
+      "tags": ["Отвлечение", "Мобильность", "Побег"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/MefedronshchikClass.java"
+      }
+    ]
+  },
+  "character:scientist": {
+    "data": {
+      "gameId": "scientist",
+      "role": "survivor",
+      "style": "Хаккер · Побег",
+      "sourceDescription": "I am perfectly suited for this environment",
+      "difficulty": 4,
+      "tags": ["Хаккер", "Побег"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ScientistClass.java"
+      }
+    ]
+  },
+  "character:dodepovich": {
+    "data": {
+      "gameId": "dodepovich",
+      "role": "survivor",
+      "style": "Риск · Поддержка",
+      "sourceDescription": "Азартный выживший, который решает проблемы монеткой и автоматом. Удача может спасти его, но долг казино всегда найдёт способ вернуться.",
+      "difficulty": 4,
+      "tags": ["Риск", "Поддержка", "Мобильность", "Помеха", "Живучесть"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/DodepovichClass.java"
+      }
+    ]
+  },
+  "character:agent": {
+    "data": {
+      "gameId": "agent",
+      "role": "maniac",
+      "style": "Дальний бой · Прогресс",
+      "sourceDescription": "Пять врагов - пять наград",
+      "difficulty": 4,
+      "tags": ["Дальний бой", "Прогресс"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/AgentClass.java"
+      }
+    ]
+  },
+  "character:pudge": {
+    "data": {
+      "gameId": "pudge",
+      "role": "maniac",
+      "style": "Ближний бой · Контроль",
+      "sourceDescription": "Свежее мясо!",
+      "difficulty": 2,
+      "tags": ["Ближний бой", "Контроль"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/PudgeClass.java"
+      }
+    ]
+  },
+  "character:death": {
+    "data": {
+      "gameId": "death",
+      "role": "maniac",
+      "style": "Прогресс · Мобильность",
+      "sourceDescription": "Memento mori",
+      "difficulty": 5,
+      "tags": ["Прогресс", "Мобильность", "Неожиданность", "Ближний бой"],
+      "abilityIds": ["ability:death-teleport", "ability:death-sense"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/DeathClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/death/DeathSenseManager.java"
+      }
+    ]
+  },
+  "character:ursa": {
+    "data": {
+      "gameId": "ursa",
+      "role": "maniac",
+      "style": "Мобильность · Преследователь",
+      "sourceDescription": "Не буди во мне зверя. Первобытная ярость медведя не знает пределов - каждый удар делает Урсу сильнее, а её мощные лапы способны настигнуть жертву молниеносным прыжком.",
+      "difficulty": 2,
+      "tags": ["Мобильность", "Преследователь", "Ближний бой"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/UrsaClass.java"
+      }
+    ]
+  },
+  "character:plague-doctor": {
+    "data": {
+      "gameId": "plague_doctor",
+      "role": "maniac",
+      "style": "Периодический урон · AoE",
+      "sourceDescription": "Мои снадобья дарят либо жизнь, либо вечный сон",
+      "difficulty": 1,
+      "tags": ["Периодический урон", "AoE", "Призыватель", "Ближний бой"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/PlagueDoctorClass.java"
+      }
+    ]
+  },
+  "character:ghost": {
+    "data": {
+      "gameId": "ghost",
+      "role": "maniac",
+      "style": "Контроль · Скрытность",
+      "sourceDescription": "Люди пешки - мир орешки",
+      "difficulty": 5,
+      "tags": ["Контроль", "Скрытность", "Неожиданность", "Мобильность"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/GhostClass.java"
+      }
+    ]
+  },
+  "character:necromancer": {
+    "data": {
+      "gameId": "necromancer",
+      "role": "survivor",
+      "style": "Поддержка · Прогресс",
+      "sourceDescription": "Душа ушла к богам, так что тело им не нужно",
+      "difficulty": 2,
+      "tags": ["Поддержка", "Прогресс", "Отвлечение", "Живучесть"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/NecromancerClass.java"
+      }
+    ]
+  },
+  "character:doctor": {
+    "data": {
+      "gameId": "doctor",
+      "role": "survivor",
+      "style": "Поддержка · Живучесть",
+      "sourceDescription": "Врача вызывали?",
+      "difficulty": 3,
+      "tags": ["Поддержка", "Живучесть"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/DoctorClass.java"
+      }
+    ]
+  },
+  "character:freddy-bear": {
+    "data": {
+      "gameId": "freddy_bear",
+      "role": "maniac",
+      "style": "Неожиданность · Контроль",
+      "sourceDescription": "Оу оу оу оу оу оу оу",
+      "difficulty": 5,
+      "tags": ["Неожиданность", "Контроль", "Ближний бой"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/FreddyBearClass.java"
+      }
+    ]
+  },
+  "character:keeper-of-nightmares": {
+    "data": {
+      "gameId": "keeper_of_nightmares",
+      "role": "maniac",
+      "style": "Контроль · Испытания",
+      "sourceDescription": "Бабадзаки научился уворачиваться от ремня с задержкой, поэтому батя начал давить психологически",
+      "difficulty": 5,
+      "tags": ["Контроль", "Испытания", "Психологическое давление"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/KeeperOfNightmaresClass.java"
+      }
+    ]
+  },
+  "mechanic:stamina": {
+    "data": {
+      "stats": [
+        {
+          "key": "cells",
+          "label": "Ячеек",
+          "value": 10,
+          "unit": "count"
+        },
+        {
+          "key": "sprint",
+          "label": "Спринт на ячейку",
+          "value": 2.5,
+          "unit": "seconds"
+        },
+        {
+          "key": "regen",
+          "label": "Восстановление ячейки",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "stationary",
+          "label": "Бонус в покое",
+          "value": 15,
+          "unit": "percent"
+        }
+      ],
+      "relatedIds": ["perk:dash"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/Stamina.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/StaminaManager.java"
+      }
+    ]
+  },
+  "mechanic:atmosphere": {
+    "data": {
+      "stats": [
+        {
+          "key": "view",
+          "label": "Обзор во включённых режимах",
+          "value": 28,
+          "unit": "blocks"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/settings/GraphicsMode.java"
+      }
+    ]
+  },
+  "item:techies-mine-red": {
+    "data": {
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 5,
+          "unit": "mana"
+        },
+        {
+          "key": "install",
+          "label": "Установка",
+          "value": 1,
+          "unit": "seconds"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "damage",
+          "label": "Урон",
+          "value": 3,
+          "unit": "damage"
+        },
+        {
+          "key": "radius",
+          "label": "Радиус",
+          "value": 2,
+          "unit": "blocks"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/MineType.java"
+      }
+    ]
+  },
+  "item:techies-mine-green": {
+    "data": {
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 10,
+          "unit": "mana"
+        },
+        {
+          "key": "install",
+          "label": "Установка",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 30,
+          "unit": "seconds"
+        },
+        {
+          "key": "damage",
+          "label": "Урон",
+          "value": 6,
+          "unit": "damage"
+        },
+        {
+          "key": "radius",
+          "label": "Радиус",
+          "value": 2,
+          "unit": "blocks"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/MineType.java"
+      }
+    ]
+  },
+  "item:techies-mine-blue": {
+    "data": {
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 20,
+          "unit": "mana"
+        },
+        {
+          "key": "install",
+          "label": "Установка",
+          "value": 3,
+          "unit": "seconds"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 10,
+          "unit": "seconds"
+        },
+        {
+          "key": "drain",
+          "label": "Сжигание маны",
+          "value": 15,
+          "unit": "mana"
+        },
+        {
+          "key": "radius",
+          "label": "Радиус",
+          "value": 2,
+          "unit": "blocks"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/MineType.java"
+      }
+    ]
+  },
+  "perk:gto-medal": {
+    "data": {
+      "description": "Исторический перк. В 1.3 заменён «Кувырком»; старые наборы автоматически получают новый перк.",
+      "stats": [],
+      "relatedIds": ["perk:dash"],
+      "effects": ["Заменён в 1.3"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/PerkRegistry.java"
+      }
+    ]
+  },
+  "ability:hook-throw": {
+    "data": {
+      "description": "Добавлено прицеливание перед броском: траектория, точка попадания и возможность отменить попытку. Теперь можно сначала оценить бросок, а уже потом тянуть кого попало. Новое управление: Удерживайте ПКМ для прицеливания, отпустите для броска. ЛКМ отменяет. Смена слота, прокрутка, выбрасывание и перекладывание крюка тоже отменяют подготовку. Подсказка траектории: Линия полёта, точка попадания и проекция на поверхность. Цвет учитывает КД, ману и наведение на цель. Во время полёта: Второй бросок, атаки и удары по блокам недоступны. Переработаны столкновения, возврат, цепь и плавность полёта. После попадания: Замедление цели на 20% на 1 с после подтягивания. КД в слоте и HUD синхронизирован. Внешний вид: Новые модели крюка в руке и в полёте, анимация броска от первого лица.",
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 5,
+          "unit": "mana"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 25,
+          "unit": "seconds"
+        },
+        {
+          "key": "range",
+          "label": "Дальность хука",
+          "value": 24,
+          "unit": "blocks"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/HookItem.java"
+      }
+    ]
+  },
+  "ability:death-teleport": {
+    "data": {
+      "description": "ПКМ: подготовка 5,65 с, затем телепортация к случайному выжившему. Цель видит предупреждение. Стоимость — 7 маны, КД — 70 с.",
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 7,
+          "unit": "mana"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 70,
+          "unit": "seconds"
+        },
+        {
+          "key": "windup",
+          "label": "Подготовка",
+          "value": 5.65,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/DeathScytheItem.java"
+      }
+    ]
+  },
+  "ability:damage-transfer": {
+    "data": {
+      "description": "Во время действия медицинской маски 50% входящего урона делится с ближайшим союзником в радиусе 4 блоков. Без подходящего союзника разделение не происходит. Длительность — 20 с, стоимость — 20 маны, КД — 60 с.",
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 20,
+          "unit": "mana"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 60,
+          "unit": "seconds"
+        },
+        {
+          "key": "duration",
+          "label": "Время действия",
+          "value": 20,
+          "unit": "seconds"
+        },
+        {
+          "key": "range",
+          "label": "Радиус поиска союзника",
+          "value": 4,
+          "unit": "blocks"
+        },
+        {
+          "key": "share",
+          "label": "Доля разделяемого урона",
+          "value": 50,
+          "unit": "percent"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/armor/MedicalMaskItem.java"
+      }
+    ]
+  },
+  "perk:catch-mistakes": {
+    "data": {
+      "description": "Промах выжившего в QTE подсвечивает его только владельцу перка на 5 с. Перезарядка — 40 с.",
+      "stats": [
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 40,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/maniac/CatchMistakesPerk.java"
+      }
+    ]
+  },
+  "perk:sber-sprout": {
+    "data": {
+      "description": "Личный прогресс непрерывного ремонта извлекается за 5 маны; сохраняется 85%. Посадка на другой компьютер стоит 3 маны. Минимум для извлечения — 0,5% личного прогресса. Округление до двух знаков; фазы 1–2.",
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Извлечение",
+          "value": 5,
+          "unit": "mana"
+        },
+        {
+          "key": "planting-mana",
+          "label": "Посадка",
+          "value": 3,
+          "unit": "mana"
+        },
+        {
+          "key": "preserved",
+          "label": "Сохраняемый прогресс",
+          "value": 85,
+          "unit": "percent"
+        },
+        {
+          "key": "minimum",
+          "label": "Минимум для извлечения",
+          "value": 0.5,
+          "unit": "percent"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/survivor/SberSproutPerk.java"
+      }
+    ]
+  },
+  "item:sber-sprout": {
+    "data": {
+      "description": "Личный прогресс непрерывного ремонта извлекается за 5 маны; сохраняется 85%. Посадка на другой компьютер стоит 3 маны. Минимум для извлечения — 0,5% личного прогресса. Округление до двух знаков; фазы 1–2.",
+      "usage": "Личный прогресс непрерывного ремонта извлекается за 5 маны; сохраняется 85%. Посадка на другой компьютер стоит 3 маны. Минимум для извлечения — 0,5% личного прогресса. Округление до двух знаков; фазы 1–2."
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/survivor/SberSproutPerk.java"
+      }
+    ]
+  },
+  "item:hook": {
+    "data": {
+      "description": "Добавлено прицеливание перед броском: траектория, точка попадания и возможность отменить попытку. Теперь можно сначала оценить бросок, а уже потом тянуть кого попало. Новое управление: Удерживайте ПКМ для прицеливания, отпустите для броска. ЛКМ отменяет. Смена слота, прокрутка, выбрасывание и перекладывание крюка тоже отменяют подготовку. Подсказка траектории: Линия полёта, точка попадания и проекция на поверхность. Цвет учитывает КД, ману и наведение на цель. Во время полёта: Второй бросок, атаки и удары по блокам недоступны. Переработаны столкновения, возврат, цепь и плавность полёта. После попадания: Замедление цели на 20% на 1 с после подтягивания. КД в слоте и HUD синхронизирован. Внешний вид: Новые модели крюка в руке и в полёте, анимация броска от первого лица.",
+      "usage": "Добавлено прицеливание перед броском: траектория, точка попадания и возможность отменить попытку. Теперь можно сначала оценить бросок, а уже потом тянуть кого попало. Новое управление: Удерживайте ПКМ для прицеливания, отпустите для броска. ЛКМ отменяет. Смена слота, прокрутка, выбрасывание и перекладывание крюка тоже отменяют подготовку. Подсказка траектории: Линия полёта, точка попадания и проекция на поверхность. Цвет учитывает КД, ману и наведение на цель. Во время полёта: Второй бросок, атаки и удары по блокам недоступны. Переработаны столкновения, возврат, цепь и плавность полёта. После попадания: Замедление цели на 20% на 1 с после подтягивания. КД в слоте и HUD синхронизирован. Внешний вид: Новые модели крюка в руке и в полёте, анимация броска от первого лица."
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/HookItem.java"
+      }
+    ]
+  },
+  "item:medical-mask": {
+    "data": {
+      "description": "Во время действия медицинской маски 50% входящего урона делится с ближайшим союзником в радиусе 4 блоков. Без подходящего союзника разделение не происходит. Длительность — 20 с, стоимость — 20 маны, КД — 60 с.",
+      "usage": "Во время действия медицинской маски 50% входящего урона делится с ближайшим союзником в радиусе 4 блоков. Без подходящего союзника разделение не происходит. Длительность — 20 с, стоимость — 20 маны, КД — 60 с."
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/armor/MedicalMaskItem.java"
+      }
+    ]
+  },
+  "item:death-scythe": {
+    "data": {
+      "description": "ПКМ: подготовка 5,65 с, затем телепортация к случайному выжившему. Цель видит предупреждение. Стоимость — 7 маны, КД — 70 с.",
+      "usage": "ПКМ: подготовка 5,65 с, затем телепортация к случайному выжившему. Цель видит предупреждение. Стоимость — 7 маны, КД — 70 с."
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/DeathScytheItem.java"
+      }
+    ]
+  }
+}

@@ -70,7 +70,7 @@ try {
     "/projects/maniac/wiki/mechanics/not-registered",
     "/projects/maniac/wiki/maps/not-registered",
     "/projects/maniac/wiki/characters/unknown",
-    "/projects/maniac/changelog/1.3",
+    "/projects/maniac/changelog/1.4",
     "/neo-tech-v2",
   ]) {
     const response = await fetch(origin + path);

@@ -1,0 +1,259 @@
+.copy {
+  color: #b7c4bd;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.copy h2,
+.copy h3 {
+  color: #e8e8dc;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.copy h2 {
+  font-size: clamp(29px, 3vw, 42px);
+  letter-spacing: -0.035em;
+  margin: 0 0 24px;
+}
+.copy h3 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+}
+.copy strong {
+  color: #dde4db;
+  font-weight: 600;
+}
+.intro {
+  color: #c9d5cd;
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 30px 0 48px;
+}
+.kicker {
+  color: #9ebbb0;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  margin: 0 0 15px;
+}
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.highlights > a {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid #5f80724d;
+  background: #101b1bd9;
+}
+.highlights > a:last-child {
+  grid-column: 1 / -1;
+}
+.highlights > a:hover {
+  border-color: #9ebbb0;
+}
+.value {
+  display: block;
+  color: #d3b98e;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+.highlights h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.highlights p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+.more {
+  margin-top: auto;
+  font-size: 12px;
+  color: #b8d5c8;
+}
+.contents {
+  margin-top: 40px;
+  padding: 24px 0;
+  border-block: 1px solid #5c7b7038;
+}
+.contents ol {
+  padding-left: 22px;
+  margin: 0;
+  columns: 2;
+  column-gap: 32px;
+}
+.contents li {
+  break-inside: avoid;
+  padding: 5px 0 5px 4px;
+  font-size: 13px;
+}
+.contents a:hover {
+  color: #e8eee8;
+  text-decoration: underline;
+}
+.section {
+  padding-top: 62px;
+  scroll-margin-top: 28px;
+}
+.sectionLead {
+  margin: 0 0 28px;
+  color: #b5c8be;
+  font-size: 17px;
+}
+.feature {
+  margin: 28px 0;
+  padding: 26px 26px 24px;
+  border: 1px solid #5f80724d;
+  border-left: 3px solid #bba475;
+  background: #101a1be8;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 9px;
+  margin: 0 0 18px;
+  border: 1px solid #bba4756b;
+  color: #e0cba5;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+.lead {
+  color: #d0dbd2;
+  font-size: 17px;
+  line-height: 1.75;
+  margin: 0 0 24px;
+}
+.copy ul {
+  padding-left: 20px;
+  margin: 0;
+}
+.copy ul li {
+  padding-left: 4px;
+  margin: 13px 0;
+}
+.copy ul li::marker {
+  color: #77968c;
+}
+.change {
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #5c7b7038;
+}
+.change h3 {
+  font-size: 23px;
+}
+.rebalance {
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.rebalance [data-role="rb-row"] {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid #5c7b7038;
+}
+.rebalance [data-role="rb-param"] {
+  color: #b7c4bd;
+  flex: 1 1 180px;
+}
+.rebalance dd {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.rebalance [data-role="rb-old"] {
+  color: #8fa098;
+  text-decoration: line-through;
+}
+.rebalance [data-role="rb-arrow"] {
+  color: #9caaa3;
+}
+.rebalance [data-role="rb-new-buff"] {
+  color: #8ed3ac;
+}
+.rebalance [data-role="rb-new-nerf"] {
+  color: #f0aaa0;
+}
+.rebalance [data-role="rb-new-neutral"] {
+  color: #d3c3a6;
+}
+.tableScroll {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+.copy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.copy caption {
+  color: #c4d4c9;
+  text-align: left;
+  padding-bottom: 12px;
+  font-weight: 600;
+}
+.copy th,
+.copy td {
+  text-align: left;
+  border-bottom: 1px solid #5c7b704f;
+  padding: 10px 12px;
+  vertical-align: top;
+  min-width: 90px;
+}
+.copy th {
+  color: #d6e1d7;
+  font-weight: 500;
+}
+.copy thead {
+  background: #3650442b;
+}
+.notice {
+  color: #d3c3a6;
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #bba47540;
+  font-size: 14px;
+}
+.parameters {
+  font-size: 12px;
+  color: #a7b9ac;
+  padding-top: 32px;
+  margin: 32px 0 0;
+  border-top: 1px solid #5c7b7038;
+}
+@media (max-width: 600px) {
+  .copy {
+    font-size: 14px;
+  }
+  .intro,
+  .lead,
+  .sectionLead {
+    font-size: 16px;
+  }
+  .highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contents ol {
+    columns: 1;
+  }
+  .feature {
+    padding: 20px 16px;
+  }
+  .section {
+    padding-top: 44px;
+  }
+}

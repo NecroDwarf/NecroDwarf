@@ -9,6 +9,8 @@ import type { EntityId, SnapshotId } from "../wiki/data/types";
 import type { ChronicleNode } from "./content/types";
 import { cardTitle } from "./content";
 import { flowerPerkIds } from "./entity-map";
+import { ReleaseMediaGallery } from "./ReleaseMediaGallery";
+import { paradoxEntityIds } from "./paradox/entity-map";
 
 const historicalIds: Readonly<Record<string, EntityId>> = {
   "Хранитель кошмаров": "character:keeper-of-nightmares",
@@ -34,12 +36,15 @@ export function ChronicleText({
       ) : (
         node
       );
+    if (node.media) return <ReleaseMediaGallery key={key} media={node.media} />;
     const title = cardTitle(node);
     const id =
       node.role === "card"
-        ? version === "1.2"
-          ? flowerPerkIds[title]
-          : historicalIds[title]
+        ? version === "1.3"
+          ? paradoxEntityIds[title]
+          : version === "1.2"
+            ? flowerPerkIds[title]
+            : historicalIds[title]
         : undefined;
     if (id && getRevision(id, snapshot)) {
       const heading = node.children.find(

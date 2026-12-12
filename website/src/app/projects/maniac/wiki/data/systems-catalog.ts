@@ -1,4 +1,5 @@
 import { currentDescription, currentStats } from "./current-descriptions";
+import { currentCatalog } from "./paradox/current";
 import type { CurrentCatalogEntry } from "./gameplay-facts";
 import itemData from "./item-catalog.json";
 import mechanicData from "./mechanic-catalog.json";
@@ -25,13 +26,14 @@ export interface ItemMeta extends SystemMeta {
 export interface MechanicMeta extends SystemMeta {
   id: EntityId<"mechanic">;
 }
-export const itemCatalog = (
+export const legacyItemCatalog = (
   itemData as readonly CurrentCatalogEntry<ItemMeta>[]
 ).map((entry) => ({
   ...entry,
   description: currentDescription(entry.id, entry.description),
   stats: withWeaponDamage(entry.slug, currentStats(entry.id, entry.stats)),
 }));
+export const itemCatalog = currentCatalog("item", legacyItemCatalog);
 // Existing articles remain addressable through related material links.
 const hiddenCatalogItems = new Set<EntityId<"item">>([
   "item:soul-essence",
@@ -44,7 +46,7 @@ const hiddenCatalogItems = new Set<EntityId<"item">>([
 export const listedItems = itemCatalog.filter(
   (entry) => entry.category !== "armor" && !hiddenCatalogItems.has(entry.id),
 );
-export const mechanicCatalog = (
+export const legacyMechanicCatalog = (
   mechanicData as readonly CurrentCatalogEntry<MechanicMeta>[]
 ).map((entry) => ({
   ...entry,
@@ -56,6 +58,10 @@ export const mechanicCatalog = (
   description: currentDescription(entry.id, entry.description),
   stats: currentStats(entry.id, entry.stats),
 }));
+export const mechanicCatalog = currentCatalog(
+  "mechanic",
+  legacyMechanicCatalog,
+);
 export const listedMechanics = mechanicCatalog.filter((entry) =>
   isStandaloneMechanic(entry.id),
 );

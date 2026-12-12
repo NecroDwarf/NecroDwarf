@@ -56,7 +56,10 @@ for (const name of ["sculk", "sculk_vein"]) {
   textureSources.push({
     path,
     sha256: createHash("sha256").update(bytes).digest("hex"),
-    use: "First 16×16 frame of the original 16×64 sheet, clipped by the SVG pattern",
+    use:
+      name === "sculk"
+        ? "First frame supplies the palette for prepare-paradox-sculk.mjs"
+        : "Extracted reference; the scene uses custom branching sculk decals",
   });
 }
 const code = `import * as T from 'three';
@@ -81,8 +84,6 @@ box(4.5,.12,.1,0,-4.6,.18,steel);
 for(const y of [-4.3,-2.9,-.35,2.3,4.65])for(const x of [-1.7,1.5]){
  const screw=new T.Mesh(new T.CylinderGeometry(.025,.025,.018,8),steel);screw.rotation.x=Math.PI/2;screw.position.set(x,y,.155);scene.add(screw);
 }
-box(2.5,.18,.18,-.25,4.03,.22,steel);
-box(2.22,.035,.02,-.25,4.03,.32,new T.MeshBasicMaterial({color:0xc2d6c6}));
 scene.add(new T.HemisphereLight(0xc9d4c9,0x26312b,1.5));
 const light=new T.DirectionalLight(0xe4e9dc,3.8);light.position.set(-2,5,9);light.castShadow=true;light.shadow.mapSize.set(1024,1024);scene.add(light);
 const camera=new T.OrthographicCamera(-2.2,2.2,4.95,-4.95,.1,40);camera.position.set(0,0,10);camera.lookAt(0,0,0);
@@ -160,7 +161,7 @@ try {
     output + "/environment.json",
     JSON.stringify(
       {
-        art: "Shared frontal laboratory wall: concrete panels, seams, fasteners, conduit and ceiling strip; blood and sculk are composited under the same CSS room lighting",
+        art: "Shared frontal laboratory wall: concrete panels, seams, fasteners and conduit; CSS fixtures provide the ceiling light; blood and sculk share room lighting",
         renderer: "Three.js offline; no runtime WebGL",
         size: [640, 1440],
         seed: 173,

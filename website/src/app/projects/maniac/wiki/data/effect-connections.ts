@@ -1,11 +1,15 @@
 import type { EntityId } from "./types";
 import type { publishedEffectMeta } from "../published-effects";
+import paradoxEffects from "./paradox/effects.json";
 export type EffectId = (typeof publishedEffectMeta)[number]["id"];
 
 /** One edge list supplies both directions of Wiki navigation. */
 export const effectConnections: Readonly<
   Partial<Record<EffectId, readonly EntityId[]>>
 > = {
+  ...(Object.fromEntries(
+    paradoxEffects.map((e) => [e.id, e.connections]),
+  ) as Partial<Record<EffectId, readonly EntityId[]>>),
   mana_flow: ["item:clarity", "mechanic:mana"],
   frozen: ["perk:football-fan", "item:clarity"],
   plague: ["mechanic:plague", "item:plague-lantern"],

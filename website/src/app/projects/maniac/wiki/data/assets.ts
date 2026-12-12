@@ -9,8 +9,10 @@ import { characterAbilityAssets } from "./character-ability-assets";
 import { registeredPerkAssets } from "./registered-perk-assets";
 import { ghostAbilityAsset } from "./ghost-ability-asset";
 import { systemAssets } from "./system-assets";
+import { paradoxAssets } from "./paradox/assets";
 
 export const entityAssets: Readonly<Record<string, EntityAsset>> = {
+  ...paradoxAssets,
   ...systemAssets,
   ...flowerAssets,
   ...characterAbilityAssets,

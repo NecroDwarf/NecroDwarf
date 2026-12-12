@@ -1,6 +1,8 @@
 import { gameplayFacts as f } from "./gameplay-facts";
 import type { publishedEffectMeta } from "../published-effects";
 import type { EntityId } from "./types";
+import paradoxEffects from "./paradox/effects.json";
+import type { paradoxEffectMeta } from "../paradox-effect-metadata";
 
 type EffectId = (typeof publishedEffectMeta)[number]["id"];
 import { statLabels as effectStatLabels } from "./stat-labels";
@@ -20,6 +22,12 @@ const speed = { stat: "speed" } as const;
 const level = { stat: "level" } as const;
 
 export const effectDescriptions: Record<EffectId, EffectDescriptionParts> = {
+  ...(Object.fromEntries(
+    paradoxEffects.map((e) => [e.id, [e.description]]),
+  ) as unknown as Record<
+    (typeof paradoxEffectMeta)[number]["id"],
+    EffectDescriptionParts
+  >),
   fear: ["Вынуждает отступать против направления взгляда в момент испуга."],
   open_wound: ["Оставляет кровавые следы. Не наносит урон со временем."],
   mana_flow: ["+2 ", mana, " / сек. за ", level, "."],

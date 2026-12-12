@@ -1,6 +1,7 @@
 import type { Entity } from "./types";
-import { verifiedSource } from "./snapshots";
-import { mechanicCatalog } from "./systems-catalog";
+import { legacySource as verifiedSource } from "./snapshots";
+import { withParadoxRevisions } from "./paradox/revisions";
+import { legacyMechanicCatalog as mechanicCatalog } from "./systems-catalog";
 const source =
   "src/main/java/org/example/maniacrevolution/character/maniac/KeeperOfNightmaresClass.java";
 const existingMechanics: readonly Entity<"mechanic">[] = [
@@ -69,7 +70,7 @@ const existingMechanics: readonly Entity<"mechanic">[] = [
     },
   },
 ];
-export const mechanics: readonly Entity<"mechanic">[] = mechanicCatalog.map(
+const legacyMechanics: readonly Entity<"mechanic">[] = mechanicCatalog.map(
   (entry) => ({
     id: entry.id,
     kind: "mechanic",
@@ -88,3 +89,5 @@ export const mechanics: readonly Entity<"mechanic">[] = mechanicCatalog.map(
     },
   }),
 );
+
+export const mechanics = withParadoxRevisions("mechanic", legacyMechanics);

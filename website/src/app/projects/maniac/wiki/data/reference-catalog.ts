@@ -1,4 +1,5 @@
 import { currentDescription, currentStats } from "./current-descriptions";
+import { currentCatalog } from "./paradox/current";
 import type { CurrentCatalogEntry } from "./gameplay-facts";
 import perks from "./perk-catalog.json";
 import abilities from "./ability-catalog.json";
@@ -33,17 +34,19 @@ export interface AbilityMeta extends ReferenceMeta {
   characterIds: readonly EntityId<"character">[];
   itemIds: readonly EntityId<"item">[];
 }
-export const perkCatalog = (
+export const legacyPerkCatalog = (
   perks as readonly CurrentCatalogEntry<PerkMeta>[]
 ).map((entry) => ({
   ...entry,
   description: currentDescription(entry.id, entry.description),
   stats: currentStats(entry.id, entry.stats),
 }));
-export const abilityCatalog = (
+export const legacyAbilityCatalog = (
   abilities as readonly CurrentCatalogEntry<AbilityMeta>[]
 ).map((entry) => ({
   ...entry,
   description: currentDescription(entry.id, entry.description),
   stats: currentStats(entry.id, entry.stats),
 }));
+export const perkCatalog = currentCatalog("perk", legacyPerkCatalog);
+export const abilityCatalog = currentCatalog("ability", legacyAbilityCatalog);

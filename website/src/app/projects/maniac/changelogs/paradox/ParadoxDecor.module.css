@@ -50,18 +50,47 @@
 .blood {
   filter: brightness(var(--paradox-light));
 }
-.pixelTexture {
-  image-rendering: pixelated;
+.lamp {
+  position: absolute;
+  top: 8px;
+  left: 16%;
+  width: 67%;
+  height: 12px;
+}
+.lampHousing {
+  position: absolute;
+  inset: -3px -6px;
+  border: 2px solid #596052;
+  background: #18221b;
+  box-shadow: 0 3px 6px #000b;
+  filter: brightness(var(--paradox-light));
+}
+.lampTube {
+  position: absolute;
+  inset: 2px 0;
+  background: #d7e5c4;
+  box-shadow:
+    0 0 8px #d1e5ab80,
+    0 4px 20px #bdd3a13d;
+  opacity: clamp(0, calc((var(--paradox-light) - 0.14) / 0.86), 1);
+}
+.lampPool {
+  position: absolute;
+  inset: 12px -30% auto;
+  height: 110px;
+  background: radial-gradient(ellipse at 50% 0, #d0dda61c, transparent 70%);
+  opacity: clamp(0, calc((var(--paradox-light) - 0.14) / 0.86), 1);
 }
 .sculkMatter {
   filter: brightness(var(--paradox-light));
 }
 .sculkEmission {
-  opacity: calc(0.32 + (1 - var(--paradox-light)) * 0.45);
-  filter: drop-shadow(0 0 2px #52bbaa30);
+  opacity: calc(0.12 + (1 - var(--paradox-light)) * 0.75);
+  filter: drop-shadow(0 0 2px #52bbaa40);
 }
-.sculkSpill {
-  opacity: calc((1 - var(--paradox-light)) * 0.65);
+.sculkHalo {
+  opacity: calc((1 - var(--paradox-light)) * 0.1);
+  filter: blur(3px);
 }
 .sculkSpot {
   opacity: 0.08;
@@ -131,15 +160,6 @@
   height: auto;
   filter: brightness(0.85);
 }
-.impact {
-  position: absolute;
-  left: var(--insertion-x);
-  top: var(--insertion-y);
-  width: 13%;
-  height: auto;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-}
 .boltShadow {
   position: absolute;
   width: 84%;
@@ -151,16 +171,6 @@
   transform: rotate(-13deg);
   transform-origin: 100% 50%;
   filter: blur(3px);
-}
-.insertionRim {
-  position: absolute;
-  left: var(--insertion-x);
-  top: var(--insertion-y);
-  width: 3%;
-  height: 12%;
-  transform: translate(-12%, -50%) rotate(16deg);
-  border-right: 2px solid #87917a99;
-  background: linear-gradient(90deg, transparent, #161d1b);
 }
 .hangingTrap {
   position: absolute;
@@ -188,9 +198,10 @@
 }
 .computer {
   position: absolute;
-  width: min(66%, 28vh);
-  right: 4%;
-  top: 42%;
+  width: min(90%, 40vh);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -10%);
 }
 .monitor {
   position: relative;
@@ -279,7 +290,7 @@
 .binary {
   color: #91b58b;
   font:
-    clamp(7px, 0.65vw, 11px) / 1.35 ui-monospace,
+    clamp(8px, 0.78vw, 13px) / 1.35 ui-monospace,
     monospace;
   white-space: pre;
   text-shadow: 0 0 4px #84a87824;
@@ -328,9 +339,9 @@
 }
 .panelAssembly {
   position: absolute;
-  width: min(54%, 22vh);
-  left: 12%;
-  top: 9%;
+  width: min(74%, 29vh);
+  left: 4%;
+  top: 13%;
 }
 .panel {
   position: relative;
@@ -359,34 +370,25 @@
   height: auto;
   filter: brightness(0.8) drop-shadow(8px 14px 7px #0009);
 }
-.panelBracket {
-  position: absolute;
-  z-index: -1;
-  left: 39%;
-  top: 16%;
-  width: 24%;
-  height: 22%;
-  border: 1px solid #6f7a64;
-  background: linear-gradient(90deg, #34432f, #58644a, #2e3b2b);
-  box-shadow: 2px 3px 4px #0009;
+.panel > img {
+  mask-image: radial-gradient(
+    ellipse 10% 10% at 64% 59%,
+    transparent 55%,
+    #000 76%
+  );
 }
-.panelMountBolt {
+.panelWound,
+.panelEntryLip {
   position: absolute;
-  left: 51%;
-  top: 22%;
-  width: 9px;
-  height: 9px;
+  left: 64%;
+  top: 59%;
+  width: 32%;
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: linear-gradient(130deg, #a3aa96, #3c4834 60%);
-  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  box-shadow: 1px 2px 3px #000;
 }
-.panelMountBolt::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  background: #283223;
-  border-radius: 50%;
+.panelEntryLip {
+  width: 24%;
+  filter: brightness(var(--paradox-light));
 }
 .panelIndicator {
   position: absolute;
@@ -414,12 +416,12 @@
   inset: -22%;
 }
 .mine {
-  --mine-size: clamp(230px, 26vmin, 420px);
+  --mine-size: clamp(260px, 28vmin, 440px);
   position: absolute;
   z-index: 1;
   width: var(--mine-size);
-  right: calc(var(--mine-size) * -0.58);
-  bottom: calc(var(--mine-size) * -0.58);
+  right: calc(var(--mine-size) * -0.42);
+  bottom: calc(var(--mine-size) * -0.44);
   filter: brightness(var(--paradox-light));
 }
 .mine > img {
@@ -592,6 +594,14 @@
     height: 160px;
   }
 }
+@media (max-height: 700px) and (min-width: 601px) {
+  .panelAssembly {
+    width: min(72%, 25vh);
+  }
+  .mine {
+    --mine-size: clamp(200px, 28vmin, 260px);
+  }
+}
 @media (max-width: 600px) {
   .left,
   .right {
@@ -614,14 +624,10 @@
     mask-composite: intersect;
   }
   .panelAssembly {
-    top: 8%;
-    left: 10%;
+    top: 9%;
+    left: 6%;
     right: auto;
-    width: min(64%, 116px);
-  }
-  .panelMountBolt {
-    width: 7px;
-    height: 7px;
+    width: min(72%, 140px);
   }
   .hangingTrap {
     width: 64%;
@@ -636,8 +642,7 @@
   }
   .computer {
     top: 46%;
-    right: 0;
-    width: min(84%, 150px);
+    width: min(94%, 168px);
   }
   .monitor {
     padding: 16px 9px 15px;

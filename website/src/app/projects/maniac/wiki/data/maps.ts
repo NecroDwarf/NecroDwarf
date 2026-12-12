@@ -1,5 +1,6 @@
 import catalog from "./map-catalog.json";
-import { verifiedSource } from "./snapshots";
+import { legacySource as verifiedSource } from "./snapshots";
+import { withParadoxRevisions } from "./paradox/revisions";
 import type { Entity, EntityId, Evidence } from "./types";
 export interface MapMeta {
   id: EntityId<"map">;
@@ -15,7 +16,7 @@ export interface MapMeta {
   chronicle?: { version: string; sectionId: string };
 }
 export const mapCatalog = catalog as readonly MapMeta[];
-export const maps: readonly Entity<"map">[] = mapCatalog.map((map) => ({
+const legacyMaps: readonly Entity<"map">[] = mapCatalog.map((map) => ({
   id: map.id,
   slug: map.slug,
   name: map.name,
@@ -34,3 +35,5 @@ export const maps: readonly Entity<"map">[] = mapCatalog.map((map) => ({
     },
   },
 }));
+
+export const maps = withParadoxRevisions("map", legacyMaps);

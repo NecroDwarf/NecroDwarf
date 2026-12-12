@@ -10,25 +10,27 @@
   flex-basis: 18px;
 }
 .stat::after {
+  display: none;
   content: attr(aria-label);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
+  position: fixed;
+  top: var(--stat-tip-y);
+  left: var(--stat-tip-x);
+  transform: translate(-50%, var(--stat-tip-shift));
+  width: max-content;
+  max-width: min(180px, calc(100vw - 24px));
   padding: 5px 9px;
   border: 1px solid #595a66;
   background: #090e0c;
   color: #e7e2d4;
   font-size: 12px;
   line-height: 1.4;
-  white-space: nowrap;
+  white-space: normal;
   pointer-events: none;
-  visibility: hidden;
-  z-index: 1;
+  z-index: 20;
 }
 .stat:hover::after,
 .stat:focus-visible::after {
-  visibility: visible;
+  display: block;
 }
 
 .original {

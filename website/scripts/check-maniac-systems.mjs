@@ -39,6 +39,9 @@ const server = await createServer({
   appType: "custom",
 });
 try {
+  const { itemCatalog, mechanicCatalog } = await server.ssrLoadModule(
+    "/" + root + "data/systems-catalog.ts",
+  );
   const { entities, getRevision } = await server.ssrLoadModule(
     "/" + root + "data/registry.ts",
   );
@@ -56,6 +59,11 @@ try {
     "/" + root + "data/current-descriptions.ts",
   );
   const provenance = await json(root + "data/provenance.json");
+  const paradox = await json(root + "data/paradox/provenance.json");
+  const additions = await json(root + "data/paradox/entities.json");
+  const { systemArticles } = await server.ssrLoadModule(
+    "/" + root + "data/paradox/articles.ts",
+  );
   if (source) {
     const ids = [...source.matchAll(/ITEMS\.register\("([^"]+)"/g)].map(
       (m) => m[1],
@@ -74,7 +82,11 @@ try {
     new Set(audit.registrations.map((r) => r.gameId)).size,
     audit.registrationCount,
   );
-  assert.equal(audit.publishedEntityCount, itemCatalog.length);
+  assert.equal(
+    audit.publishedEntityCount +
+      additions.filter((e) => e.kind === "item").length,
+    itemCatalog.length,
+  );
   assert.ok(
     audit.additionalRegistrations.some(
       (r) => r.gameId === "computer" && r.registry === "ModHackRegistry",
@@ -119,9 +131,9 @@ try {
   for (const item of legacy)
     assert.ok(itemCatalog.some((row) => row.id === item.id));
   assert.equal(new Set(entities.map((e) => e.id)).size, entities.length);
-  assert.equal(entities.filter((e) => e.kind === "character").length, 15);
-  assert.equal(entities.filter((e) => e.kind === "perk").length, 44);
-  assert.equal(entities.filter((e) => e.kind === "ability").length, 12);
+  assert.equal(entities.filter((e) => e.kind === "character").length, 21);
+  assert.equal(entities.filter((e) => e.kind === "perk").length, 45); // 44 current + archived GTO Medal
+  assert.equal(entities.filter((e) => e.kind === "ability").length, 25);
   for (const [kind, rows] of [
     ["item", itemCatalog],
     ["mechanic", mechanicCatalog],
@@ -141,9 +153,9 @@ try {
     for (const row of rows) {
       const path = publishedEntityRoutes[row.id];
       assert.ok(path);
-      const article = await json(
-        root + `data/${kind}-articles/${row.slug}.json`,
-      );
+      const article =
+        systemArticles[row.id] ??
+        (await json(root + `data/${kind}-articles/${row.slug}.json`));
       assert.equal(article.id, row.id);
       assert.ok(article.sections.length >= 1);
       const text = await readFile(
@@ -169,7 +181,9 @@ try {
           );
       for (const ev of article.evidence)
         assert.ok(
-          provenance.files.some((f) => f.path === ev.path),
+          [...provenance.files, ...paradox.codeFiles].some(
+            (f) => f.path === ev.path,
+          ),
           ev.path,
         );
       for (const other of relatedEntityIds(row.id))

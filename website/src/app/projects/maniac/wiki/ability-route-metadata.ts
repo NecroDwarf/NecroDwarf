@@ -1,4 +1,6 @@
+import { paradoxAbilityMeta } from "./paradox-ability-metadata";
 export const abilityRouteMeta = [
+  ...paradoxAbilityMeta,
   {
     id: "ability:death-teleport",
     slug: "death-teleport",

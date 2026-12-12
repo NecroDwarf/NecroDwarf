@@ -1,7 +1,8 @@
 import type { Entity, EntityData } from "./types";
-import { verifiedSource } from "./snapshots";
+import { legacySource as verifiedSource } from "./snapshots";
+import { withParadoxRevisions } from "./paradox/revisions";
 import { flowerPerks } from "./flower-perks";
-import { perkCatalog } from "./reference-catalog";
+import { legacyPerkCatalog as perkCatalog } from "./reference-catalog";
 // Prose is checked in both sources; numeric snapshots are explicitly separate.
 const common: Omit<EntityData["perk"], "stats"> = {
   description:
@@ -74,7 +75,7 @@ const historicalPerks: readonly Entity<"perk">[] = [
     },
   },
 ];
-export const perks: readonly Entity<"perk">[] = perkCatalog.map((entry) => {
+const legacyPerks: readonly Entity<"perk">[] = perkCatalog.map((entry) => {
   const previous = historicalPerks.find((p) => p.id === entry.id);
   const oldData = previous?.revisions[verifiedSource]?.data;
   const stats = new Map((oldData?.stats ?? []).map((stat) => [stat.key, stat]));
@@ -104,3 +105,5 @@ export const perks: readonly Entity<"perk">[] = perkCatalog.map((entry) => {
     },
   };
 });
+
+export const perks = withParadoxRevisions("perk", legacyPerks);

@@ -20,7 +20,7 @@ try {
   const { effects } = await server.ssrLoadModule(
     `/${base}wiki/data/effects.ts`,
   );
-  const { sourceCommit } = await server.ssrLoadModule(
+  const { sourceCommit, legacySource, snapshots } = await server.ssrLoadModule(
     `/${base}wiki/data/snapshots.ts`,
   );
   const { wikiNavigation } = await server.ssrLoadModule(
@@ -71,9 +71,16 @@ try {
             : effectStatLabels[part.stat],
       )
       .join("");
-  assert.equal(audit.commit, sourceCommit);
-  assert.equal(effects.length, 33);
-  assert.equal(new Set(effects.map((effect) => effect.id)).size, 33);
+  const paradox = JSON.parse(
+    await readFile(base + "wiki/data/paradox/provenance.json", "utf8"),
+  );
+  const newEffects = JSON.parse(
+    await readFile(base + "wiki/data/paradox/effects.json", "utf8"),
+  );
+  assert.equal(audit.commit, snapshots[legacySource].commit);
+  assert.equal(paradox.commit, sourceCommit);
+  assert.equal(effects.length, 45);
+  assert.equal(new Set(effects.map((effect) => effect.id)).size, 45);
   assert.equal(audit.effects.length, 34);
   assert.deepEqual(
     audit.effects
@@ -86,7 +93,9 @@ try {
   assert.equal([...html.matchAll(/data-effect-id="/g)].length, effects.length);
   let icons = 0;
   for (const effect of effects) {
-    const source = audit.effects.find((entry) => entry.id === effect.id);
+    const source =
+      newEffects.find((entry) => entry.id === effect.id) ??
+      audit.effects.find((entry) => entry.id === effect.id);
     assert.ok(source, effect.id);
     assert.ok(source.usages.length > 0, `${effect.id}: no registered use`);
     assert.ok(descriptionText(effect).trim().length > 0, effect.id);
@@ -124,7 +133,7 @@ try {
       icons++;
     } else assert.equal(effect.icon, undefined);
   }
-  assert.equal(icons, 33);
+  assert.equal(icons, 33 + newEffects.length);
   assert.equal((await readdir(`${base}assets/wiki/effects`)).length, icons);
   const navigation = wikiNavigation.find((entry) =>
     entry.href.endsWith("/effects"),
@@ -155,7 +164,7 @@ try {
     /Покупка Балтики/,
   );
   console.log(
-    `PASS: 33 published effects have sourced descriptions, complete SSG and navigation; ${connections} effect/entity connections work both ways; weak healing is excluded; 34 source registrations preserved; 33 original icon hashes match.`,
+    `PASS: 45 published effects have sourced descriptions, complete SSG and navigation; ${connections} effect/entity connections work both ways; weak healing is excluded; the 34 baseline registrations and 12 new effects retain original icon hashes.`,
   );
 } finally {
   await server.close();

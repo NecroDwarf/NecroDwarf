@@ -36,7 +36,7 @@ try {
     "/" + base + "data/reference-chronicles.ts",
   );
   assert.equal(perkCatalog.length, 44);
-  assert.equal(abilityCatalog.length, 12);
+  assert.equal(abilityCatalog.length, 25);
   assert.deepEqual(
     Object.fromEntries(
       ["SURVIVOR", "MANIAC", "ALL"].map((t) => [
@@ -58,7 +58,7 @@ try {
   assert.equal(new Set(perkCatalog.map((p) => p.slug)).size, 44);
   for (const e of entities)
     for (const [snapshot, revision] of Object.entries(e.revisions))
-      if (snapshot.startsWith("release:"))
+      if (snapshot.startsWith("release:") && snapshot !== "release:1.3")
         assert.equal(
           hash(JSON.stringify(revision)),
           protectedHistory[e.id + "@" + snapshot],
@@ -77,9 +77,14 @@ try {
   );
   assert.equal(
     (abilityIndex.match(/data-reference-id="ability:/g) ?? []).length,
-    12,
+    25,
   );
   for (const p of perkCatalog) {
+    if (p.id === "perk:dash") {
+      assert.equal(p.gameId, "dash");
+      assert.equal(p.stats.find((s) => s.key === "cooldown").value, 90);
+      continue;
+    }
     const source = audit.perks.find((s) => s.id === p.id);
     assert.ok(source);
     assert.equal(source.gameId, p.gameId);
@@ -93,9 +98,11 @@ try {
     );
     assert.equal(hash(bytes), asset.sha256);
   }
-  const { currentDescription, formatGameText } = await server.ssrLoadModule(
+  const { formatGameText } = await server.ssrLoadModule(
     "/" + base + "data/current-descriptions.ts",
   );
+  const { referenceArticles, wikiDescription: currentDescription } =
+    await server.ssrLoadModule("/" + base + "data/paradox/articles.ts");
   for (const entry of [...perkCatalog, ...abilityCatalog]) {
     const kind = entry.id.startsWith("perk:") ? "perk" : "ability";
     const route = publishedEntityRoutes[entry.id];
@@ -108,9 +115,9 @@ try {
         entry.id,
       );
     }
-    const article = await json(
-      base + "data/" + kind + "-articles/" + entry.slug + ".json",
-    );
+    const article =
+      referenceArticles[entry.id] ??
+      (await json(base + "data/" + kind + "-articles/" + entry.slug + ".json"));
     assert.equal(article.id, entry.id);
     assert.ok(
       html
@@ -155,7 +162,7 @@ try {
     getRevision("ability:death-teleport").data.stats.find(
       (s) => s.key === "cooldown",
     ).value,
-    60,
+    70,
   );
   assert.equal(
     getRevision("ability:damage-transfer").data.stats.find(
@@ -174,7 +181,7 @@ try {
     ).description.includes("+0.45 сек."),
   );
   console.log(
-    "PASS: 44 registered perks (19/15/10), all five types/phases/icons, 12 audited abilities and bidirectional character links, full SSG, 21 immutable historical revisions and complex parameter cases.",
+    "PASS: 44 current perks including Dash (19/15/10), 25 abilities, source icons and bidirectional character links, full SSG, 21 immutable historical revisions and current 1.3 values.",
   );
 } finally {
   await server.close();

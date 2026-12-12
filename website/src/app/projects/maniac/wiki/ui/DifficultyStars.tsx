@@ -1,5 +1,15 @@
 import s from "./DifficultyStars.module.css";
 export function DifficultyStars({ value }: { value: number }) {
+  if (value === 0)
+    return (
+      <span
+        className={s.stars}
+        aria-label="Сложность не утверждена"
+        data-difficulty="unrated"
+      >
+        Не утверждена
+      </span>
+    );
   return (
     <span
       className={s.stars}

@@ -1,0 +1,9 @@
+{
+  "file": "night-tome-clean.png",
+  "optimizedFile": "night-tome-clean.webp",
+  "optimization": "WebP quality 88, unchanged image dimensions",
+  "use": "Decorative anatomical plates for the local Maniac 1.3 preview; labels and leader lines are rendered separately by AnatomyDecor.",
+  "source": "night-tome.png",
+  "method": "Built-in image_gen image edit",
+  "prompt": "Edit only the annotation overlays in this website background. Remove ALL red and green leader lines and their endpoint dots from BOTH halves. Remove no anatomy. Reconstruct the underlying black paper or engraving where each line was. Preserve the existing wolf, wolf skull, sheep, sheep skull, composition, relative placement, drawing style, bone ink color, dark paper, exact two-column layout and aspect ratio as closely as possible. Do not add anything. No new lines, no dots, no labels, no text, no numbers. The cleared artwork will receive responsive vector callout lines and labels in website code."
+}

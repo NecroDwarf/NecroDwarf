@@ -19,6 +19,7 @@ export const phaseLabels: Record<PerkPhase, string> = {
   REVERSAL: "Переворот",
 };
 export const abilityLabels: Record<AbilityKind, string> = {
+  "character-action": "Активная способность персонажа",
   "passive-character": "Пассивная способность персонажа",
   "item-action": "Действие предмета",
   "armor-action": "Способность снаряжения",

@@ -70,46 +70,62 @@ try {
   );
 
   async function phase(time) {
-    return page.locator("[data-paradox-scene]").evaluate((scene, time) => {
-      const animations = scene.getAnimations({ subtree: true });
-      for (const animation of animations) {
-        animation.pause();
-        animation.currentTime = time;
-      }
-      const byName = (name) =>
-        animations.find((animation) => animation.animationName?.includes(name));
-      const style = (name) => getComputedStyle(byName(name).effect.target);
-      const box = scene.querySelector("[data-sculk]").getBoundingClientRect();
-      return {
-        light: Number(
-          style("containmentBlackout").getPropertyValue("--paradox-light"),
+    const state = await page
+      .locator("[data-paradox-scene]")
+      .evaluate((scene, time) => {
+        const animations = scene.getAnimations({ subtree: true });
+        for (const animation of animations) {
+          animation.pause();
+          animation.currentTime = time;
+        }
+        const byName = (name) =>
+          animations.find((animation) =>
+            animation.animationName?.includes(name),
+          );
+        const style = (name) => getComputedStyle(byName(name).effect.target);
+        const box = scene.querySelector("[data-sculk]").getBoundingClientRect();
+        return {
+          light: Number(
+            style("containmentBlackout").getPropertyValue("--paradox-light"),
+          ),
+          decoy: Number(style("decoyActive").opacity),
+          echo: Number(style("echoResponse").opacity),
+          mineScale: new DOMMatrix(style("mineFuse").transform).a,
+          mineFilter: style("mineFuse").filter,
+          mineCenter: (() => {
+            const box =
+              byName("mineFuse").effect.target.getBoundingClientRect();
+            return [box.x + box.width / 2, box.y + box.height / 2];
+          })(),
+          screenLight: Number(
+            getComputedStyle(
+              scene.querySelector("[data-screen-emission]"),
+            ).filter.match(/brightness\(([^)]+)\)/)[1],
+          ),
+          sculkEmission: Number(
+            getComputedStyle(scene.querySelector("[data-sculk-emission]"))
+              .opacity,
+          ),
+          lampEmission: Number(
+            getComputedStyle(scene.querySelector('[class*="lampTube"]'))
+              .opacity,
+          ),
+          sculkSpots: [...scene.querySelectorAll("[data-sculk-spot]")].map(
+            (spot) => Number(getComputedStyle(spot).opacity),
+          ),
+          sculkBox: [box.x, box.y, box.width, box.height],
+          hasGrowth: animations.some((animation) =>
+            /spread|growth/i.test(animation.animationName),
+          ),
+        };
+      }, time);
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
         ),
-        decoy: Number(style("decoyActive").opacity),
-        echo: Number(style("echoResponse").opacity),
-        mineScale: new DOMMatrix(style("mineFuse").transform).a,
-        mineFilter: style("mineFuse").filter,
-        mineCenter: (() => {
-          const box = byName("mineFuse").effect.target.getBoundingClientRect();
-          return [box.x + box.width / 2, box.y + box.height / 2];
-        })(),
-        screenLight: Number(
-          getComputedStyle(
-            scene.querySelector("[data-screen-emission]"),
-          ).filter.match(/brightness\(([^)]+)\)/)[1],
-        ),
-        sculkEmission: Number(
-          getComputedStyle(scene.querySelector("[data-sculk-emission]"))
-            .opacity,
-        ),
-        sculkSpots: [...scene.querySelectorAll("[data-sculk-spot]")].map(
-          (spot) => Number(getComputedStyle(spot).opacity),
-        ),
-        sculkBox: [box.x, box.y, box.width, box.height],
-        hasGrowth: animations.some((animation) =>
-          /spread|growth/i.test(animation.animationName),
-        ),
-      };
-    }, time);
+    );
+    return state;
   }
   const idle = await phase(0),
     signal = await phase(5700),
@@ -183,6 +199,8 @@ try {
     dark.sculkEmission > idle.sculkEmission,
     "Only sculk flecks retain emission in darkness",
   );
+  assert.equal(idle.lampEmission, 1);
+  assert.equal(dark.lampEmission, 0);
   assert.equal(idle.hasGrowth, false);
   assert.equal(later.hasGrowth, false);
   assert.deepEqual(idle.sculkBox, later.sculkBox, "Sculk coverage stays fixed");
@@ -227,12 +245,32 @@ try {
         noDeskParts: !terminal.querySelector(
           '[class*="keyboard"],[class*="monitorStand"]',
         ),
-        boltedPanel: !!scene.querySelector("[data-panel-bolt]"),
+        removedMountPlate: !scene.querySelector(
+          '[class*="panelBracket"],[class*="panelMountBolt"]',
+        ),
+        lamps: scene.querySelectorAll("[data-wall-lamp]").length,
+        puncturedPanel:
+          !!scene.querySelector("[data-panel-damage]") &&
+          !!scene.querySelector("[data-panel-entry-lip]"),
+        centeredTerminal:
+          Math.abs(
+            t.x +
+              t.width / 2 -
+              (terminal.closest("[data-scene-side]").getBoundingClientRect().x +
+                terminal.closest("[data-scene-side]").getBoundingClientRect()
+                  .width /
+                  2),
+          ) < 1,
         embeddedInPanel:
           bolt.getAttribute("data-embedded-in") === "panel" &&
           !!bolt.closest("[data-panel-assembly]"),
         filledSculk:
-          scene.querySelectorAll("[data-sculk-beds] path").length === 3,
+          !!scene.querySelector(
+            '[data-sculk-material][href*="sculk-colony"]',
+          ) &&
+          !!scene.querySelector(
+            '[data-sculk-emission][href*="sculk-emission"]',
+          ),
         viewportCorner:
           m.x < innerWidth &&
           m.right > innerWidth &&
@@ -244,9 +282,6 @@ try {
           p.bottom < t.top &&
           b.bottom < t.top &&
           p.x + p.width / 2 < b.x + b.width / 2,
-        feather:
-          !!scene.querySelector("[data-sculk-feather]") &&
-          scene.querySelectorAll("[data-sculk-veins] path").length >= 5,
       };
     });
   assert.deepEqual(attachments, {
@@ -254,17 +289,19 @@ try {
     fasteners: 4,
     inset: true,
     noDeskParts: true,
-    boltedPanel: true,
+    removedMountPlate: true,
+    lamps: 2,
+    puncturedPanel: true,
+    centeredTerminal: true,
     embeddedInPanel: true,
     filledSculk: true,
     viewportCorner: true,
     noExtraWall: true,
     outsideColumns: true,
     sketchOrder: true,
-    feather: true,
   });
   results.push(
-    "Full sketch verified: arrow embedded in the sound trap with suspended snare, branching sculk with a filled corner and two islands, recessed terminal, and viewport-corner mine.",
+    "Sketch verified: punctured sound trap with suspended snare, removed mounting plate, two lamps, unified sculk material/emission, centered recessed terminal, and exposed viewport-corner mine.",
   );
   const output = page.locator("[data-binary-output]");
   const firstText = await output.innerText();
@@ -323,11 +360,11 @@ try {
       "Mine is anchored to the viewport corner",
     );
     assert.ok(
-      geometry.rightFraction > 0.25 &&
-        geometry.rightFraction < 0.5 &&
-        geometry.bottomFraction > 0.25 &&
-        geometry.bottomFraction < 0.5,
-      "Only the corner fragment is visible through both viewport edges",
+      geometry.rightFraction > 0.5 &&
+        geometry.rightFraction < 0.68 &&
+        geometry.bottomFraction > 0.5 &&
+        geometry.bottomFraction < 0.68,
+      "Mine exposes more than half of each dimension while clipping through both viewport edges",
     );
   }
   async function checkArrowContact() {
@@ -368,7 +405,41 @@ try {
       if (animation.animationName.includes("containmentBlackout"))
         animation.currentTime = 19000;
   });
-  await page.screenshot({ path: ".audit/paradox/blackout.png" });
+  const nightShot = await page.screenshot({
+    path: ".audit/paradox/blackout.png",
+  });
+  const glowingPixels = await page.evaluate(
+    async (data) => {
+      const image = new Image();
+      image.src = data;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = 1600;
+      canvas.height = 1000;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0);
+      const pixels = ctx.getImageData(0, 120, 200, 830).data;
+      let count = 0;
+      for (let i = 0; i < pixels.length; i += 4)
+        if (
+          pixels[i + 1] > 35 &&
+          pixels[i + 1] > pixels[i] * 1.8 &&
+          pixels[i + 2] > pixels[i] * 1.6
+        )
+          count++;
+      return count;
+    },
+    "data:image/png;base64," + nightShot.toString("base64"),
+  );
+  assert.ok(
+    glowingPixels > 250,
+    "Sculk cyan flecks are visibly rendered in the actual blackout screenshot",
+  );
+  results.push(
+    "Night screenshot contains " +
+      glowingPixels +
+      " visible cyan sculk pixels outside the header/content.",
+  );
   await phase(2280);
   await page.screenshot({ path: ".audit/paradox/mine-swelling.png" });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -425,7 +496,7 @@ try {
     "src/app/projects/maniac/changelogs/registry.ts",
     "utf8",
   );
-  assert.ok(!registry.includes('version: "1.3"'));
+  assert.ok(registry.includes('version: "1.3"'));
   assert.deepEqual(failures, []);
   await writeFile(
     ".audit/paradox/checks.json",

@@ -1,3 +1,4 @@
+import { paradoxItemMeta } from "./paradox-item-metadata";
 const entries = [
   {
     slug: "salt",
@@ -277,7 +278,10 @@ const entries = [
   },
 ] as const;
 
-export const itemRouteMeta = entries.map((entry) => ({
-  ...entry,
-  id: `item:${entry.slug}` as const,
-}));
+export const itemRouteMeta = [
+  ...paradoxItemMeta,
+  ...entries.map((entry) => ({
+    ...entry,
+    id: `item:${entry.slug}` as const,
+  })),
+];

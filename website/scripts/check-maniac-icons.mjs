@@ -86,10 +86,10 @@ try {
       "utf8",
     ),
   );
-  const { sourceCommit } = await server.ssrLoadModule(
+  const { legacySource, snapshots } = await server.ssrLoadModule(
     root + "data/snapshots.ts",
   );
-  assert.equal(restored.commit, sourceCommit);
+  assert.equal(restored.commit, snapshots[legacySource].commit);
   for (const file of restored.files) {
     const bytes = await readFile(
       `src/app/projects/maniac/assets/wiki/restored/${file.slug}.png`,
@@ -115,11 +115,11 @@ try {
     ),
   );
   for (const [page, attribute, count] of [
-    ["items", "data-system-id", 50],
-    ["mechanics", "data-system-id", 10],
+    ["items", "data-system-id", 68],
+    ["mechanics", "data-system-id", 12],
     ["perks", "data-reference-id", 44],
-    ["abilities", "data-reference-id", 12],
-    ["characters", "data-character", 15],
+    ["abilities", "data-reference-id", 25],
+    ["characters", "data-character", 21],
     ["maps", "data-map-id", 3],
   ]) {
     const html = await readFile(

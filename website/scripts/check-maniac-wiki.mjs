@@ -52,13 +52,13 @@ try {
     () => validateGameData(entities, badChange),
     /Broken change reference/,
   );
-  // Exercise changed/removed relationships without inventing a public 1.3.
+  // Exercise changed/removed relationships using a synthetic fixture.
   const fixture = {
     ...gameVersions[2],
     id: "test-only",
     changes: [
       {
-        ...gameVersions[2].changes[0],
+        ...gameVersions.find((v) => v.id === "1.2").changes[0],
         operation: "changed",
         before: { id: "perk:forget-me-not", snapshot: "release:1.2" },
         after: { id: "perk:forget-me-not", snapshot: verifiedSource },
@@ -76,11 +76,11 @@ try {
   ]);
   for (const version of gameVersions)
     assert.ok(releases.some((r) => r.id === version.releaseId));
-  // Preserve the 191 existing routes and require all 23 beta documentation routes.
+  // Original routes plus 47 new Wiki articles and the published 1.3 chronicle.
   assert.equal(
     routes.filter((r) => !r.path.startsWith("/projects/novellmaker/docs"))
       .length,
-    191,
+    240,
   );
   assert.equal(
     routes.filter((r) => r.path.startsWith("/projects/novellmaker/docs"))
@@ -94,7 +94,7 @@ try {
     routes.some((route) => route.path === "/projects/maniac/wiki/effects"),
   );
   assert.ok(routes.every((r) => !/lab/.test(r.path)));
-  assert.equal(Object.keys(publishedEntityRoutes).length, 171);
+  assert.equal(Object.keys(publishedEntityRoutes).length, 219);
   assert.ok(
     Object.keys(publishedEntityRoutes).every((id) =>
       /^(character|perk|ability|item|mechanic|map):/.test(id),
@@ -119,7 +119,10 @@ try {
     undefined,
   );
   assert.equal(current.data.stats.find((s) => s.key === "cooldown").value, 60);
-  assert.equal(getRevision("perk:forget-me-not", "release:1.3"), undefined);
+  assert.deepEqual(
+    getRevision("perk:forget-me-not", "release:1.3").data,
+    current.data,
+  );
   assert.equal(getRevision("perk:forget-me-not", "release:1.0"), undefined);
   assert.equal(getRevision("character:ghost").data.model, undefined);
   assert.equal(getRevision("character:dodepovich").data.model, undefined);
@@ -136,7 +139,17 @@ try {
   const provenance = JSON.parse(
     await readFile("src/app/projects/maniac/wiki/data/provenance.json", "utf8"),
   );
-  const sourcePaths = new Set(provenance.files.map((source) => source.path));
+  const paradoxProvenance = JSON.parse(
+    await readFile(
+      "src/app/projects/maniac/wiki/data/paradox/provenance.json",
+      "utf8",
+    ),
+  );
+  const sourcePaths = new Set(
+    [...provenance.files, ...paradoxProvenance.codeFiles].map(
+      (source) => source.path,
+    ),
+  );
   for (const entity of entities)
     for (const revision of Object.values(entity.revisions))
       for (const evidence of revision.evidence)
@@ -179,7 +192,9 @@ try {
     assert.ok(
       ["illustration", "pixel-texture", "item-render"].includes(asset.kind),
     );
-    const file = manifest.files.find((file) => asset.src.endsWith(file.local));
+    const file = [...manifest.files, ...paradoxProvenance.assetFiles].find(
+      (file) => asset.src.endsWith(file.local),
+    );
     assert.ok(file, `No provenance for ${asset.src}`);
     assert.deepEqual([asset.width, asset.height], file.size);
     assert.equal(asset.entityId, file.entityId);
@@ -373,9 +388,13 @@ try {
     /Перезарядка возврата/,
   );
   const changeHTML = render(ReleaseEntityChange, {
-    change: gameVersions[2].changes[0],
+    change: gameVersions.find((v) => v.id === "1.2").changes[0],
   });
-  assert.ok(changeHTML.includes(gameVersions[2].changes[0].editorial));
+  assert.ok(
+    changeHTML.includes(
+      gameVersions.find((v) => v.id === "1.2").changes[0].editorial,
+    ),
+  );
   assert.doesNotMatch(changeHTML, /Перезарядка возврата/);
   assert.equal(render(CharacterModelViewer, {}), "");
   assert.match(
@@ -397,7 +416,7 @@ try {
     true,
   );
   console.log(
-    `PASS: ${entities.length} entity IDs, 15 published characters, historical isolation, ${manifest.files.length} local assets, GLB hierarchy/UV/texture and isolated 3D chunk.`,
+    `PASS: ${entities.length} entity IDs, 21 published characters, historical isolation, ${manifest.files.length} legacy assets plus audited 1.3 assets, GLB hierarchy/UV/texture and isolated 3D chunk.`,
   );
 } finally {
   await server.close();

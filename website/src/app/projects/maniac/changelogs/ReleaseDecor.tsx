@@ -8,6 +8,7 @@ const edgePosition = (index: number) => {
     : `calc(var(--decor-edge-width) * ${fraction})`;
 };
 export function ReleaseDecor({ version }: { version: string }) {
+  if (version === "1.3") return null;
   return (
     <div className={s.decor} data-release-decor={version} aria-hidden="true">
       {version === "1.2" ? (

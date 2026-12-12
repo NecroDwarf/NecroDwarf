@@ -1,0 +1,328 @@
+{
+  "commit": "73c914e0bfeb8eb3ec111d20baea11fe25403216",
+  "renderer": "Offline Three.js orthographic; original model geometry and UVs; nearest-filtered original textures; transparent background",
+  "sources": [
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_helmet.geo.json",
+      "sha256": "990ac263c19c69ddc9a4fe1cfde870a1a1937172a72460ed95a76671acb234c9"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/techies_helmet.png",
+      "sha256": "9775e08a9206623ec8a1b2702acb5ef393d739384874af364612973f6392c35a"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_remote.geo.json",
+      "sha256": "53fd59a755c2ee0d735effa237879ea3f8e41f0cf70d418cd55e2df72531fb43"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/techies_remote.png",
+      "sha256": "90794a6327470215694187e68852690815ee56bf6bcec013d6a52954bcdd7bb0"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_mine_green.geo.json",
+      "sha256": "529238327d9fc6af18f1cb093ae042eb01080609f549fbe5f34e4d633e57af94"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/techies_mine_green.png",
+      "sha256": "1f4ea15e43878db8cf411d10d16fe9078f04aaf275901497b1e02be2ca1fd4a5"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/techies_mine_blue.geo.json",
+      "sha256": "5e45a4039f6dddc740869ef15265a67561d360bae24296432c9088bcae9e834a"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/techies_mine_blue.png",
+      "sha256": "ff4be18ed6e8763fc7b66d513094c2a89eb42baecd0bc6a38168b365e504a2c7"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/helsing_crossbow.geo.json",
+      "sha256": "b4393d3391312a9a7c69230b8ae4a24fce4c33a57aeeaf74ec276434db794e88"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/helsing_crossbow.png",
+      "sha256": "006255fe738bfbdf2b665fe28cbef94408340859f7a135bee173433ff33e050f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/helsing_hat.geo.json",
+      "sha256": "3b55af078739c6fb2f516a574a3a3c1654e075e1d16d4dd676c9688366901901"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/armor/helsing_hat.png",
+      "sha256": "006255fe738bfbdf2b665fe28cbef94408340859f7a135bee173433ff33e050f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_iron_bolt.json",
+      "sha256": "97bd5386d2648e7bfc3f2524ad4ecdded72097cbc686b5184e7df389343cf280"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/helsing_bolt_iron_item.png",
+      "sha256": "006255fe738bfbdf2b665fe28cbef94408340859f7a135bee173433ff33e050f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_rune_bolt.json",
+      "sha256": "9e612be9a3fd531dcddc99ce159df31e7d1367c92744e06b21f8d894c50b06b2"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/helsing_bolt_rune_item.png",
+      "sha256": "006255fe738bfbdf2b665fe28cbef94408340859f7a135bee173433ff33e050f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_silver_bolt.json",
+      "sha256": "cabd9a5df9bfb53bb951a8a66fa971a37d1228787128ebec01b2806ed64ae2e0"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/helsing_bolt_silver_item.png",
+      "sha256": "006255fe738bfbdf2b665fe28cbef94408340859f7a135bee173433ff33e050f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/helsing_enchanted_bolt.json",
+      "sha256": "c0e2fb71c03ef61cf581169ce6ec9f6c56ac81931b8e6558a9c4741bf79a4c65"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/helsing_bolt_enchanted_item.png",
+      "sha256": "006255fe738bfbdf2b665fe28cbef94408340859f7a135bee173433ff33e050f"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/pepper_canister.json",
+      "sha256": "87fc6756ccfeadfaa264b0f882c7f82944e2eab7135bb816214cae53c87ce92a"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/pepper_canister.png",
+      "sha256": "50cf842c60986634ef4eb1d668b8d256299c6ec7b1dc926a1877f6d918594937"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/models/item/forester_flashlight.json",
+      "sha256": "dfcee0dd2c80d4692a41b08ef51435e4a3e6248a3a49b03f123923029f716b83"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/forester_flashlight.png",
+      "sha256": "50cf842c60986634ef4eb1d668b8d256299c6ec7b1dc926a1877f6d918594937"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_tablet.geo.json",
+      "sha256": "55680c97efe6f5d6a391457b70d03d4166ffa0c7e1f5f22e005f22d45cf230df"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/engineer_tablet.png",
+      "sha256": "d7d53b866ac01afd23f974b54ef8fa8fa96c289a89964cfa6c0296a5114933df"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_remote.geo.json",
+      "sha256": "975d240a6ff41522f23b445890dec0aff970a0d54f89d5acc58e690852db48f7"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/engineer_remote.png",
+      "sha256": "7a02440b7e01208796a862caa097be80cd2ccc97d13fa42c72d88898a8b3eb9b"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_barricade.geo.json",
+      "sha256": "b6ea01f970438e00a9c90af6339c9727a6113532e877282b741efdafcfc685a8"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/block/engineer_barricade.png",
+      "sha256": "d474e0636ea454b466b09c3e05d773382ef3afb0a58c5e53d26c27bdd155d946"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/geo/engineer_scrap.geo.json",
+      "sha256": "57385d41ae345085fa98e38ba92d356277dd4c1b181d3ea9bec626983375efcf"
+    },
+    {
+      "path": "src/main/resources/assets/maniacrev/textures/item/engineer_scrap.png",
+      "sha256": "e2dcfcb00c57cc3f9777d332b8fdaee25de57d78c815a4f6a0ee0b33006079c6"
+    }
+  ],
+  "renders": [
+    {
+      "slug": "techies-helmet",
+      "file": "paradox-techies-helmet.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/techies_helmet.geo.json",
+      "sha256": "d104736fe976ea2dba2b01ff2939dea15204d9f89a1846019e46bcab3eb3e624",
+      "bytes": 30592,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [44, 86, 595, 553],
+      "opaquePixels": 144127
+    },
+    {
+      "slug": "techies-remote",
+      "file": "paradox-techies-remote.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/techies_remote.geo.json",
+      "sha256": "7b7cf0b6057d47bf874937d91338a456b6bf192c2678b3f62872e87f85d93845",
+      "bytes": 14718,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [169, 45, 470, 595],
+      "opaquePixels": 104030
+    },
+    {
+      "slug": "techies-mine-green",
+      "file": "paradox-techies-mine-green.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/techies_mine_green.geo.json",
+      "sha256": "2e74f1af0a9b124b3266d0e350dd6d49c54794ddd6a57cb3b936cc70a0be473d",
+      "bytes": 49640,
+      "size": [640, 640],
+      "direction": [0.8, 2.5, -1.2],
+      "tilt": 0,
+      "alphaBounds": [80, 45, 559, 595],
+      "opaquePixels": 186952
+    },
+    {
+      "slug": "techies-mine-blue",
+      "file": "paradox-techies-mine-blue.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/techies_mine_blue.geo.json",
+      "sha256": "503beb2ef42bc04b3578b5ad87e28a103aad143e4b6bb8b673838e51ba6c9207",
+      "bytes": 40620,
+      "size": [640, 640],
+      "direction": [0.8, 2.5, -1.2],
+      "tilt": 0,
+      "alphaBounds": [62, 45, 577, 594],
+      "opaquePixels": 176039
+    },
+    {
+      "slug": "helsing-crossbow",
+      "file": "paradox-helsing-crossbow.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/helsing_crossbow.geo.json",
+      "sha256": "a8e691e23ba9ddc24df8cfca39858526991b168b69c54fcc0a6ff8fed02127b3",
+      "bytes": 15612,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [44, 212, 595, 427],
+      "opaquePixels": 60030
+    },
+    {
+      "slug": "helsing-hat",
+      "file": "paradox-helsing-hat.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/helsing_hat.geo.json",
+      "sha256": "7e61dff7aac69f554191a8344fcfd155b19fe5757b1181b3d05554a5cb755d92",
+      "bytes": 19066,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [44, 131, 595, 508],
+      "opaquePixels": 115560
+    },
+    {
+      "slug": "helsing-iron-bolt",
+      "file": "paradox-helsing-iron-bolt.webp",
+      "model": "src/main/resources/assets/maniacrev/models/item/helsing_iron_bolt.json",
+      "sha256": "e32dd1751104973c82cd01a5e8cb85044b9df3aeed302f85734808a61160e421",
+      "bytes": 10262,
+      "size": [640, 640],
+      "direction": [1.6, 0.45, 2],
+      "tilt": 0.6,
+      "alphaBounds": [126, 45, 513, 594],
+      "opaquePixels": 27497
+    },
+    {
+      "slug": "helsing-rune-bolt",
+      "file": "paradox-helsing-rune-bolt.webp",
+      "model": "src/main/resources/assets/maniacrev/models/item/helsing_rune_bolt.json",
+      "sha256": "92ec958177fad1d3027c5d2d97fcb147f631993db176b433314215c850326af9",
+      "bytes": 11220,
+      "size": [640, 640],
+      "direction": [1.6, 0.45, 2],
+      "tilt": 0.6,
+      "alphaBounds": [126, 45, 513, 594],
+      "opaquePixels": 27865
+    },
+    {
+      "slug": "helsing-silver-bolt",
+      "file": "paradox-helsing-silver-bolt.webp",
+      "model": "src/main/resources/assets/maniacrev/models/item/helsing_silver_bolt.json",
+      "sha256": "77605a79bd566334a007d9b3ff428831c78e9e7e7063a364a04f2c05195083ad",
+      "bytes": 10502,
+      "size": [640, 640],
+      "direction": [1.6, 0.45, 2],
+      "tilt": 0.6,
+      "alphaBounds": [126, 45, 513, 594],
+      "opaquePixels": 27497
+    },
+    {
+      "slug": "helsing-enchanted-bolt",
+      "file": "paradox-helsing-enchanted-bolt.webp",
+      "model": "src/main/resources/assets/maniacrev/models/item/helsing_enchanted_bolt.json",
+      "sha256": "2bff7d91c0e6f3b5688760e2ba7e064d2c0e90aa6d04365f76b84a21822abcc3",
+      "bytes": 10750,
+      "size": [640, 640],
+      "direction": [1.6, 0.45, 2],
+      "tilt": 0.6,
+      "alphaBounds": [126, 45, 513, 594],
+      "opaquePixels": 28414
+    },
+    {
+      "slug": "pepper-canister",
+      "file": "paradox-pepper-canister.webp",
+      "model": "src/main/resources/assets/maniacrev/models/item/pepper_canister.json",
+      "sha256": "be6d01b484e3353e80daabdca0a636720492160ac1adf479745fbdf446c1bd78",
+      "bytes": 13278,
+      "size": [640, 640],
+      "direction": [1.4, 1, 2],
+      "tilt": 0,
+      "alphaBounds": [168, 45, 471, 595],
+      "opaquePixels": 134784
+    },
+    {
+      "slug": "forester-flashlight",
+      "file": "paradox-forester-flashlight.webp",
+      "model": "src/main/resources/assets/maniacrev/models/item/forester_flashlight.json",
+      "sha256": "c7102baed602bbbcafbcc4a14e4f1b767b1275c0567e8d742c1b6bfc642e9243",
+      "bytes": 11870,
+      "size": [640, 640],
+      "direction": [1.4, 1, 2],
+      "tilt": 0,
+      "alphaBounds": [44, 108, 595, 531],
+      "opaquePixels": 140512
+    },
+    {
+      "slug": "engineer-tablet",
+      "file": "paradox-engineer-tablet.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/engineer_tablet.geo.json",
+      "sha256": "a6ecfd4e633b5d3a523d7655c95b81da198059c4b560943f311ec9c2486320f0",
+      "bytes": 12808,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [137, 44, 502, 594],
+      "opaquePixels": 167298
+    },
+    {
+      "slug": "engineer-remote",
+      "file": "paradox-engineer-remote.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/engineer_remote.geo.json",
+      "sha256": "31e0f0b9faac2d16546b53a08e9a4ac6217a5bab8681ad1dc951e92ce5a36760",
+      "bytes": 8876,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [196, 45, 443, 594],
+      "opaquePixels": 91219
+    },
+    {
+      "slug": "engineer-barricade",
+      "file": "paradox-engineer-barricade.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/engineer_barricade.geo.json",
+      "sha256": "a8cd01d4b65cd3f6aa853335c1cf7193420049b5f62ee5f1e9be8c1afe755c14",
+      "bytes": 16698,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [145, 45, 494, 594],
+      "opaquePixels": 122500
+    },
+    {
+      "slug": "engineer-scrap",
+      "file": "paradox-engineer-scrap.webp",
+      "model": "src/main/resources/assets/maniacrev/geo/engineer_scrap.geo.json",
+      "sha256": "cca4cef325c35cd9d046e7282bd7bdc8dd2a91b5b009dc51dcf9b1f15e2f1e69",
+      "bytes": 16908,
+      "size": [640, 640],
+      "direction": [1.3, 0.9, -1.7],
+      "tilt": 0,
+      "alphaBounds": [57, 44, 582, 595],
+      "opaquePixels": 150108
+    }
+  ]
+}

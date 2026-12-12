@@ -27,7 +27,10 @@ function articleLinks(
 }
 const articleNavigation: Readonly<Record<string, readonly NavigationItem[]>> = {
   [base + "/characters"]: articleLinks("characters", characterRouteMeta),
-  [base + "/perks"]: articleLinks("perks", perkRouteMeta),
+  [base + "/perks"]: articleLinks(
+    "perks",
+    perkRouteMeta.filter((entry) => !removedCatalogEntries.has(entry.id)),
+  ),
   [base + "/abilities"]: articleLinks("abilities", abilityRouteMeta),
   [base + "/items"]: articleLinks(
     "items",

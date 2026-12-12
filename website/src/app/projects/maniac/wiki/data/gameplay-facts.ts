@@ -1,6 +1,7 @@
 import type { EntityId, Stat } from "./types";
 
-// Current verified snapshot only. Release snapshots are deliberately independent.
+// Audited baseline facts, carried forward unless superseded by a release patch.
+// Published release snapshots are independent of these editable current facts.
 export const gameplayFacts = {
   football: { survivorSeconds: 60, maniacSeconds: 30 },
   glasses: { reductionPercent: 25, durability: 15, minimumDamage: 1 },

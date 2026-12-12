@@ -49,20 +49,20 @@ try {
   assert.equal(matchesItemTeam(drink, "maniac"), true);
   assert.equal(matchesItemTeam(drink, "survivor"), true);
   for (const [page, attribute, expected] of [
-    ["characters", "data-character", { maniacs: 8, survivors: 7 }],
+    ["characters", "data-character", { maniacs: 10, survivors: 11 }],
     ["perks", "data-reference-id", { maniacs: 15, survivors: 19, common: 10 }],
-    ["abilities", "data-reference-id", { maniacs: 9, survivors: 3 }],
+    ["abilities", "data-reference-id", { maniacs: 16, survivors: 9 }],
     [
       "items",
       "data-system-id",
-      { maniacs: 13, survivors: 32, "both-teams": 5 },
+      { maniacs: 14, survivors: 49, "both-teams": 5 },
     ],
     [
       "mechanics",
       "data-system-id",
       {
         match: 5,
-        core: 3,
+        core: 5,
         resource: 2,
       },
     ],

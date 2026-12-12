@@ -157,6 +157,14 @@ for (const page of ["WikiHomePage", "CharactersPage"]) {
     chunkFor(`src/app/projects/maniac/wiki/pages/${page}.tsx`),
   );
   assert.ok(!loaded.some(articleJson), `${page} loads full articles`);
+  assert.ok(
+    !loaded.some((m) =>
+      /paradox\/(?:release-snapshot|entities|patches|.*-articles)\.json$/.test(
+        m,
+      ),
+    ),
+    `${page} loads release archives or full articles instead of compact catalog metadata`,
+  );
   assert.ok(!loaded.some(modelRuntime), `${page} loads Three.js`);
   assert.ok(!loaded.some((m) => m.includes(".glb")), `${page} references GLB`);
   assert.ok(

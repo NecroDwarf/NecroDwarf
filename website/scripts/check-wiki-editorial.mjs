@@ -80,7 +80,7 @@ try {
       ["item:bandages", { use: 9.5, "self-heal": 99, "ally-heal": 88 }],
       ["item:clarity", { use: 2.6, duration: 7 }],
       ["perk:pink-orchid", { mana: 11, cooldown: 46 }],
-      ["perk:sber-sprout", { mana: 6 }],
+      ["perk:sber-sprout", { mana: 5 }], // Reviewed 1.3 patch supersedes the old baseline fact.
       ["ability:abyss-gaze", { range: 41 }],
       ["item:ancestor-soul", { "base-heal": 3, "spectator-heal": 4 }],
     ]) {

@@ -1,5 +1,6 @@
 import type { Entity, EntityId } from "./types";
-import { verifiedSource } from "./snapshots";
+import { legacySource as verifiedSource } from "./snapshots";
+import { withParadoxRevisions } from "./paradox/revisions";
 import catalog from "./character-catalog.json";
 import relations from "./character-relations.json";
 const base = "src/main/java/org/example/maniacrevolution/character/";
@@ -107,7 +108,7 @@ const foundationalCharacters: readonly Entity<"character">[] = [
 ];
 // One authoritative character registry. Full article fragments load separately;
 // historical revisions above remain exactly as published in the chronicles.
-export const characters: readonly Entity<"character">[] = catalog.map(
+const legacyCharacters: readonly Entity<"character">[] = catalog.map(
   (entry) => {
     const previous = foundationalCharacters.find((c) => c.id === entry.id);
     const related = relations[entry.gameId as keyof typeof relations];
@@ -145,3 +146,5 @@ export const characters: readonly Entity<"character">[] = catalog.map(
     };
   },
 );
+
+export const characters = withParadoxRevisions("character", legacyCharacters);

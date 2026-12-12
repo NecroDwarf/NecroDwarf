@@ -1,3 +1,4 @@
+import { paradoxMechanicMeta } from "./paradox-mechanic-metadata";
 const entries = [
   {
     slug: "match-preparation",
@@ -113,7 +114,10 @@ const entries = [
   },
 ] as const;
 
-export const mechanicRouteMeta = entries.map((entry) => ({
-  ...entry,
-  id: `mechanic:${entry.slug}` as const,
-}));
+export const mechanicRouteMeta = [
+  ...paradoxMechanicMeta,
+  ...entries.map((entry) => ({
+    ...entry,
+    id: `mechanic:${entry.slug}` as const,
+  })),
+];

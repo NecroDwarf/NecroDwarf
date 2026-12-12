@@ -6,161 +6,40 @@ import trap from "../../assets/releases/paradox/forester_trap.webp";
 import bolt from "../../assets/releases/paradox/helsing-bolt.webp";
 import laboratory from "../../assets/releases/paradox/scp-lab.webp";
 import blood from "../../assets/releases/paradox/blood-marks.webp";
-import sculk from "../../assets/releases/paradox/sculk.png";
-import sculkVein from "../../assets/releases/paradox/sculk_vein.png";
+import sculk from "../../assets/releases/paradox/sculk-colony.webp";
+import sculkGlow from "../../assets/releases/paradox/sculk-emission.webp";
 import s from "./ParadoxDecor.module.css";
 
-const sculkVeins = [
-  {
-    d: "M199-22C177 31 157 85 155 140C152 201 161 258 145 307C132 340 117 351 117 397C117 441 104 472 107 518C109 568 88 598 101 649",
-    width: 18,
-  },
-  { d: "M101 649C77 662 64 672 60 704C41 725 19 741-13 762", width: 14 },
-  {
-    d: "M101 649C142 653 157 673 198 674C239 675 260 702 270 739C280 770 313 754 338 750C368 743 382 755 426 728",
-    width: 17,
-  },
-  {
-    d: "M270 739C263 783 282 815 280 856C279 905 267 944 239 977L236 1024",
-    width: 15,
-  },
-  { d: "M338 750C348 786 321 788 328 811C352 823 386 819 425 844", width: 10 },
-  {
-    d: "M140 305C164 287 168 260 171 229M117 397C146 385 158 365 154 346M198 674C204 650 194 628 214 609M279 856C305 839 313 841 332 842M60 704C69 724 47 736 37 748M338 750C346 731 369 731 372 710",
-    width: 8,
-  },
-];
-const sculkBeds = [
-  "M-30 810C10 783 42 764 60 704C65 678 78 655 101 649C142 653 157 673 198 674C239 675 260 702 270 739C280 770 266 791 279 825C294 870 269 929 236 977L236 1040H-30Z",
-  "M339-24C324 2 338 22 329 38C318 57 330 63 326 79L337 107L348 80C372 74 371 39 373-25Z",
-  "M371 710C353 713 357 732 341 737C326 744 340 766 335 781C325 799 342 812 358 811L427 849V712L400 714C383 700 378 705 371 710Z",
-];
 const sculkSpots = [
-  { x: 82, y: 881, rx: 137, ry: 115, period: 10, delay: -4 },
-  { x: 347, y: 45, rx: 43, ry: 77, period: 12, delay: -7 },
-  { x: 151, y: 244, rx: 55, ry: 115, period: 9, delay: -2 },
-  { x: 131, y: 658, rx: 106, ry: 91, period: 11, delay: -6 },
-  { x: 313, y: 796, rx: 90, ry: 110, period: 7, delay: -3 },
+  { x: 95, y: 1260, rx: 210, ry: 210, period: 10, delay: -4 },
+  { x: 492, y: 200, rx: 120, ry: 130, period: 12, delay: -7 },
+  { x: 210, y: 545, rx: 170, ry: 160, period: 9, delay: -2 },
+  { x: 78, y: 920, rx: 190, ry: 180, period: 11, delay: -6 },
+  { x: 565, y: 1050, rx: 140, ry: 210, period: 7, delay: -3 },
 ];
+function WallLamp() {
+  return (
+    <div className={s.lamp} data-wall-lamp="">
+      <span className={s.lampHousing} />
+      <span className={s.lampTube} />
+      <span className={s.lampPool} />
+    </div>
+  );
+}
 function SculkPatch() {
   const id = useId().replace(/:/g, "");
   return (
     <svg
       className={s.sculk}
-      viewBox="0 0 420 1000"
-      fill="none"
+      viewBox="0 0 640 1440"
       preserveAspectRatio="none"
       data-sculk=""
     >
       <defs>
-        <pattern
-          id={id + "bulk"}
-          width="64"
-          height="64"
-          patternUnits="userSpaceOnUse"
-          overflow="hidden"
-        >
-          <image
-            href={sculk}
-            width="64"
-            height="256"
-            className={s.pixelTexture}
-          />
-        </pattern>
-        <pattern
-          id={id + "vein"}
-          width="64"
-          height="64"
-          patternUnits="userSpaceOnUse"
-          overflow="hidden"
-        >
-          <image
-            href={sculkVein}
-            width="64"
-            height="256"
-            className={s.pixelTexture}
-          />
-        </pattern>
-        <filter id={id + "edge"} x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency=".025 .04"
-            numOctaves="3"
-            seed="173"
-            result="noise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="noise"
-            scale="7"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-          <feGaussianBlur stdDeviation="2.2" />
-        </filter>
-        <filter
-          id={id + "bedEdge"}
-          x="-20%"
-          y="-20%"
-          width="140%"
-          height="140%"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency=".025 .04"
-            numOctaves="3"
-            seed="174"
-            result="bedNoise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="bedNoise"
-            scale="13"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-          <feGaussianBlur stdDeviation="6" />
-        </filter>
-        <filter id={id + "light"}>
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 .16  0 0 0 0 .68  0 0 0 0 .67  0 .9 .8 0 -.12"
-          />
-        </filter>
-        <mask
-          id={id + "bed"}
-          maskUnits="userSpaceOnUse"
-          x="-30"
-          y="-20"
-          width="480"
-          height="1040"
-        >
-          <g filter={"url(#" + id + "bedEdge)"} data-sculk-beds="">
-            {sculkBeds.map((bed, i) => (
-              <path key={i} d={bed} fill="#fff" />
-            ))}
-          </g>
-          <g filter={"url(#" + id + "edge)"} data-sculk-veins="">
-            {sculkVeins.map((vein, i) => (
-              <path
-                key={i}
-                d={vein.d}
-                stroke="#fff"
-                strokeWidth={vein.width}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ))}
-          </g>
-        </mask>
-        <radialGradient id={id + "soft"}>
+        <radialGradient id={id + "spot"}>
           <stop stopColor="#fff" />
           <stop offset=".45" stopColor="#fff" stopOpacity=".8" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id={id + "spill"}>
-          <stop stopColor="#458f83" stopOpacity=".12" />
-          <stop offset="1" stopColor="#458f83" stopOpacity="0" />
         </radialGradient>
         {sculkSpots.map((spot, i) => (
           <mask
@@ -168,68 +47,57 @@ function SculkPatch() {
             id={id + "spot" + i}
             maskUnits="userSpaceOnUse"
             x="0"
-            y="-20"
-            width="420"
-            height="1040"
+            y="0"
+            width="640"
+            height="1440"
           >
             <ellipse
               cx={spot.x}
               cy={spot.y}
               rx={spot.rx}
               ry={spot.ry}
-              fill={"url(#" + id + "soft)"}
+              fill={"url(#" + id + "spot)"}
             />
           </mask>
         ))}
       </defs>
-      <ellipse
-        cx="106"
-        cy="840"
-        rx="140"
-        ry="155"
-        fill={"url(#" + id + "spill)"}
-        className={s.sculkSpill}
+      <image
+        className={s.sculkHalo}
+        href={sculkGlow}
+        width="640"
+        height="1440"
       />
-      <g mask={"url(#" + id + "bed)"} data-sculk-feather="">
-        <g className={s.sculkMatter}>
-          <path d="M-30-20h480v1040H-30z" fill="#06151a" />
-          <path
-            d="M-30-20h480v1040H-30z"
-            fill={"url(#" + id + "bulk)"}
-            opacity=".8"
-          />
-          <path
-            d="M-30-20h480v1040H-30z"
-            fill={"url(#" + id + "vein)"}
-            opacity=".1"
-          />
-        </g>
-        <g className={s.sculkEmission} data-sculk-emission="">
-          <g filter={"url(#" + id + "light)"}>
-            <path
-              d="M-30-20h480v1040H-30z"
-              fill={"url(#" + id + "bulk)"}
-              opacity=".26"
-            />
-            {sculkSpots.map((spot, i) => (
-              <path
-                key={i}
-                d="M-30-20h480v1040H-30z"
-                fill={"url(#" + id + "bulk)"}
-                mask={"url(#" + id + "spot" + i + ")"}
-                className={s.sculkSpot}
-                data-sculk-spot={i}
-                style={
-                  {
-                    "--pulse-period": spot.period + "s",
-                    "--pulse-delay": spot.delay + "s",
-                  } as CSSProperties
-                }
-              />
-            ))}
-          </g>
-        </g>
-      </g>
+      <image
+        className={s.sculkMatter}
+        href={sculk}
+        width="640"
+        height="1440"
+        data-sculk-material=""
+      />
+      <image
+        className={s.sculkEmission}
+        href={sculkGlow}
+        width="640"
+        height="1440"
+        data-sculk-emission=""
+      />
+      {sculkSpots.map((spot, i) => (
+        <image
+          key={i}
+          href={sculkGlow}
+          width="640"
+          height="1440"
+          mask={"url(#" + id + "spot" + i + ")"}
+          className={s.sculkSpot}
+          data-sculk-spot={i}
+          style={
+            {
+              "--pulse-period": spot.period + "s",
+              "--pulse-delay": spot.delay + "s",
+            } as CSSProperties
+          }
+        />
+      ))}
     </svg>
   );
 }
@@ -334,6 +202,7 @@ export function ParadoxDecor({ paused = false }: { paused?: boolean }) {
             height="1440"
             alt=""
           />
+          <WallLamp />
           <BloodMarks />
           <SculkPatch />
           <div className={s.echo}>
@@ -352,11 +221,38 @@ export function ParadoxDecor({ paused = false }: { paused?: boolean }) {
             height="1440"
             alt=""
           />
+          <WallLamp />
           <div className={s.panelAssembly} data-panel-assembly="">
             <div className={s.panel} data-equipment="panel">
               <img src={panel} width="640" height="640" alt="" />
-              <span className={s.panelBracket} />
-              <span className={s.panelMountBolt} data-panel-bolt="" />
+              <svg
+                className={s.panelWound}
+                viewBox="0 0 100 100"
+                fill="none"
+                data-panel-damage=""
+              >
+                <path
+                  d="m27 35 18-13 18 7 15 14-9 23-19 10-23-14-6-15z"
+                  fill="#060b08"
+                />
+                <path
+                  d="m27 35 10 5 8-18-1 18 19-11-9 15 24-1-18 10 9 13-20-4 1 14-12-17-11 3 6-14-12-1z"
+                  fill="#6f7755"
+                  stroke="#a8ad7b"
+                  strokeWidth="1.5"
+                />
+                <path d="m36 42 13-8 15 10 1 16-18 9-13-15z" fill="#070d0a" />
+                <path
+                  d="m31 35-12-9m45 5 11-13M72 59l15 10M39 69l-6 15"
+                  stroke="#121c14"
+                  strokeWidth="3"
+                />
+                <path
+                  d="m42 45-12 8 8 13m17-26 12-9"
+                  stroke="#976b43"
+                  strokeWidth="1.7"
+                />
+              </svg>
               <span className={s.panelIndicator} />
               <div className={s.decoyPulse}>
                 <i />
@@ -373,21 +269,7 @@ export function ParadoxDecor({ paused = false }: { paused?: boolean }) {
               data-embedded-in="panel"
             >
               <span className={s.boltShadow} />
-              <svg className={s.impact} viewBox="0 0 100 100" fill="none">
-                <path
-                  d="m50 50-16-9-5-17m21 26 15-15 3-23M50 50l18 11 19 1M50 50l-5 18-12 17m17-35-23 7-14-2"
-                  stroke="#090e0e"
-                  strokeWidth="1.5"
-                />
-                <path d="m50 50 9-9-2 13-7 6-7-10 4-6z" fill="#080d0e" />
-                <path
-                  d="m48 41 9-2 6 6m-20 8 6 10 7-2"
-                  stroke="#91998a"
-                  strokeOpacity=".5"
-                />
-              </svg>
               <img src={bolt} width="640" height="320" alt="" />
-              <span className={s.insertionRim} />
               <span className={s.arrowTip} data-arrow-tip="" />
               <div
                 className={s.hangingTrap}
@@ -417,6 +299,20 @@ export function ParadoxDecor({ paused = false }: { paused?: boolean }) {
                 <img src={trap} width="640" height="640" alt="" />
               </div>
             </div>
+            <svg
+              className={s.panelEntryLip}
+              viewBox="0 0 100 100"
+              fill="none"
+              data-panel-entry-lip=""
+            >
+              <path
+                d="m28 48 10-5 5 12 11 5-7 12-14-9z"
+                fill="#727c56"
+                stroke="#a0aa78"
+                strokeWidth="2"
+              />
+              <path d="m28 48 9 9 10 15" stroke="#182319" strokeWidth="3" />
+            </svg>
           </div>
           <BinaryTerminal paused={stopped} />
         </div>

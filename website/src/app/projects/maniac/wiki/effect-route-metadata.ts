@@ -1,5 +1,7 @@
 // Generated from ModEffects.java and ru_ru.json at 8692f66dc76582144be85d553d43a41f189b64e7.
+import { paradoxEffectMeta } from "./paradox-effect-metadata";
 export const effectRouteMeta = [
+  ...paradoxEffectMeta,
   {
     id: "fear",
     name: "Страх",

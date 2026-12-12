@@ -67,14 +67,14 @@ export const features = [
   {
     title: "Механики, которые меняют погоню",
     description:
-      "Нокдаун и помощь союзникам, кошмарные испытания, скрытность и одержимость. Знакомый маршрут может стать совсем другим испытанием.",
+      "Стамина и увороты, мины и баррикады, нокдаун и помощь союзникам, кошмарные испытания и одержимость. Команда и выбранное снаряжение меняют ход погони.",
   },
 ];
 
 export const characters = characterSummaries([
-  "character:keeper-of-nightmares",
-  "character:ghost",
-  "character:dodepovich",
+  "character:warden",
+  "character:scp-173",
+  "character:helsing",
 ]);
 
 export const installation = [

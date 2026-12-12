@@ -1,0 +1,719 @@
+[
+  {
+    "id": "character:helsing",
+    "operation": "added",
+    "editorial": "Добавлено: Хельсинг.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:techies",
+    "operation": "added",
+    "editorial": "Добавлено: Течис.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:engineer",
+    "operation": "added",
+    "editorial": "Добавлено: Инженер.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:forester",
+    "operation": "added",
+    "editorial": "Добавлено: Лесничий.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:warden",
+    "operation": "added",
+    "editorial": "Добавлено: Варден.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:scp-173",
+    "operation": "added",
+    "editorial": "Добавлено: SCP-173.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:warden-sniff",
+    "operation": "added",
+    "editorial": "Добавлено: Нюх.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenSniffManager.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:warden-wave",
+    "operation": "added",
+    "editorial": "Добавлено: Звуковая волна.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:warden-melee",
+    "operation": "added",
+    "editorial": "Добавлено: Усиленный удар.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:scp173-tension",
+    "operation": "added",
+    "editorial": "Добавлено: Напряжение.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:scp173-blackout",
+    "operation": "added",
+    "editorial": "Добавлено: Погасить свет.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:scp173-melee",
+    "operation": "added",
+    "editorial": "Добавлено: Удар статуи.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:mine-placement",
+    "operation": "added",
+    "editorial": "Добавлено: Установка мин.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:remote-detonation",
+    "operation": "added",
+    "editorial": "Добавлено: Дистанционный подрыв.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:enchanted-blood",
+    "operation": "added",
+    "editorial": "Добавлено: Заговорённая кровь.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:prey-study",
+    "operation": "added",
+    "editorial": "Добавлено: Изучение добычи.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:engineer-workshop",
+    "operation": "added",
+    "editorial": "Добавлено: Мастерская инженера.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:engineer-protection",
+    "operation": "added",
+    "editorial": "Добавлено: Гайки на завтрак.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:death-sense",
+    "operation": "added",
+    "editorial": "Добавлено: Рабочие будни.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/death/DeathSenseManager.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:warden-senses",
+    "operation": "added",
+    "editorial": "Добавлено: Звуковое зрение Вардена.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:scp173-gaze",
+    "operation": "added",
+    "editorial": "Добавлено: Наблюдение и моргание.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:mines",
+    "operation": "added",
+    "editorial": "Добавлено: Мины Течиса.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:helsing-hunt",
+    "operation": "added",
+    "editorial": "Добавлено: Охота Хельсинга.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingManager.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:forester-equipment",
+    "operation": "added",
+    "editorial": "Добавлено: Ловушки Лесничего.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/forester/ForesterRules.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:engineering",
+    "operation": "added",
+    "editorial": "Добавлено: Инженерия.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:stamina",
+    "operation": "added",
+    "editorial": "Добавлено: Стамина.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/Stamina.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:atmosphere",
+    "operation": "added",
+    "editorial": "Добавлено: Атмосфера матча.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/settings/GraphicsMode.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-helmet",
+    "operation": "added",
+    "editorial": "Добавлено: Каска сапёра.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-remote",
+    "operation": "added",
+    "editorial": "Добавлено: Пульт Течиса.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-mine-red",
+    "operation": "added",
+    "editorial": "Добавлено: Красная мина.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-mine-green",
+    "operation": "added",
+    "editorial": "Добавлено: Зелёная мина.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-mine-blue",
+    "operation": "added",
+    "editorial": "Добавлено: Синяя мина.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-crossbow",
+    "operation": "added",
+    "editorial": "Добавлено: Джекал.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-hat",
+    "operation": "added",
+    "editorial": "Добавлено: Шляпа Хельсинга.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-iron-bolt",
+    "operation": "added",
+    "editorial": "Добавлено: Железный болт.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-rune-bolt",
+    "operation": "added",
+    "editorial": "Добавлено: Рунический болт.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-silver-bolt",
+    "operation": "added",
+    "editorial": "Добавлено: Серебряный болт.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-enchanted-bolt",
+    "operation": "added",
+    "editorial": "Добавлено: Заговорённый болт.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:forester-trap",
+    "operation": "added",
+    "editorial": "Добавлено: Капкан.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:pepper-canister",
+    "operation": "added",
+    "editorial": "Добавлено: Перцовая шашка.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:forester-flashlight",
+    "operation": "added",
+    "editorial": "Добавлено: Фонарик Лесничего.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-tablet",
+    "operation": "added",
+    "editorial": "Добавлено: Планшет инженера.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-remote",
+    "operation": "added",
+    "editorial": "Добавлено: Пульт панелей.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-barricade",
+    "operation": "added",
+    "editorial": "Добавлено: Складная баррикада.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-panel",
+    "operation": "added",
+    "editorial": "Добавлено: Звуковая панель.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-scrap",
+    "operation": "added",
+    "editorial": "Добавлено: Скрап.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "perk:dash",
+    "operation": "added",
+    "editorial": "Добавлено: Кувырок.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/common/DashPerk.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/DashMovement.java"
+      }
+    ]
+  },
+  {
+    "id": "item:warden-shrieker",
+    "operation": "added",
+    "editorial": "Добавлено: Крикун Вардена.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenShriekerRules.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenShriekerManager.java"
+      }
+    ]
+  },
+  {
+    "id": "character:scientist",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ScientistClass.java"
+      }
+    ]
+  },
+  {
+    "id": "character:pudge",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/PudgeClass.java"
+      }
+    ]
+  },
+  {
+    "id": "character:death",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/DeathClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/death/DeathSenseManager.java"
+      }
+    ]
+  },
+  {
+    "id": "character:doctor",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/DoctorClass.java"
+      }
+    ]
+  },
+  {
+    "id": "character:keeper-of-nightmares",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/KeeperOfNightmaresClass.java"
+      }
+    ]
+  },
+  {
+    "id": "perk:gto-medal",
+    "operation": "removed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/PerkRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:hook-throw",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/HookItem.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:death-teleport",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/DeathScytheItem.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:damage-transfer",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/armor/MedicalMaskItem.java"
+      }
+    ]
+  },
+  {
+    "id": "perk:catch-mistakes",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/maniac/CatchMistakesPerk.java"
+      }
+    ]
+  },
+  {
+    "id": "perk:sber-sprout",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/survivor/SberSproutPerk.java"
+      }
+    ]
+  },
+  {
+    "id": "item:sber-sprout",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/survivor/SberSproutPerk.java"
+      }
+    ]
+  },
+  {
+    "id": "item:hook",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/HookItem.java"
+      }
+    ]
+  },
+  {
+    "id": "item:medical-mask",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/armor/MedicalMaskItem.java"
+      }
+    ]
+  },
+  {
+    "id": "item:death-scythe",
+    "operation": "changed",
+    "editorial": "Обновлены правила и параметры в 1.3.",
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/item/DeathScytheItem.java"
+      }
+    ]
+  }
+]

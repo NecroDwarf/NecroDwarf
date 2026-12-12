@@ -13,7 +13,11 @@ import { mapRouteMeta } from "../map-route-metadata";
 import { perkRouteMeta } from "../perk-route-metadata";
 import { abilityRouteMeta } from "../ability-route-metadata";
 const categories = [
-  { slug: "perks", name: "Перки", count: `Всего: ${perkRouteMeta.length}` },
+  {
+    slug: "perks",
+    name: "Перки",
+    count: `Всего: ${perkRouteMeta.filter((entry) => !removedCatalogEntries.has(entry.id)).length}`,
+  },
   {
     slug: "abilities",
     name: "Способности",

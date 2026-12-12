@@ -1,0 +1,230 @@
+[
+  {
+    "id": "forester_trapped",
+    "name": "В капкане",
+    "category": "HARMFUL",
+    "description": "Не даёт двигаться в капкане. После задержки начинается мини-игра освобождения.",
+    "connections": ["item:forester-trap"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/forester_trapped.png",
+      "sha256": "a8c68f832a94e7f35607e981c87f12143ceb4c7591505769fab7146f69da3929"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/forester/ForesterEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "pepper",
+    "name": "Перцовый дым",
+    "category": "HARMFUL",
+    "description": "Перцовый дым вызывает слышимое чихание. Действует на обе команды и владельца, сохраняется 5 с после выхода.",
+    "connections": ["item:pepper-canister"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/pepper.png",
+      "sha256": "53ad973e348311790d9d878c3021f845bd2587fa9da63d2b8ff413bc92323ab5"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/forester/ForesterEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "forester_blind",
+    "name": "Ослепление фонариком",
+    "category": "HARMFUL",
+    "description": "Белый экран от фонарика Лесничего. Только для маньяков; сохраняется 2 с после потери луча.",
+    "connections": ["item:forester-flashlight"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/forester_blind.png",
+      "sha256": "ab186ba6b21dce3c432a62d041c6c932c205bf438cad337645bf17df6eca8c89"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/forester/ForesterEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "helsing_protection",
+    "name": "Заговорённая кровь",
+    "category": "BENEFICIAL",
+    "description": "Защита заговорённой кровью: первое прошедшее попадание маньяка накладывает на него слабость и паузу перезарядок.",
+    "connections": ["ability:enchanted-blood"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/helsing_protection.png",
+      "sha256": "7d2406ef33104229f33f92269fdfbf5b2a5af836e540bb36725f59160ae8b428"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "helsing_weakness",
+    "name": "Проклятие охотника",
+    "category": "HARMFUL",
+    "description": "Исходящий урон маньяка снижен на 25%. Накладывается заговорённым болтом или ответным проклятием.",
+    "connections": ["ability:enchanted-blood", "item:helsing-enchanted-bolt"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/helsing_weakness.png",
+      "sha256": "901ce03f2f703d50e4bc7f53c35d56823901203cd53423114d0ae312558d3e6f"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "helsing_freeze",
+    "name": "Остановка перезарядок",
+    "category": "HARMFUL",
+    "description": "Приостанавливает отсчёт перезарядок способностей и перков. Уже готовые способности остаются доступны.",
+    "connections": ["ability:enchanted-blood"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/helsing_freeze.png",
+      "sha256": "99049c5896f3fa176c38b3bfac1d956d791867503878e04af0debe09985994a6"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "helsing_rune",
+    "name": "Руническое истощение",
+    "category": "HARMFUL",
+    "description": "Стоимость способностей и перков маньяка увеличена в 1,5 раза на 8 с при базовых настройках болта.",
+    "connections": ["item:helsing-rune-bolt"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/helsing_rune.png",
+      "sha256": "f901013539eaaa1345f5df0c859d3d41982b656e0e33ed9e9b6d52388eb771bc"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "warden_armor",
+    "name": "Панцирь Вардена",
+    "category": "BENEFICIAL",
+    "description": "Панцирь Вардена даёт 15 брони без предметов в слотах.",
+    "connections": ["character:warden"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/warden_armor.png",
+      "sha256": "84f6c23db4324a14552986e9ad2e47aae00b8480dabdaf08f45746d7bf9be8f6"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/effect/WardenArmorEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "warden_weight",
+    "name": "Тяжесть Вардена",
+    "category": "HARMFUL",
+    "description": "Базовая скорость Вардена снижена на 10%.",
+    "connections": ["character:warden"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/warden_weight.png",
+      "sha256": "bd9c8f1ec5344478bbbe15ce7bcd4edda2203d6f1cea70bd6fe04bd2c56edb67"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/effect/WardenPaceEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "warden_burst",
+    "name": "Рывок Вардена",
+    "category": "BENEFICIAL",
+    "description": "Быстрый бег Вардена: бонус скорости 60%, ограниченный собственным запасом рывка.",
+    "connections": ["character:warden"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/warden_burst.png",
+      "sha256": "b8055bbb0a1cc9fa375868d6b2dfb89f32e6ded5191f4cb0b3bdd35377ddb7b1"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/effect/WardenPaceEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "scp173_armor",
+    "name": "Каменная оболочка",
+    "category": "BENEFICIAL",
+    "description": "Каменная оболочка даёт 7 брони. Эффект можно снять.",
+    "connections": ["character:scp-173"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/scp173_armor.png",
+      "sha256": "0cf1667de987a4f6049767513a7422d4e306cd44e531b9f4cbe29e02d6db7b19"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/effect/Scp173ArmorEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  },
+  {
+    "id": "jump_cooldown",
+    "name": "Восстановление прыжка",
+    "category": "NEUTRAL",
+    "description": "До окончания эффекта нельзя прыгать. У Вардена перерыв между прыжками 3 с, у SCP-173 — 1 с.",
+    "connections": ["character:warden", "character:scp-173"],
+    "icon": {
+      "path": "src/main/resources/assets/maniacrev/textures/mob_effect/jump_cooldown.png",
+      "sha256": "3401fd90a6e462babab46bf4b4c69621f7996aca5436db8d2b8bdeba3ee467ac"
+    },
+    "implementation": {
+      "path": "src/main/java/org/example/maniacrevolution/effect/JumpCooldownEffect.java"
+    },
+    "usages": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/effect/ModEffects.java"
+      }
+    ]
+  }
+]

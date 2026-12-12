@@ -15,7 +15,11 @@ export type PerkType =
   | "CHARGED";
 export type PerkTeam = "SURVIVOR" | "MANIAC" | "ALL";
 export type PerkPhase = "ANY" | "START" | "HUNT" | "MIDGAME" | "REVERSAL";
-export type AbilityKind = "passive-character" | "item-action" | "armor-action";
+export type AbilityKind =
+  | "passive-character"
+  | "character-action"
+  | "item-action"
+  | "armor-action";
 export interface EntityAsset {
   src: string;
   width: number;

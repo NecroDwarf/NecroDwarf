@@ -1,7 +1,8 @@
 import type { Entity } from "./types";
-import { verifiedSource } from "./snapshots";
+import { legacySource as verifiedSource } from "./snapshots";
+import { withParadoxRevisions } from "./paradox/revisions";
 import characterAbilities from "./character-abilities.json";
-import { abilityCatalog } from "./reference-catalog";
+import { legacyAbilityCatalog as abilityCatalog } from "./reference-catalog";
 const foundationalAbilities: readonly Entity<"ability">[] = [
   ...(characterAbilities as readonly Entity<"ability">[]),
   {
@@ -86,7 +87,7 @@ const foundationalAbilities: readonly Entity<"ability">[] = [
     },
   },
 ];
-export const abilities: readonly Entity<"ability">[] = abilityCatalog.map(
+const legacyAbilities: readonly Entity<"ability">[] = abilityCatalog.map(
   (entry) => {
     const previous = foundationalAbilities.find((a) => a.id === entry.id);
     return {
@@ -114,3 +115,5 @@ export const abilities: readonly Entity<"ability">[] = abilityCatalog.map(
     };
   },
 );
+
+export const abilities = withParadoxRevisions("ability", legacyAbilities);

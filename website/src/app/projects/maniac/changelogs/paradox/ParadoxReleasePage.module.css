@@ -1,3 +1,11 @@
+.releaseBreadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-bottom: 32px;
+  font-size: 12px;
+}
 .page {
   --paradox-cold: #91c9c4;
   --paradox-warm: #c9ab7a;
@@ -6,6 +14,67 @@
   background: #090f12;
   color: #e8e8dc;
   min-height: 100vh;
+}
+.tome {
+  --tome-content-width: clamp(
+    760px,
+    calc(100vw - (100svh - 240px) * 1.5 - 64px),
+    1500px
+  );
+  --paradox-cold: #c4b498;
+  --paradox-warm: #be8f6c;
+  background: #0d0e0c;
+  color: #e7e2d4;
+}
+.tome .hero h1 em {
+  color: #c7b598;
+}
+.tome .overline,
+.tome .coordinates {
+  color: #a7957d;
+}
+.tome .subtitle {
+  color: #c49a7b;
+}
+.tome .body {
+  background: #0d0e0c;
+  width: var(--tome-content-width);
+  max-width: none;
+  padding-inline: 0;
+}
+.tome .hero {
+  width: var(--tome-content-width);
+  max-width: none;
+}
+@media (max-width: 1000px) {
+  .tome {
+    --tome-content-width: 64vw;
+  }
+}
+@media (max-width: 600px) {
+  .tome {
+    --tome-content-width: 100%;
+  }
+  .tome .body {
+    padding-inline: 24px;
+  }
+}
+.tome .body article {
+  background-color: #151612;
+  border-color: #75634c66;
+}
+.tome .body h2,
+.tome .body h3 {
+  color: #e7e2d4;
+}
+.tome .body a {
+  text-decoration-color: #bd9e75;
+}
+.tome .body a:hover {
+  color: #e5c7a6;
+}
+.tome .body nav {
+  border-color: #75634c66;
 }
 .skip {
   position: fixed;

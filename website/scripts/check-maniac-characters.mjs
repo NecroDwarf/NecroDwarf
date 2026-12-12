@@ -61,37 +61,58 @@ try {
   const { characterRouteMeta } = await server.ssrLoadModule(
     "/src/app/projects/maniac/wiki/route-metadata.ts",
   );
-  const { sourceCommit, verifiedSource } = await server.ssrLoadModule(
-    "/" + dataRoot + "snapshots.ts",
-  );
+  const { sourceCommit, verifiedSource, legacySource, snapshots } =
+    await server.ssrLoadModule("/" + dataRoot + "snapshots.ts");
   const { characterChronicles } = await server.ssrLoadModule(
     "/" + dataRoot + "character-chronicles.ts",
   );
-  assert.equal(manifest.commit, sourceCommit);
+  const currentManifest = JSON.parse(
+    await readFile(dataRoot + "paradox/provenance.json", "utf8"),
+  );
+  const currentArticles = JSON.parse(
+    await readFile(dataRoot + "paradox/character-articles.json", "utf8"),
+  );
+  const catalog = characters.map((e) => ({
+    id: e.id,
+    slug: e.slug,
+    name: e.name,
+    ...e.revisions[verifiedSource].data,
+  }));
+  assert.equal(catalog.length, 21);
+  assert.equal(catalog.filter((c) => c.role === "maniac").length, 10);
+  assert.equal(catalog.filter((c) => c.role === "survivor").length, 11);
+  assert.equal(manifest.commit, snapshots[legacySource].commit);
+  assert.equal(currentManifest.commit, sourceCommit);
   assert.deepEqual(
-    characterRouteMeta,
-    catalog.map(({ id, slug, name }) => ({ id, slug, name })),
+    [...characterRouteMeta].sort((a, b) => a.id.localeCompare(b.id)),
+    catalog
+      .map(({ id, slug, name }) => ({ id, slug, name }))
+      .sort((a, b) => a.id.localeCompare(b.id)),
   );
   const index = await readFile(
     "build/client/projects/maniac/wiki/characters.html",
     "utf8",
   );
-  assert.equal((index.match(/data-character="character:/g) ?? []).length, 15);
+  assert.equal((index.match(/data-character="character:/g) ?? []).length, 21);
   for (const c of catalog) {
     const entity = characters.find((entry) => entry.id === c.id);
     const data = entity.revisions[verifiedSource].data;
     assert.equal(data.gameId, c.gameId);
     assert.equal(data.role, c.role);
     assert.equal(data.difficulty, c.difficulty);
-    assert.ok(c.difficulty >= 1 && c.difficulty <= 5);
+    assert.ok(
+      c.difficulty >= (c.gameId === "techies" ? 0 : 1) && c.difficulty <= 5,
+    );
     assert.deepEqual(data.tags, c.tags);
     const path = `/projects/maniac/wiki/characters/${c.slug}`;
     assert.ok(routes.includes(path));
     assert.ok(index.includes(`href="${path}"`));
     const html = await readFile(`build/client${path}.html`, "utf8");
-    const article = JSON.parse(
-      await readFile(dataRoot + `character-articles/${c.slug}.json`, "utf8"),
-    );
+    const article =
+      currentArticles[c.id] ??
+      JSON.parse(
+        await readFile(dataRoot + `character-articles/${c.slug}.json`, "utf8"),
+      );
     assert.equal(article.gameId, c.gameId);
     assert.ok(article.features.length);
     for (const feature of article.features) {
@@ -113,18 +134,24 @@ try {
       .filter((id) => id !== "item:recipe-book"))
       assert.ok(html.includes(`data-entity-card="${id}"`));
     const asset = manifest.files.find((f) => f.gameId === c.gameId);
-    assert.ok(asset.source.endsWith(`/frescos/${c.gameId}.png`));
-    for (const v of Object.values(asset.variants)) {
-      const bytes = await readFile(artRoot + v.local);
-      assert.equal(bytes.length, v.bytes);
-      assert.equal(createHash("sha256").update(bytes).digest("hex"), v.sha256);
-      assert.deepEqual(webpSize(bytes), v.size);
-      assert.ok(
-        Math.abs(
-          v.size[0] / v.size[1] - asset.originalSize[0] / asset.originalSize[1],
-        ) < 0.003,
-        "Fresco aspect ratio changed",
-      );
+    if (asset) {
+      assert.ok(asset.source.endsWith(`/frescos/${c.gameId}.png`));
+      for (const v of Object.values(asset.variants)) {
+        const bytes = await readFile(artRoot + v.local);
+        assert.equal(bytes.length, v.bytes);
+        assert.equal(
+          createHash("sha256").update(bytes).digest("hex"),
+          v.sha256,
+        );
+        assert.deepEqual(webpSize(bytes), v.size);
+        assert.ok(
+          Math.abs(
+            v.size[0] / v.size[1] -
+              asset.originalSize[0] / asset.originalSize[1],
+          ) < 0.003,
+          "Fresco aspect ratio changed",
+        );
+      }
     }
     assert.equal(
       html.includes("Загрузить 3D-модель"),
@@ -152,12 +179,23 @@ try {
       assert.ok(chronicle.includes(`id="${entry.anchor}"`));
     }
   }
+  for (const file of currentManifest.files) {
+    const bytes = await readFile(
+      "src/app/projects/maniac/assets/releases/paradox/wiki/" + file.target,
+    );
+    assert.equal(
+      createHash("sha256").update(bytes).digest("hex"),
+      file.sha256,
+      file.target,
+    );
+    assert.ok(webpSize(bytes).every((v) => v > 0));
+  }
   for (const historic of ["keeper-of-nightmares", "ghost", "dodepovich"])
     assert.ok(
       characters.find((c) => c.slug === historic).revisions["release:1.1"],
     );
   console.log(
-    "PASS: 15 character articles, 8/7 actual roles, matching ID/fresco hashes and proportions, complete SSG features/equipment, unique Keeper viewer, related links and no editorial source notices.",
+    "PASS: 21 current character articles (10/11 roles), preserved 15-character source audit, refreshed original fresco hashes, full SSG features/equipment, related chronicles and unique Keeper viewer.",
   );
 } finally {
   await server.close();

@@ -1,0 +1,1435 @@
+[
+  {
+    "id": "character:helsing",
+    "kind": "character",
+    "slug": "helsing",
+    "name": "Хельсинг",
+    "data": {
+      "gameId": "helsing",
+      "role": "survivor",
+      "style": "Ослабление · Разведка",
+      "sourceDescription": "Ни одна блядина не уйдет от меня!",
+      "difficulty": 4,
+      "tags": ["Ослабление", "Разведка", "Поддержка"],
+      "description": "Охотник на чудовищ с арбалетом и заговорённой кровью. Изучайте маньяка, ослабляйте его болтами и защищайте союзников. У добычи тоже появились зубы.",
+      "abilityIds": ["ability:enchanted-blood", "ability:prey-study"],
+      "itemIds": [
+        "item:helsing-crossbow",
+        "item:helsing-hat",
+        "item:helsing-iron-bolt",
+        "item:helsing-rune-bolt",
+        "item:helsing-silver-bolt",
+        "item:helsing-enchanted-bolt"
+      ],
+      "relatedIds": ["mechanic:helsing-hunt"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:techies",
+    "kind": "character",
+    "slug": "techies",
+    "name": "Течис",
+    "data": {
+      "gameId": "techies",
+      "role": "survivor",
+      "style": "Ловушки · Поддержка",
+      "sourceDescription": "Не волнуйтесь, мы всё уберём. Ну, то, что осталось",
+      "difficulty": 0,
+      "tags": ["Ловушки", "Поддержка"],
+      "description": "Класс с тремя типами мин и ручным подрывом. Перекройте проход, выбейте ману или дождитесь, пока маньяк подойдёт к зелёной мине. Только предупредите своих.",
+      "abilityIds": ["ability:mine-placement", "ability:remote-detonation"],
+      "itemIds": [
+        "item:techies-helmet",
+        "item:techies-remote",
+        "item:techies-mine-red",
+        "item:techies-mine-green",
+        "item:techies-mine-blue"
+      ],
+      "relatedIds": ["mechanic:mines"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:engineer",
+    "kind": "character",
+    "slug": "engineer",
+    "name": "Инженер",
+    "data": {
+      "gameId": "engineer",
+      "role": "survivor",
+      "style": "Поддержка · Контроль",
+      "sourceDescription": "Этот проход пока закрыт. А шум — вообще не отсюда.",
+      "difficulty": 4,
+      "tags": ["Поддержка", "Контроль", "Отвлечение"],
+      "description": "Получает скрап за взлом компьютеров и тратит его на баррикады, акустические панели и защиту. Закройте проход, а шум отправьте в соседнюю комнату.",
+      "abilityIds": [
+        "ability:engineer-workshop",
+        "ability:engineer-protection"
+      ],
+      "itemIds": [
+        "item:engineer-tablet",
+        "item:engineer-remote",
+        "item:engineer-barricade",
+        "item:engineer-panel",
+        "item:engineer-scrap"
+      ],
+      "relatedIds": ["mechanic:engineering"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:forester",
+    "kind": "character",
+    "slug": "forester",
+    "name": "Лесничий",
+    "data": {
+      "gameId": "forester",
+      "role": "survivor",
+      "style": "Ловушки · Разведка",
+      "sourceDescription": "Знает каждую тропу и встречает незваных гостей во всеоружии.",
+      "difficulty": 3,
+      "tags": ["Ловушки", "Разведка", "Контроль"],
+      "description": "Класс с капканом, перцовой шашкой и фонариком. Задержите преследователя, выдайте его чиханием или ослепите, чтобы выиграть время для команды.",
+      "abilityIds": [],
+      "itemIds": [
+        "item:forester-trap",
+        "item:pepper-canister",
+        "item:forester-flashlight"
+      ],
+      "relatedIds": ["mechanic:forester-equipment"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:warden",
+    "kind": "character",
+    "slug": "warden",
+    "name": "Варден",
+    "data": {
+      "gameId": "warden",
+      "role": "maniac",
+      "style": "Эхолокация",
+      "sourceDescription": "Сердце стучит? Сейчас исправим",
+      "difficulty": 5,
+      "tags": ["Эхолокация"],
+      "description": "Маньяк со звуковым зрением. Окружение проявляется затухающими точками в ответ на шум. Тихое движение помогает спрятаться, но чужой шум тоже может вас выдать.",
+      "abilityIds": [
+        "ability:warden-sniff",
+        "ability:warden-wave",
+        "ability:warden-melee"
+      ],
+      "itemIds": [],
+      "relatedIds": ["mechanic:warden-senses"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "character:scp-173",
+    "kind": "character",
+    "slug": "scp-173",
+    "name": "SCP-173",
+    "data": {
+      "gameId": "scp_173",
+      "role": "maniac",
+      "style": "Контроль",
+      "sourceDescription": "Моргни, если нужна помощь",
+      "difficulty": 5,
+      "tags": ["Контроль"],
+      "description": "Статуя не может самостоятельно двигаться и атаковать, пока на неё смотрят. Выжившие моргают, долгое наблюдение усиливает давление, а сама статуя может погасить свет. Не отводите взгляд.",
+      "abilityIds": [
+        "ability:scp173-tension",
+        "ability:scp173-blackout",
+        "ability:scp173-melee"
+      ],
+      "itemIds": [],
+      "relatedIds": ["mechanic:scp173-gaze"]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/CharacterRegistry.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:warden-sniff",
+    "kind": "ability",
+    "slug": "warden-sniff",
+    "name": "Нюх",
+    "data": {
+      "description": "Подготовка — 0,5 с, показ следов — 5 с, КД — 10 с. Следы живут 10 с; движение на Shift ослабляет их.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:warden"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:warden-senses"],
+      "stats": [
+        {
+          "key": "prepare",
+          "label": "Подготовка",
+          "value": 0.5,
+          "unit": "seconds"
+        },
+        {
+          "key": "duration",
+          "label": "Показ следов",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "lifetime",
+          "label": "Жизнь следа",
+          "value": 10,
+          "unit": "seconds"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 10,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenSniffManager.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:warden-wave",
+    "kind": "ability",
+    "slug": "warden-wave",
+    "name": "Звуковая волна",
+    "data": {
+      "description": "Удерживайте ПКМ пустыми руками и отпустите для выстрела. Заряд — 0,2–1 с, урон — 3–12, дальность — 8–40 блоков, КД — 30 с. Останавливается о стены и создаёт импульсы в полёте.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:warden"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:warden-senses"],
+      "stats": [
+        {
+          "key": "charge-min",
+          "label": "Минимальный заряд",
+          "value": 0.2,
+          "unit": "seconds"
+        },
+        {
+          "key": "charge-max",
+          "label": "Полный заряд",
+          "value": 1,
+          "unit": "seconds"
+        },
+        {
+          "key": "damage-min",
+          "label": "Минимальный урон",
+          "value": 3,
+          "unit": "damage"
+        },
+        {
+          "key": "damage-max",
+          "label": "Максимальный урон",
+          "value": 12,
+          "unit": "damage"
+        },
+        {
+          "key": "range-min",
+          "label": "Минимальная дальность",
+          "value": 8,
+          "unit": "blocks"
+        },
+        {
+          "key": "range-max",
+          "label": "Максимальная дальность",
+          "value": 40,
+          "unit": "blocks"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 30,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:warden-melee",
+    "kind": "ability",
+    "slug": "warden-melee",
+    "name": "Усиленный удар",
+    "data": {
+      "description": "9 урона, дальность — 3 блока. КД при контакте с целью — 5 с, при чистом промахе — 1,5 с.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:warden"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:warden-senses"],
+      "stats": [
+        {
+          "key": "damage",
+          "label": "Урон",
+          "value": 9,
+          "unit": "damage"
+        },
+        {
+          "key": "range",
+          "label": "Дальность",
+          "value": 3,
+          "unit": "blocks"
+        },
+        {
+          "key": "cooldown",
+          "label": "КД при контакте",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "miss-cooldown",
+          "label": "КД при промахе",
+          "value": 1.5,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:scp173-tension",
+    "kind": "ability",
+    "slug": "scp173-tension",
+    "name": "Напряжение",
+    "data": {
+      "description": "10 с удержания заряжают способность. ПКМ на полном заряде вызывает моргание у всех выживших в радиусе 20 блоков: 0,5 с, а при двух и более наблюдателях — 0,8 с. Неиспользованный заряд сохраняется.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:scp-173"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:scp173-gaze"],
+      "stats": [
+        {
+          "key": "charge",
+          "label": "Накопление",
+          "value": 10,
+          "unit": "seconds"
+        },
+        {
+          "key": "range",
+          "label": "Радиус",
+          "value": 20,
+          "unit": "blocks"
+        },
+        {
+          "key": "blink",
+          "label": "Моргание",
+          "value": 0.5,
+          "unit": "seconds"
+        },
+        {
+          "key": "group-blink",
+          "label": "При двух наблюдателях",
+          "value": 0.8,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:scp173-blackout",
+    "kind": "ability",
+    "slug": "scp173-blackout",
+    "name": "Погасить свет",
+    "data": {
+      "description": "V: темнота по всей карте на 3 с. Базовая стоимость — 10 маны, КД — 180 с. Наблюдатели ускоряют восстановление и снижают стоимость следующего применения.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:scp-173"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:scp173-gaze"],
+      "stats": [
+        {
+          "key": "duration",
+          "label": "Темнота",
+          "value": 3,
+          "unit": "seconds"
+        },
+        {
+          "key": "mana",
+          "label": "Базовая стоимость",
+          "value": 10,
+          "unit": "mana"
+        },
+        {
+          "key": "cooldown",
+          "label": "Базовая перезарядка",
+          "value": 180,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:scp173-melee",
+    "kind": "ability",
+    "slug": "scp173-melee",
+    "name": "Удар статуи",
+    "data": {
+      "description": "10 урона. КД при контакте с целью — 5 с, при чистом промахе — 1,5 с. Прицел показывает удержание и близкую цель; попадание подтверждается импактом.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:scp-173"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:scp173-gaze"],
+      "stats": [
+        {
+          "key": "damage",
+          "label": "Урон",
+          "value": 10,
+          "unit": "damage"
+        },
+        {
+          "key": "cooldown",
+          "label": "КД при контакте",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "miss-cooldown",
+          "label": "КД при промахе",
+          "value": 1.5,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:mine-placement",
+    "kind": "ability",
+    "slug": "mine-placement",
+    "name": "Установка мин",
+    "data": {
+      "description": "V: установка выбранного типа. Движение и урон прерывают её без возврата ресурсов. Каска сапёра не даёт брони.",
+      "abilityKind": "character-action",
+      "characterIds": ["character:techies"],
+      "itemIds": [
+        "item:techies-mine-red",
+        "item:techies-mine-green",
+        "item:techies-mine-blue"
+      ],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:remote-detonation",
+    "kind": "ability",
+    "slug": "remote-detonation",
+    "name": "Дистанционный подрыв",
+    "data": {
+      "description": "Подрывает одну собственную зелёную мину ближе к направлению взгляда. Работает через стены и в нокдауне.",
+      "abilityKind": "item-action",
+      "characterIds": ["character:techies"],
+      "itemIds": ["item:techies-remote"],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": [
+        {
+          "key": "delay",
+          "label": "Задержка подрыва",
+          "value": 0.2,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:enchanted-blood",
+    "kind": "ability",
+    "slug": "enchanted-blood",
+    "name": "Заговорённая кровь",
+    "data": {
+      "description": "V: защита себя или союзника под прицелом до 5 блоков. Длительность — 15 с, мана — 30, КД — 45 с. Нужна шляпа Хельсинга. Первый прошедший урон от маньяка накладывает на него слабость на 6 с и останавливает отсчёт перезарядок на 4 с. Уже готовые способности остаются доступны.",
+      "abilityKind": "armor-action",
+      "characterIds": ["character:helsing"],
+      "itemIds": ["item:helsing-hat"],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [
+        {
+          "key": "mana",
+          "label": "Стоимость",
+          "value": 30,
+          "unit": "mana"
+        },
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 45,
+          "unit": "seconds"
+        },
+        {
+          "key": "duration",
+          "label": "Защита",
+          "value": 15,
+          "unit": "seconds"
+        },
+        {
+          "key": "range",
+          "label": "Дальность на союзника",
+          "value": 5,
+          "unit": "blocks"
+        },
+        {
+          "key": "weakness",
+          "label": "Длительность слабости",
+          "value": 6,
+          "unit": "seconds"
+        },
+        {
+          "key": "freeze",
+          "label": "Пауза перезарядок",
+          "value": 4,
+          "unit": "seconds"
+        }
+      ],
+      "icon": "paradox-enchanted-blood"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:prey-study",
+    "kind": "ability",
+    "slug": "prey-study",
+    "name": "Изучение добычи",
+    "data": {
+      "description": "3 с наблюдения рядом с прицелом раскрывают ресурс и готовность способностей и перков маньяка. Дальность — 24 блока, сохранение сведений после потери контакта — 2 с.",
+      "abilityKind": "passive-character",
+      "characterIds": ["character:helsing"],
+      "itemIds": [],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [
+        {
+          "key": "study",
+          "label": "Наблюдение",
+          "value": 3,
+          "unit": "seconds"
+        },
+        {
+          "key": "memory",
+          "label": "Сохранение сведений",
+          "value": 2,
+          "unit": "seconds"
+        },
+        {
+          "key": "range",
+          "label": "Дальность",
+          "value": 24,
+          "unit": "blocks"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingConfig.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:engineer-workshop",
+    "kind": "ability",
+    "slug": "engineer-workshop",
+    "name": "Мастерская инженера",
+    "data": {
+      "description": "V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "abilityKind": "item-action",
+      "characterIds": ["character:engineer"],
+      "itemIds": ["item:engineer-tablet"],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [
+        {
+          "key": "install",
+          "label": "Сборка",
+          "value": 2.5,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:engineer-protection",
+    "kind": "ability",
+    "slug": "engineer-protection",
+    "name": "Гайки на завтрак",
+    "data": {
+      "description": "25 скрапа и 2 с подготовки дают 3 защиты, до 20 суммарно. Защита расходуется на поглощение урона перед HP. Повторное поедание — без КД.",
+      "abilityKind": "item-action",
+      "characterIds": ["character:engineer"],
+      "itemIds": ["item:engineer-scrap"],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [
+        {
+          "key": "prepare",
+          "label": "Подготовка",
+          "value": 2,
+          "unit": "seconds"
+        },
+        {
+          "key": "shield",
+          "label": "За порцию",
+          "value": 3,
+          "unit": "health"
+        },
+        {
+          "key": "max-shield",
+          "label": "Максимум защиты",
+          "value": 20,
+          "unit": "health"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  {
+    "id": "ability:death-sense",
+    "kind": "ability",
+    "slug": "death-sense",
+    "name": "Рабочие будни",
+    "data": {
+      "description": "Личная подсветка выживших с HP ниже половины текущего максимума. Видна только Смерти, сквозь стены, в активном матче.",
+      "abilityKind": "passive-character",
+      "characterIds": ["character:death"],
+      "itemIds": [],
+      "mechanicIds": [],
+      "stats": [
+        {
+          "key": "range",
+          "label": "Радиус",
+          "value": 7,
+          "unit": "blocks"
+        },
+        {
+          "key": "threshold",
+          "label": "Порог здоровья",
+          "value": 50,
+          "unit": "percent"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/death/DeathSenseManager.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:warden-senses",
+    "kind": "mechanic",
+    "slug": "warden-senses",
+    "name": "Звуковое зрение Вардена",
+    "data": {
+      "description": "Зрение, следы и собственный запас рывка.",
+      "category": "character-system",
+      "relatedIds": ["character:warden"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/WardenClass.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:scp173-gaze",
+    "kind": "mechanic",
+    "slug": "scp173-gaze",
+    "name": "Наблюдение и моргание",
+    "data": {
+      "description": "Взгляд удерживает статую, моргание разрывает контакт.",
+      "category": "character-system",
+      "relatedIds": ["character:scp-173"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/maniac/Scp173Class.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:mines",
+    "kind": "mechanic",
+    "slug": "mines",
+    "name": "Мины Течиса",
+    "data": {
+      "description": "Установка, срабатывание и дистанционный подрыв трёх видов мин.",
+      "category": "character-system",
+      "relatedIds": ["character:techies"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/techies/TechiesManager.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:helsing-hunt",
+    "kind": "mechanic",
+    "slug": "helsing-hunt",
+    "name": "Охота Хельсинга",
+    "data": {
+      "description": "Разведка, ответное проклятие и четыре типа болтов.",
+      "category": "character-system",
+      "relatedIds": ["character:helsing"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/helsing/HelsingManager.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:forester-equipment",
+    "kind": "mechanic",
+    "slug": "forester-equipment",
+    "name": "Ловушки Лесничего",
+    "data": {
+      "description": "Мини-игра капкана, перцовый дым и ослепление фонариком.",
+      "category": "character-system",
+      "relatedIds": ["character:forester"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/forester/ForesterRules.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:engineering",
+    "kind": "mechanic",
+    "slug": "engineering",
+    "name": "Инженерия",
+    "data": {
+      "description": "Скрап, баррикады, ложные звуки и расходуемая защита.",
+      "category": "character-system",
+      "relatedIds": ["character:engineer"],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/engineer/EngineerRules.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:stamina",
+    "kind": "mechanic",
+    "slug": "stamina",
+    "name": "Стамина",
+    "data": {
+      "description": "Общий ресурс спринта, прыжков и кувырка.",
+      "category": "core",
+      "relatedIds": [],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/Stamina.java"
+      }
+    ]
+  },
+  {
+    "id": "mechanic:atmosphere",
+    "kind": "mechanic",
+    "slug": "atmosphere",
+    "name": "Атмосфера матча",
+    "data": {
+      "description": "Общее освещение, туман, эффекты рассудка и режимы графики.",
+      "category": "core",
+      "relatedIds": [],
+      "stats": []
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/settings/GraphicsMode.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-helmet",
+    "kind": "item",
+    "slug": "techies-helmet",
+    "name": "Каска сапёра",
+    "data": {
+      "description": "Декоративная каска Течиса. Защиты не даёт.",
+      "usage": "Декоративная каска Течиса. Защиты не даёт.",
+      "category": "armor",
+      "registryIds": ["maniacrev:techies_helmet"],
+      "characterIds": ["character:techies"],
+      "relatedIds": ["mechanic:mines"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": [],
+      "icon": "paradox-techies-helmet"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-remote",
+    "kind": "item",
+    "slug": "techies-remote",
+    "name": "Пульт Течиса",
+    "data": {
+      "description": "Подрывает одну собственную зелёную мину ближе к направлению взгляда. Работает через стены и в нокдауне.",
+      "usage": "Подрывает одну собственную зелёную мину ближе к направлению взгляда. Работает через стены и в нокдауне.",
+      "category": "tool",
+      "registryIds": ["maniacrev:techies_remote"],
+      "characterIds": ["character:techies"],
+      "relatedIds": ["mechanic:mines"],
+      "abilityIds": ["ability:remote-detonation"],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": [],
+      "icon": "paradox-techies-remote"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-mine-red",
+    "kind": "item",
+    "slug": "techies-mine-red",
+    "name": "Красная мина",
+    "data": {
+      "description": "Срабатывает на маньяка: 3 урона, отбрасывание и замедление на 2 с.",
+      "usage": "Срабатывает на маньяка: 3 урона, отбрасывание и замедление на 2 с.",
+      "category": "tool",
+      "registryIds": ["maniacrev:techies_mine_red"],
+      "characterIds": ["character:techies"],
+      "relatedIds": ["mechanic:mines"],
+      "abilityIds": ["ability:mine-placement"],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": [],
+      "icon": "paradox-techies-mine-red"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-mine-green",
+    "kind": "item",
+    "slug": "techies-mine-green",
+    "name": "Зелёная мина",
+    "data": {
+      "description": "Ручной подрыв с задержкой 0,2 с: 6 урона, сильное отбрасывание и замедление на 3 с.",
+      "usage": "Ручной подрыв с задержкой 0,2 с: 6 урона, сильное отбрасывание и замедление на 3 с.",
+      "category": "tool",
+      "registryIds": ["maniacrev:techies_mine_green"],
+      "characterIds": ["character:techies"],
+      "relatedIds": ["mechanic:mines"],
+      "abilityIds": ["ability:mine-placement"],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": [],
+      "icon": "paradox-techies-mine-green"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:techies-mine-blue",
+    "kind": "item",
+    "slug": "techies-mine-blue",
+    "name": "Синяя мина",
+    "data": {
+      "description": "Забирает до 15 маны у каждой цели, отбрасывает и замедляет на 2 с. Урона нет.",
+      "usage": "Забирает до 15 маны у каждой цели, отбрасывает и замедляет на 2 с. Урона нет.",
+      "category": "tool",
+      "registryIds": ["maniacrev:techies_mine_blue"],
+      "characterIds": ["character:techies"],
+      "relatedIds": ["mechanic:mines"],
+      "abilityIds": ["ability:mine-placement"],
+      "mechanicIds": ["mechanic:mines"],
+      "stats": [],
+      "icon": "paradox-techies-mine-blue"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/TechiesClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-crossbow",
+    "kind": "item",
+    "slug": "helsing-crossbow",
+    "name": "Джекал",
+    "data": {
+      "description": "Четыре типа болтов, выбор через радиальное меню. Перезарядка — 1,5 с. Боезапас задаётся картой; болты поражают маньяков.",
+      "usage": "Четыре типа болтов, выбор через радиальное меню. Перезарядка — 1,5 с. Боезапас задаётся картой; болты поражают маньяков.",
+      "category": "weapon",
+      "registryIds": ["maniacrev:helsing_crossbow"],
+      "characterIds": ["character:helsing"],
+      "relatedIds": ["mechanic:helsing-hunt"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [],
+      "icon": "paradox-helsing-crossbow"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-hat",
+    "kind": "item",
+    "slug": "helsing-hat",
+    "name": "Шляпа Хельсинга",
+    "data": {
+      "description": "V: защита себя или союзника под прицелом до 5 блоков. Длительность — 15 с, мана — 30, КД — 45 с. Нужна шляпа Хельсинга.",
+      "usage": "V: защита себя или союзника под прицелом до 5 блоков. Длительность — 15 с, мана — 30, КД — 45 с. Нужна шляпа Хельсинга.",
+      "category": "armor",
+      "registryIds": ["maniacrev:helsing_hat"],
+      "characterIds": ["character:helsing"],
+      "relatedIds": ["mechanic:helsing-hunt"],
+      "abilityIds": ["ability:enchanted-blood"],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [],
+      "icon": "paradox-helsing-hat"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-iron-bolt",
+    "kind": "item",
+    "slug": "helsing-iron-bolt",
+    "name": "Железный болт",
+    "data": {
+      "description": "Базовые 3 урона и замедление на 4 с.",
+      "usage": "Базовые 3 урона и замедление на 4 с.",
+      "category": "consumable",
+      "registryIds": ["maniacrev:helsing_iron_bolt"],
+      "characterIds": ["character:helsing"],
+      "relatedIds": ["mechanic:helsing-hunt"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [],
+      "icon": "paradox-helsing-iron-bolt"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-rune-bolt",
+    "kind": "item",
+    "slug": "helsing-rune-bolt",
+    "name": "Рунический болт",
+    "data": {
+      "description": "3 урона; стоимость способностей и перков цели — ×1,5 на 8 с.",
+      "usage": "3 урона; стоимость способностей и перков цели — ×1,5 на 8 с.",
+      "category": "consumable",
+      "registryIds": ["maniacrev:helsing_rune_bolt"],
+      "characterIds": ["character:helsing"],
+      "relatedIds": ["mechanic:helsing-hunt"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [],
+      "icon": "paradox-helsing-rune-bolt"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-silver-bolt",
+    "kind": "item",
+    "slug": "helsing-silver-bolt",
+    "name": "Серебряный болт",
+    "data": {
+      "description": "До переворота — 1 урон. В перевороте — ×1,5 от базового урона, против Смерти, Призрака, Пуджа и Чумного доктора — ×2.",
+      "usage": "До переворота — 1 урон. В перевороте — ×1,5 от базового урона, против Смерти, Призрака, Пуджа и Чумного доктора — ×2.",
+      "category": "consumable",
+      "registryIds": ["maniacrev:helsing_silver_bolt"],
+      "characterIds": ["character:helsing"],
+      "relatedIds": ["mechanic:helsing-hunt"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [],
+      "icon": "paradox-helsing-silver-bolt"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:helsing-enchanted-bolt",
+    "kind": "item",
+    "slug": "helsing-enchanted-bolt",
+    "name": "Заговорённый болт",
+    "data": {
+      "description": "3 урона; исходящий урон маньяка — −25% на 6 с.",
+      "usage": "3 урона; исходящий урон маньяка — −25% на 6 с.",
+      "category": "consumable",
+      "registryIds": ["maniacrev:helsing_enchanted_bolt"],
+      "characterIds": ["character:helsing"],
+      "relatedIds": ["mechanic:helsing-hunt"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:helsing-hunt"],
+      "stats": [],
+      "icon": "paradox-helsing-enchanted-bolt"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/HelsingClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:forester-trap",
+    "kind": "item",
+    "slug": "forester-trap",
+    "name": "Капкан",
+    "data": {
+      "description": "Задержка — 1,5 с, затем 5 с на мини-игру. Для освобождения нужны два нажатия пробела в зелёной зоне; промах не сбрасывает успех. По таймеру игрок выходит без кровотечения.",
+      "usage": "Задержка — 1,5 с, затем 5 с на мини-игру. Для освобождения нужны два нажатия пробела в зелёной зоне; промах не сбрасывает успех. По таймеру игрок выходит без кровотечения. Удар другого игрока сразу освобождает из капкана и накладывает «Открытую рану» на 10 с. ПКМ: установка или перезарядка за 2,5 с. Ctrl + ПКМ: сбор за 1,5 с. Удерживать кнопку не нужно. Небольшая поправка камеры допустима; заметное движение, поворот, смена слота или урон прерывают действие. Доступно любому Лесничему.",
+      "category": "tool",
+      "registryIds": ["maniacrev:forester_trap"],
+      "characterIds": ["character:forester"],
+      "relatedIds": ["mechanic:forester-equipment"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:forester-equipment"],
+      "stats": [],
+      "icon": "paradox-forester-trap"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:pepper-canister",
+    "kind": "item",
+    "slug": "pepper-canister",
+    "name": "Перцовая шашка",
+    "data": {
+      "description": "Удерживайте ПКМ для прицеливания, отпустите для броска. Дым — 15 с, радиус — 5 блоков. Чихание выдаёт позицию, эффект остаётся на 5 с после выхода. Вода не тушит шашку.",
+      "usage": "Удерживайте ПКМ для прицеливания, отпустите для броска. Дым — 15 с, радиус — 5 блоков. Чихание выдаёт позицию, эффект остаётся на 5 с после выхода. Вода не тушит шашку.",
+      "category": "consumable",
+      "registryIds": ["maniacrev:pepper_canister"],
+      "characterIds": ["character:forester"],
+      "relatedIds": ["mechanic:forester-equipment"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:forester-equipment"],
+      "stats": [],
+      "icon": "paradox-pepper-canister"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:forester-flashlight",
+    "kind": "item",
+    "slug": "forester-flashlight",
+    "name": "Фонарик Лесничего",
+    "data": {
+      "description": "Удержание ПКМ до 3 с, дальность — 10 блоков. Луч останавливается стенами и ослепляет маньяков независимо от их взгляда. Белый экран остаётся на 2 с после потери луча. По умолчанию — 5 включений, одно включение тратит один заряд.",
+      "usage": "Удержание ПКМ до 3 с, дальность — 10 блоков. Луч останавливается стенами и ослепляет маньяков независимо от их взгляда. Белый экран остаётся на 2 с после потери луча. По умолчанию — 5 включений, одно включение тратит один заряд.",
+      "category": "tool",
+      "registryIds": ["maniacrev:forester_flashlight"],
+      "characterIds": ["character:forester"],
+      "relatedIds": ["mechanic:forester-equipment"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:forester-equipment"],
+      "stats": [],
+      "icon": "paradox-forester-flashlight"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/ForesterClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-tablet",
+    "kind": "item",
+    "slug": "engineer-tablet",
+    "name": "Планшет инженера",
+    "data": {
+      "description": "V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "usage": "V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты. V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "category": "tool",
+      "registryIds": ["maniacrev:engineer_tablet"],
+      "characterIds": ["character:engineer"],
+      "relatedIds": ["mechanic:engineering"],
+      "abilityIds": ["ability:engineer-workshop"],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [],
+      "icon": "paradox-engineer-tablet"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-remote",
+    "kind": "item",
+    "slug": "engineer-remote",
+    "name": "Пульт панелей",
+    "data": {
+      "description": "Стоимость — 25 скрапа, лимит — 8. По 3 запуска бега или работы у компьютера: длительность — 10 с, КД — 15 с. Управление с пульта. После третьего запуска панель хлопает и исчезает.",
+      "usage": "Стоимость — 25 скрапа, лимит — 8. По 3 запуска бега или работы у компьютера: длительность — 10 с, КД — 15 с. Управление с пульта. После третьего запуска панель хлопает и исчезает. V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "category": "tool",
+      "registryIds": ["maniacrev:engineer_remote"],
+      "characterIds": ["character:engineer"],
+      "relatedIds": ["mechanic:engineering"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [],
+      "icon": "paradox-engineer-remote"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-barricade",
+    "kind": "item",
+    "slug": "engineer-barricade",
+    "name": "Складная баррикада",
+    "data": {
+      "description": "20 скрапа за постройку. До 5 одновременно, время жизни — 120 с. Перекрывают путь всем игрокам. Маньяк разрушает постройку удержанием ЛКМ 2 с, союзник разбирает через Shift + ПКМ за 1 с без возврата скрапа.",
+      "usage": "20 скрапа за постройку. До 5 одновременно, время жизни — 120 с. Перекрывают путь всем игрокам. Маньяк разрушает постройку удержанием ЛКМ 2 с, союзник разбирает через Shift + ПКМ за 1 с без возврата скрапа. V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "category": "block",
+      "registryIds": ["maniacrev:engineer_barricade"],
+      "characterIds": ["character:engineer"],
+      "relatedIds": ["mechanic:engineering"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [],
+      "icon": "paradox-engineer-barricade"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-panel",
+    "kind": "item",
+    "slug": "engineer-panel",
+    "name": "Звуковая панель",
+    "data": {
+      "description": "Стоимость — 25 скрапа, лимит — 8. По 3 запуска бега или работы у компьютера: длительность — 10 с, КД — 15 с. Управление с пульта. После третьего запуска панель хлопает и исчезает.",
+      "usage": "Стоимость — 25 скрапа, лимит — 8. По 3 запуска бега или работы у компьютера: длительность — 10 с, КД — 15 с. Управление с пульта. После третьего запуска панель хлопает и исчезает. V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "category": "block",
+      "registryIds": ["maniacrev:engineer_panel"],
+      "characterIds": ["character:engineer"],
+      "relatedIds": ["mechanic:engineering"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [],
+      "icon": "paradox-engineer-panel"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "item:engineer-scrap",
+    "kind": "item",
+    "slug": "engineer-scrap",
+    "name": "Скрап",
+    "data": {
+      "description": "25 скрапа и 2 с подготовки дают 3 защиты, до 20 суммарно. Защита расходуется на поглощение урона перед HP. Повторное поедание — без КД.",
+      "usage": "25 скрапа и 2 с подготовки дают 3 защиты, до 20 суммарно. Защита расходуется на поглощение урона перед HP. Повторное поедание — без КД. V или ПКМ планшетом: выбор постройки. ЛКМ по проекции на твёрдом полу: сборка за 2,5 с. ПКМ или Esc: отмена. Скрап списывается только при успехе; готовый предмет не требует повторной оплаты.",
+      "category": "resource",
+      "registryIds": ["maniacrev:engineer_scrap"],
+      "characterIds": ["character:engineer"],
+      "relatedIds": ["mechanic:engineering"],
+      "abilityIds": ["ability:engineer-protection"],
+      "mechanicIds": ["mechanic:engineering"],
+      "stats": [],
+      "icon": "paradox-engineer-scrap"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/character/survivor/EngineerClass.java"
+      }
+    ]
+  },
+  {
+    "id": "perk:dash",
+    "kind": "perk",
+    "slug": "dash",
+    "name": "Кувырок",
+    "data": {
+      "gameId": "dash",
+      "description": "Заменяет «Медаль ГТО». Вместо прежнего толчка — кувырок вперёд с коротким уворотом от атак. В старых наборах перк заменяется автоматически. Движение: До 5 блоков вперёд. Нужны земля под ногами и свободное место; через стены не проходит. Уворот: Первые 0,2 с — защита от прямых атак и снарядов. После кувырка: +5% скорости на 2 с. Анимации: Добавлены анимации движения и отдельная индикация уворота.",
+      "team": "ALL",
+      "perkType": "ACTIVE",
+      "phases": ["ANY"],
+      "effects": ["Уворот и перемещение"],
+      "mechanicIds": ["mechanic:stamina"],
+      "stats": [
+        {
+          "key": "cooldown",
+          "label": "Перезарядка",
+          "value": 90,
+          "unit": "seconds"
+        },
+        {
+          "key": "cost",
+          "label": "Расход ячеек стамины",
+          "value": 2,
+          "unit": "count"
+        },
+        {
+          "key": "range",
+          "label": "Дальность",
+          "value": 5,
+          "unit": "blocks"
+        },
+        {
+          "key": "dodge",
+          "label": "Уворот",
+          "value": 0.2,
+          "unit": "seconds"
+        },
+        {
+          "key": "boost",
+          "label": "Скорость после",
+          "value": 5,
+          "unit": "percent"
+        },
+        {
+          "key": "boost-duration",
+          "label": "Длительность ускорения",
+          "value": 2,
+          "unit": "seconds"
+        }
+      ],
+      "icon": "paradox-dash"
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/perk/perks/common/DashPerk.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/stamina/DashMovement.java"
+      }
+    ]
+  },
+  {
+    "id": "item:warden-shrieker",
+    "kind": "item",
+    "slug": "warden-shrieker",
+    "name": "Крикун Вардена",
+    "data": {
+      "description": "Блок карты, реагирующий на активных выживших. Крик передаёт Вардену эхо с позой цели. По умолчанию выключен; поддерживает установку под водой.",
+      "usage": "Блок карты, реагирующий на активных выживших. Крик передаёт Вардену эхо с позой цели. По умолчанию выключен; поддерживает установку под водой.",
+      "category": "block",
+      "registryIds": ["maniacrev:warden_shrieker"],
+      "characterIds": ["character:warden"],
+      "abilityIds": [],
+      "mechanicIds": ["mechanic:warden-senses"],
+      "relatedIds": ["character:warden"],
+      "stats": [
+        {
+          "key": "cooldown",
+          "label": "Восстановление",
+          "value": 5,
+          "unit": "seconds"
+        },
+        {
+          "key": "echo",
+          "label": "Жизнь эха",
+          "value": 8,
+          "unit": "seconds"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "src/main/java/org/example/maniacrevolution/ModItems.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenShriekerRules.java"
+      },
+      {
+        "path": "src/main/java/org/example/maniacrevolution/warden/WardenShriekerManager.java"
+      }
+    ]
+  }
+]

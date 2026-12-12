@@ -1,0 +1,24 @@
+{
+  "seed": 17361,
+  "size": [640, 1440],
+  "logicalPixels": [320, 720],
+  "sourceTexture": "Minecraft 1.20.1 sculk.png, first frame",
+  "sourceSha256": "b1d2e21f1dc579333cdce6fb825f8c2dc18c8efdec4c06e1f82d97511209252c",
+  "style": "Original sculk palette remixed into a unified pixel material, irregular colonies and branching static infection filaments; separate cyan emission",
+  "colonies": 6,
+  "segments": 3571,
+  "infectedPixels": 133618,
+  "luminousPixels": 30475,
+  "renders": [
+    {
+      "file": "sculk-colony.webp",
+      "bytes": 254856,
+      "sha256": "b1f494c28bef9ffba9cea6b4ab6b09dc097424f69bef89e4c45aee0df89f8fbb"
+    },
+    {
+      "file": "sculk-emission.webp",
+      "bytes": 231570,
+      "sha256": "fc5f3d075fe23f589c5febbd4f13ca2b3a787fbbc1e0d48dfc47327596dbfd03"
+    }
+  ]
+}

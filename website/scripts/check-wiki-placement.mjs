@@ -19,14 +19,14 @@ try {
   const { searchMetadata } = await server.ssrLoadModule(
     "/" + root + "search-metadata.ts",
   );
-  const mechanics = JSON.parse(
-    await readFile(root + "data/mechanic-catalog.json", "utf8"),
+  const { mechanicCatalog: mechanics } = await server.ssrLoadModule(
+    "/" + root + "data/systems-catalog.ts",
   );
   const catalog = await readFile(
     "build/client/projects/maniac/wiki/mechanics.html",
     "utf8",
   );
-  assert.equal(listedMechanics.length, 10);
+  assert.equal(listedMechanics.length, 12);
   assert.ok(!listedItems.some((entry) => entry.id === "item:recipe-book"));
   assert.doesNotMatch(
     catalog,
@@ -36,7 +36,7 @@ try {
     Object.values(mechanicOwners).filter((owner) =>
       owner.startsWith("character:"),
     ).length,
-    13,
+    19,
   );
   assert.equal(
     Object.values(mechanicOwners).filter((owner) => owner.startsWith("perk:"))
@@ -75,7 +75,7 @@ try {
   );
   assert.doesNotMatch(alchemist, /data-entity-card="item:recipe-book"/);
   console.log(
-    "PASS: 13 character mechanics and 4 perk mechanics embedded once at their sourced owners; 10 common mechanics; recipe book and traps removed from discovery; search/links use owner anchors",
+    "PASS: 19 character mechanics and 4 perk mechanics embedded once at their sourced owners; 12 common mechanics; archived entries removed from discovery; search/links use owner anchors",
   );
 } finally {
   await server.close();

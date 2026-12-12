@@ -67,7 +67,7 @@ try {
   assert.equal(old.length, 185);
   assert.equal(
     paths.filter((p) => !p.startsWith("/projects/novellmaker/docs")).length,
-    191,
+    240,
   );
   assert.equal(
     paths.filter((p) => p.startsWith("/projects/novellmaker/docs")).length,
@@ -82,11 +82,11 @@ try {
     "pizzeria.tsx",
   ]);
   for (const [kind, count] of Object.entries({
-    character: 15,
-    perk: 44,
-    ability: 12,
-    item: 69,
-    mechanic: 28,
+    character: 21,
+    perk: 45,
+    ability: 25,
+    item: 89,
+    mechanic: 36,
     map: 3,
   }))
     assert.equal(entities.filter((e) => e.kind === kind).length, count);
@@ -161,14 +161,19 @@ try {
   for (const b of before) {
     const a = after.find((a) => a.source === b.source);
     assert.ok(a);
-    // A standalone map catalog splits map metadata/source helpers into small shared chunks.
-    // Budget both requests and actual bytes instead of pinning Rollup's exact chunk count.
+    // 1.3 adds 48 public entity routes and six character summaries to shared metadata.
+    // Keep an absolute allowance for that release, rather than a percentage that grows forever.
+    const addedBytes = b.source === "src/main.tsx" ? 32 * 1024 : 64 * 1024;
+    const addedGzip = b.source === "src/main.tsx" ? 8 * 1024 : 18 * 1024;
     assert.ok(a.jsCount <= b.jsCount + 2);
-    assert.ok(a.bytes / b.bytes < 1.03, `${b.source} JS regression`);
-    assert.ok(a.gzip / b.gzip < 1.03);
+    assert.ok(a.bytes <= b.bytes + addedBytes, `${b.source} JS regression`);
+    assert.ok(
+      a.gzip <= b.gzip + addedGzip,
+      `${b.source} compressed JS regression`,
+    );
   }
   console.log(
-    "PASS: 3 registered maps, IDs 1/4/5, guide sizes/difficulty and all 8/9/3 details, original art hashes/proportions, reverse/history links, 185 preserved routes and <3% shared-JS growth.",
+    "PASS: 3 registered maps, IDs 1/4/5, guide sizes/difficulty and all 8/9/3 details, original art hashes/proportions, reverse/history links, 185 preserved routes and bounded 1.3 shared metadata growth.",
   );
 } finally {
   await server.close();

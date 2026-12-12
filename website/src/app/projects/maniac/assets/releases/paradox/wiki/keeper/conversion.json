@@ -1,0 +1,11 @@
+{
+  "converter": "bedrock-cubes-v1",
+  "sourceCommit": "8692f66dc76582144be85d553d43a41f189b64e7",
+  "sourceSha256": "c82d38bda8d7ae046e3fa514564d9aba5e60ef723b7b3e55f473dce417b01f9e",
+  "bones": 22,
+  "cubes": 92,
+  "planes": 18,
+  "triangles": 944,
+  "units": "16 source units = 1 block",
+  "animations": "static bind pose only"
+}

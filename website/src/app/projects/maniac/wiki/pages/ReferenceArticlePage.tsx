@@ -6,10 +6,8 @@ import {
 import { mechanicOwners, removedCatalogEntries } from "../mechanic-placement";
 import { RelatedEffects } from "../ui/RelatedEffects";
 import { WikiText } from "../ui/WikiText";
-import {
-  currentDescription,
-  formatGameText,
-} from "../data/current-descriptions";
+import { referenceArticles, wikiDescription } from "../data/paradox/articles";
+import { formatGameText } from "../data/current-descriptions";
 import { WikiBreadcrumb } from "../ui/WikiBreadcrumb";
 import { Link } from "react-router";
 import { BackLink } from "../../../../shared/ui/ContentLink";
@@ -42,13 +40,14 @@ interface Article {
 }
 export function ReferenceArticlePage({
   id,
-  article,
+  article: previousArticle,
   systems = [],
 }: {
   id: EntityId<"perk" | "ability">;
   article: Article;
   systems?: readonly IntegratedMechanic[];
 }) {
+  const article = referenceArticles[id] ?? previousArticle;
   const entity = getEntity(id)!;
   const revision = getRevision(id)!;
   const data = revision.data;
@@ -121,7 +120,7 @@ export function ReferenceArticlePage({
               <p className={s.eyebrow}>ИГРОВОЕ ДЕЙСТВИЕ</p>
               <h2>Эффект</h2>
               <p className={r.fullDescription}>
-                <WikiText text={currentDescription(id, article.description)} />
+                <WikiText text={wikiDescription(id, article.description)} />
               </p>
             </section>
             <section className={s.articleSection} id="parameters">

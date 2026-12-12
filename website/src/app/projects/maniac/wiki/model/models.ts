@@ -1,4 +1,4 @@
-import keeper from "../../assets/models/keeper/keeper.glb?url";
+import keeper from "../../assets/releases/paradox/wiki/keeper/keeper.glb?url";
 import type { CharacterModel } from "./types";
 export const characterModels: Readonly<Record<string, CharacterModel>> = {
   "keeper-nightmares": {

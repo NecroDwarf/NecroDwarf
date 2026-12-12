@@ -1,7 +1,8 @@
 import type { Entity } from "./types";
-import { verifiedSource } from "./snapshots";
+import { legacySource as verifiedSource } from "./snapshots";
+import { withParadoxRevisions } from "./paradox/revisions";
 import characterItems from "./character-items.json";
-import { itemCatalog } from "./systems-catalog";
+import { legacyItemCatalog as itemCatalog } from "./systems-catalog";
 const existingItems: readonly Entity<"item">[] = [
   ...([
     [
@@ -100,7 +101,7 @@ const existingItems: readonly Entity<"item">[] = [
     },
   },
 ];
-export const items: readonly Entity<"item">[] = itemCatalog.map((entry) => {
+const legacyItems: readonly Entity<"item">[] = itemCatalog.map((entry) => {
   const previous = existingItems.find((item) => item.id === entry.id);
   const oldData = previous?.revisions[verifiedSource]?.data;
   return {
@@ -136,3 +137,5 @@ export const items: readonly Entity<"item">[] = itemCatalog.map((entry) => {
     },
   };
 });
+
+export const items = withParadoxRevisions("item", legacyItems);
